@@ -109,6 +109,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const eur = (n, c = "EUR") => new Intl.NumberFormat("it-IT", { style: "currency", currency: c }).format(Number(n));
 const dmy = (d) => d ? new Date(d.slice(0, 10) + "T00:00:00Z").toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }) : "";
 const STATUS = { imported: "Importato", merchant_identified: "Esercente trovato", document_found: "Documento proposto", matched_auto: "Abbinato", matched_confirmed: "Abbinato, confermato", exception: "Eccezione", closed: "Chiuso" };
+const KIND = { payroll: "Stipendio", payout: "Pagamento a cliente", owner: "Socio", tax: "Tasse", internal: "Giroconto", other: "Non è una spesa" };
 const REASON = { merchant_unknown: "Esercente non identificato", document_missing: "Documento non trovato", amount_mismatch: "Importo diverso", wrong_piva: "Documento senza P.IVA del cliente" };
 
 let session = null, tenants = [], tenant = null, role = null;
@@ -181,7 +182,7 @@ async function viewMonth() {
   $("#run").onclick = async () => { $("#run").disabled = true; try { const r = await api("pipeline-run", {}); toast(`Pipeline: ${r.matched_auto + r.matched_periodic} abbinati, ${r.exceptions_opened} eccezioni aperte`); viewMonth(); } catch (e) { toast(e.message); $("#run").disabled = false; } };
 
   const [{ data: rows, error }, { data: met }] = await Promise.all([
-    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, status, in_network, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(kind, number, doc_date, supplier_name, gross_amount, vat_amount))")
+    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, status, kind, in_network, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(kind, number, doc_date, supplier_name, gross_amount, vat_amount))")
       .eq("tenant_id", tenant.id).gte("booking_date", from).lte("booking_date", to).in("matches.status", ["auto", "confirmed", "proposed"]).order("booking_date", { ascending: false }).limit(2000),
     sb.from("metrics_monthly").select("*").eq("tenant_id", tenant.id).eq("month", from).maybeSingle(),
   ]);
@@ -198,12 +199,12 @@ async function viewMonth() {
   $("#table").innerHTML = `<div class="scroller"><table><thead><tr><th>Data</th><th>Movimento</th><th>Esercente</th><th class="num">Importo</th><th>Documento</th><th>Stato</th></tr></thead><tbody>${rows.map((t) => {
     const mt = (t.matches ?? [])[0]; const d = mt?.document;
     const doc = d ? `${d.kind === "receipt" ? "Scontrino" : "Fattura " + (d.number ?? "")} <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>` : `<span class="sub">—</span>`;
-    const chip = t.in_network ? `<span class="chip rete">In rete · documentata alla fonte</span>` : `<span class="chip ${t.status}">${STATUS[t.status] ?? t.status}</span>`;
+    const chip = t.in_network ? `<span class="chip rete">In rete · documentata alla fonte</span>` : t.kind ? `<span class="chip closed">${KIND[t.kind] ?? t.kind}</span>` : `<span class="chip ${t.status}">${STATUS[t.status] ?? t.status}</span>`;
     return `<tr><td class="date">${dmy(t.booking_date)}</td><td>${esc(t.raw_description)}</td><td>${esc(t.merchant?.canonical_name ?? t.counterparty_name ?? "")}${t.merchant ? "" : `<span class="sub">non identificato</span>`}</td><td class="num">${eur(t.amount, t.currency)}</td><td>${doc}</td><td>${chip}</td></tr>`;
   }).join("")}</tbody></table></div>`;
   $("#export").onclick = () => {
     const lines = [["data", "movimento", "esercente", "importo", "valuta", "documento", "fornitore", "data documento", "iva", "stato"].join(";")];
-    for (const t of rows) { const d = (t.matches ?? [])[0]?.document; lines.push([t.booking_date, t.raw_description, t.merchant?.canonical_name ?? t.counterparty_name ?? "", String(t.amount).replace(".", ","), t.currency, d ? (d.kind === "receipt" ? "scontrino" : d.number ?? "fattura") : "", d?.supplier_name ?? "", d?.doc_date ?? "", d?.vat_amount != null ? String(d.vat_amount).replace(".", ",") : "", t.in_network ? "in rete" : STATUS[t.status]].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")); }
+    for (const t of rows) { const d = (t.matches ?? [])[0]?.document; lines.push([t.booking_date, t.raw_description, t.merchant?.canonical_name ?? t.counterparty_name ?? "", String(t.amount).replace(".", ","), t.currency, d ? (d.kind === "receipt" ? "scontrino" : d.number ?? "fattura") : "", d?.supplier_name ?? "", d?.doc_date ?? "", d?.vat_amount != null ? String(d.vat_amount).replace(".", ",") : "", t.in_network ? "in rete" : t.kind ? (KIND[t.kind] ?? t.kind) : STATUS[t.status]].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")); }
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([String.fromCharCode(0xFEFF) + lines.join("\n")], { type: "text/csv;charset=utf-8" })); a.download = `gatebill-${ym}.csv`; a.click();
   };
 }
@@ -225,8 +226,8 @@ async function viewExceptions() {
     if (prop) actions += `<button class="good" data-a="confirm" data-m="${prop.id}">Conferma abbinamento</button> <button data-a="reject" data-m="${prop.id}">Rifiuta</button> `;
     if (e.reason === "merchant_unknown" || !m) actions += `<button data-a="identify">Indica l'esercente</button> `;
     if (e.reason !== "merchant_unknown" && m && m.issues_invoice !== false) actions += `<button data-a="askMerchant" data-to="${esc(m.pec || m.email || "")}">Chiedi fattura all'esercente</button> `;
-    actions += `<button data-a="askEmployee">Chiedi al dipendente</button> <button data-a="receipt">Chiudi con scontrino</button> <button class="danger" data-a="waive">Rinuncia</button>`;
-    return `<div class="card ex" data-e="${e.id}" data-t="${t.id}" data-d="${t.booking_date}" data-amt="${t.amount}" data-cur="${t.currency}">
+    actions += `<button data-a="askEmployee">Chiedi al dipendente</button> <button data-a="receipt">Chiudi con scontrino</button> <button data-a="classify">Non è una spesa…</button> <button class="danger" data-a="waive">Rinuncia</button>`;
+    return `<div class="card ex" data-e="${e.id}" data-t="${t.id}" data-d="${t.booking_date}" data-amt="${t.amount}" data-cur="${t.currency}" data-cp="${esc((t.counterparty_name || t.raw_description || "").replace(/^(?:bonifico\s+(?:a|da|verso)|to|from|a|da|verso)\s+/i, ""))}">
       <h3>${esc(REASON[e.reason])}: ${esc(m?.canonical_name ?? t.counterparty_name ?? t.raw_description)}, ${eur(t.amount, t.currency)}, ${dmy(t.booking_date)}</h3>
       <p class="why">${esc(t.raw_description)}${t.card_holder ? ` · carta di ${esc(t.card_holder)}` : ""}${e.note ? ` · ${esc(e.note)}` : ""}</p>
       ${cand}${reqs}
@@ -256,6 +257,26 @@ async function viewExceptions() {
         const target = act === "askMerchant" ? "merchant" : "employee";
         panel.innerHTML = `<label>${target === "merchant" ? "Email o PEC dell'esercente" : "Email del dipendente"}</label><input type="email" id="to" value="${esc(b.dataset.to ?? "")}"><div class="row" style="margin-top:8px"><button class="primary" id="send">Invia la richiesta</button></div><p class="hint">Una sola richiesta; i solleciti partono da soli a 7 e 14 giorni.</p>`;
         $("#send", panel).onclick = async () => { const r = await api("send-request", { exception_id: eid, target, recipient: $("#to", panel).value.trim() }, { quiet: true }); if (r.error) { panel.insertAdjacentHTML("beforeend", `<div class="msg err">${esc(r.error)}</div>`); return; } toast("Richiesta inviata"); viewExceptions(); };
+        return;
+      }
+      if (act === "classify") {
+        const who = card.dataset.cp || "questa controparte";
+        panel.innerHTML = `<label>Che cos'è</label><select id="k">
+            <option value="payroll">Stipendio o collaboratore</option>
+            <option value="payout">Pagamento a un cliente (risarcimento, rimborso)</option>
+            <option value="owner">Socio: prelievo o versamento</option>
+            <option value="tax">Tasse e contributi (F24, INPS…)</option>
+            <option value="internal">Giroconto fra conti propri</option>
+            <option value="other">Altro: non è una spesa</option>
+          </select>
+          <label><input type="checkbox" id="rem" checked> Ricorda per «${esc(who)}»: chiudi anche le altre spese aperte verso di lei e tutte quelle future</label>
+          <label>Nota (facoltativa)</label><input type="text" id="kn">
+          <div class="row" style="margin-top:8px"><button class="primary" id="kok">Chiudi</button></div>
+          <p class="hint">Nessuna fattura verrà chiesta a nessuno: il movimento resta nel conto con il suo genere, fuori dalle spese da documentare.</p>`;
+        $("#kok", panel).onclick = async () => {
+          const r = await api("decide", { action: "classify", transaction_id: tid, kind: $("#k", panel).value, remember: $("#rem", panel).checked, note: $("#kn", panel).value.trim() || undefined });
+          toast(r.closed > 1 ? `Chiuse ${r.closed} spese verso ${who}` : "Chiusa: non è una spesa"); viewExceptions();
+        };
         return;
       }
       if (act === "receipt") {
