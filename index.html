@@ -99,6 +99,7 @@ const { createClient } = window.supabase;
 const SUPABASE_URL = "https://makvfibtygcgaboldnur.supabase.co";
 const KEY = "sb_publishable_bl0nCFHXdm-EJoTlRHTTeA_Gpe03hIV";
 const FN = `${SUPABASE_URL}/functions/v1/gatebill`;
+const FN_POS = `${SUPABASE_URL}/functions/v1/gatebill-pos`;   // «Fattura al tap»: funzione separata
 const sb = createClient(SUPABASE_URL, KEY);
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -119,7 +120,7 @@ function monthRange(ym) { const [y, m] = ym.split("-").map(Number); const from =
 function thisMonth() { return new Date().toISOString().slice(0, 7); }
 
 async function api(route, body, opts = {}) {
-  const r = await fetch(`${FN}/${route}`, {
+  const r = await fetch(`${opts.fn ?? FN}/${route}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: KEY, Authorization: `Bearer ${session.access_token}` },
     body: JSON.stringify({ tenant_id: tenant?.id, ...body }),
@@ -155,7 +156,7 @@ async function loadTenants() {
   $("#logout").onclick = async () => { await sb.auth.signOut(); location.hash = "#/accesso"; location.reload(); };
 }
 
-function viewLogin(msg) {
+function viewLogin(msg, next) {
   main.innerHTML = `<div class="card login"><h1>Accesso</h1>
     ${msg ? `<div class="msg err">${esc(msg)}</div>` : ""}
     <label>Email</label><input type="email" id="email" autocomplete="username">
@@ -164,8 +165,8 @@ function viewLogin(msg) {
     <p class="hint" style="margin-top:14px">Non hai ancora un account? Chiedi un invito all'amministratore della tua azienda.</p></div>`;
   const go = async () => {
     const { error } = await sb.auth.signInWithPassword({ email: $("#email").value.trim(), password: $("#pw").value });
-    if (error) return viewLogin("Email o password non corrette");
-    location.hash = "#/mese"; route();
+    if (error) return viewLogin("Email o password non corrette", next);
+    location.hash = next || "#/mese"; route();
   };
   $("#go").onclick = go;
   $("#pw").onkeydown = (e) => { if (e.key === "Enter") go(); };
@@ -417,16 +418,38 @@ async function viewUpload(token) {
   };
 }
 
+// ------------------------------------------------------------------ fattura al banco (QR del terminale)
+async function viewClaim(token) {
+  main.innerHTML = `<div class="card login"><h1>Fattura al banco</h1><p class="lead">Un attimo: dico al terminale che questa spesa è di ${esc(tenant.name)}…</p></div>`;
+  const r = await api("claim", { token }, { quiet: true, fn: FN_POS });
+  if (r.choose) {
+    main.innerHTML = `<div class="card login"><h1>Fattura al banco</h1><p class="lead">A quale azienda va intestata?</p>
+      <div class="row">${r.choose.map((c) => `<button class="primary" data-t="${c.tenant_id}">${esc(c.name)}</button>`).join(" ")}</div></div>`;
+    main.querySelectorAll("button[data-t]").forEach((b) => { b.onclick = async () => { tenant = tenants.find((t) => t.id === b.dataset.t) ?? tenant; viewClaim(token); }; });
+    return;
+  }
+  if (r.error) {
+    main.innerHTML = `<div class="card login"><h1>Fattura al banco</h1><div class="msg err">${esc(r.error)}</div><p class="hint">Se il codice è scaduto, chiedi al banco di ripetere l'operazione: il QR vale venti minuti.</p></div>`;
+    return;
+  }
+  main.innerHTML = `<div class="card login"><h1>Fatto</h1>
+    <p class="lead">${esc(r.merchant ?? "L'esercente")}${r.city ? `, ${esc(r.city)}` : ""} emette la fattura di <b>${eur(r.amount, r.currency)}</b> intestata a <b>${esc(r.company)}</b>.</p>
+    <p class="hint">La trovi in Gatebill già abbinata alla spesa. Non devi fare altro.</p>
+    <div class="row" style="margin-top:12px"><a href="#/mese"><button>Vai al mese</button></a></div></div>`;
+}
+
 // ------------------------------------------------------------------ router
 async function route() {
   const h = location.hash || "#/mese";
   const m = /^#\/carica\/([0-9a-f]{32})$/.exec(h);
   if (m) return viewUpload(m[1]);
-  if (!session) { $("#nav").hidden = true; return viewLogin(); }
+  const claim = /^#\/t\/([0-9a-f]{32})$/.exec(h);
+  if (!session) { $("#nav").hidden = true; return viewLogin(claim ? "Accedi per intestare la fattura alla tua azienda" : undefined, claim ? h : undefined); }
   if (!tenants.length) {
     try { await loadTenants(); } catch (e) { return viewLogin(e.message); }
     if (!tenant) { main.innerHTML = `<div class="empty">Il tuo account non è ancora collegato a nessuna azienda. Chiedi un invito all'amministratore.</div>`; return; }
   }
+  if (claim) return viewClaim(claim[1]);
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", h.startsWith(a.getAttribute("href"))));
   if (role === "partner") return viewMetrics();
   if (h.startsWith("#/eccezioni")) return viewExceptions();
