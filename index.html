@@ -203,7 +203,7 @@ async function viewMonth() {
   if (rows.length === 0) { $("#table").innerHTML = `<div class="empty">Nessun movimento in questo mese. Carica un estratto da «Importa».</div>`; return; }
   $("#table").innerHTML = `<div class="scroller"><table><thead><tr><th>Data</th><th>Movimento</th><th>Esercente</th><th class="num">Importo</th><th>Documento</th><th>Stato</th></tr></thead><tbody>${rows.map((t) => {
     const mt = (t.matches ?? [])[0]; const d = mt?.document;
-    const doc = d ? `<a href="#/doc/${d.id}" title="Apri il documento">${d.kind === "receipt" ? "Scontrino" : "Fattura " + esc(d.number ?? "")}</a> <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>` : `<span class="sub">—</span>`;
+    const doc = d ? `<a href="#/doc/${d.id}" title="Apri il documento">${d.kind === "receipt" ? "Scontrino" : d.kind === "self_invoice" ? "Autofattura " + esc(d.number ?? "") : "Fattura " + esc(d.number ?? "")}</a> <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>` : `<span class="sub">—</span>`;
     const chip = t.in_network ? `<span class="chip rete">In rete · documentata alla fonte</span>` : t.kind ? `<span class="chip closed">${KIND[t.kind] ?? t.kind}</span>` : `<span class="chip ${t.status}">${STATUS[t.status] ?? t.status}</span>`;
     return `<tr><td class="date">${dmy(t.booking_date)}</td><td>${esc(t.raw_description)}</td><td>${esc(t.merchant?.canonical_name ?? t.counterparty_name ?? "")}${t.merchant ? "" : `<span class="sub">non identificato</span>`}</td><td class="num">${eur(t.amount, t.currency)}</td><td>${doc}</td><td>${chip}</td></tr>`;
   }).join("")}</tbody></table></div>`;
