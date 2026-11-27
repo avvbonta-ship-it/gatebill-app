@@ -62,6 +62,8 @@ td.date{white-space:nowrap;color:var(--muted)}
 .ex h3{margin:0 0 4px;font-size:15px}
 .ex .why{margin:0 0 8px;color:var(--muted)}
 .ex .cand{background:var(--neutral);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px}
+.docbar{display:flex;align-items:center;gap:12px;margin:0 0 10px}.docbar #docOpen{margin-left:auto}
+.docframe{height:calc(100vh - 150px);min-height:480px;border-radius:12px;overflow:hidden;background:#eef0f3;border:1px solid var(--line)}.docframe iframe{width:100%;height:100%;border:0;display:block;background:#eef0f3}
 .ex details{margin-top:8px}
 .ex summary{cursor:pointer;color:var(--accent)}
 .msg{padding:10px 12px;border-radius:8px;margin:8px 0;font-size:14px}
@@ -100,6 +102,7 @@ const SUPABASE_URL = "https://makvfibtygcgaboldnur.supabase.co";
 const KEY = "sb_publishable_bl0nCFHXdm-EJoTlRHTTeA_Gpe03hIV";
 const FN = `${SUPABASE_URL}/functions/v1/gatebill`;
 const FN_POS = `${SUPABASE_URL}/functions/v1/gatebill-pos`;   // «Fattura al tap»: funzione separata
+const FN_DOCS = `${SUPABASE_URL}/functions/v1/gatebill-docs`; // documenti: import e fattura leggibile
 const sb = createClient(SUPABASE_URL, KEY);
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -184,7 +187,7 @@ async function viewMonth() {
   $("#run").onclick = async () => { $("#run").disabled = true; try { const r = await api("pipeline-run", {}); toast(`Pipeline: ${r.matched_auto + r.matched_periodic} abbinati, ${r.exceptions_opened} eccezioni aperte`); viewMonth(); } catch (e) { toast(e.message); $("#run").disabled = false; } };
 
   const [{ data: rows, error }, { data: met }] = await Promise.all([
-    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, status, kind, in_network, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(kind, number, doc_date, supplier_name, gross_amount, vat_amount, storage_path, courtesy_url:raw->>courtesy_url))")
+    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, status, kind, in_network, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(id, kind, number, doc_date, supplier_name, gross_amount, vat_amount))")
       .eq("tenant_id", tenant.id).gte("booking_date", from).lte("booking_date", to).in("matches.status", ["auto", "confirmed", "proposed"]).order("booking_date", { ascending: false }).limit(2000),
     sb.from("metrics_monthly").select("*").eq("tenant_id", tenant.id).eq("month", from).maybeSingle(),
   ]);
@@ -200,17 +203,11 @@ async function viewMonth() {
   if (rows.length === 0) { $("#table").innerHTML = `<div class="empty">Nessun movimento in questo mese. Carica un estratto da «Importa».</div>`; return; }
   $("#table").innerHTML = `<div class="scroller"><table><thead><tr><th>Data</th><th>Movimento</th><th>Esercente</th><th class="num">Importo</th><th>Documento</th><th>Stato</th></tr></thead><tbody>${rows.map((t) => {
     const mt = (t.matches ?? [])[0]; const d = mt?.document;
-    const doc = d ? `${d.kind === "receipt" ? (d.storage_path ? `<a href="#" data-receipt="${esc(d.storage_path)}" title="Apri lo scontrino">Scontrino</a>` : "Scontrino") : (d.courtesy_url ? `<a href="${esc(d.courtesy_url)}" target="_blank" rel="noopener" title="Apri la copia di cortesia">Fattura ${esc(d.number ?? "")}</a>` : "Fattura " + esc(d.number ?? ""))} <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>` : `<span class="sub">—</span>`;
+    const doc = d ? `<a href="#/doc/${d.id}" title="Apri il documento">${d.kind === "receipt" ? "Scontrino" : "Fattura " + esc(d.number ?? "")}</a> <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>` : `<span class="sub">—</span>`;
     const chip = t.in_network ? `<span class="chip rete">In rete · documentata alla fonte</span>` : t.kind ? `<span class="chip closed">${KIND[t.kind] ?? t.kind}</span>` : `<span class="chip ${t.status}">${STATUS[t.status] ?? t.status}</span>`;
     return `<tr><td class="date">${dmy(t.booking_date)}</td><td>${esc(t.raw_description)}</td><td>${esc(t.merchant?.canonical_name ?? t.counterparty_name ?? "")}${t.merchant ? "" : `<span class="sub">non identificato</span>`}</td><td class="num">${eur(t.amount, t.currency)}</td><td>${doc}</td><td>${chip}</td></tr>`;
   }).join("")}</tbody></table></div>`;
-  // Lo scontrino caricato sta nel bucket privato: si apre con un link firmato, valido pochi minuti.
-  $("#table").querySelectorAll("a[data-receipt]").forEach((a) => { a.onclick = async (ev) => {
-    ev.preventDefault();
-    const { data, error } = await sb.storage.from("receipts").createSignedUrl(a.dataset.receipt, 300);
-    if (error || !data?.signedUrl) { alert("Scontrino non disponibile: " + (error?.message ?? "")); return; }
-    window.open(data.signedUrl, "_blank", "noopener");
-  }; });
+
   $("#export").onclick = () => {
     const lines = [["data", "movimento", "esercente", "importo", "valuta", "documento", "fornitore", "data documento", "iva", "stato"].join(";")];
     for (const t of rows) { const d = (t.matches ?? [])[0]?.document; lines.push([t.booking_date, t.raw_description, t.merchant?.canonical_name ?? t.counterparty_name ?? "", String(t.amount).replace(".", ","), t.currency, d ? (d.kind === "receipt" ? "scontrino" : d.number ?? "fattura") : "", d?.supplier_name ?? "", d?.doc_date ?? "", d?.vat_amount != null ? String(d.vat_amount).replace(".", ",") : "", t.in_network ? "in rete" : t.kind ? (KIND[t.kind] ?? t.kind) : STATUS[t.status]].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")); }
@@ -229,7 +226,7 @@ async function viewExceptions() {
   if (data.length === 0) { $("#list").innerHTML = `<div class="empty">Nessuna eccezione aperta. Tutte le spese sono documentate o in attesa del documento entro i giorni di tolleranza.</div>`; return; }
   $("#list").innerHTML = data.map((e) => {
     const t = e.transaction; const m = t.merchant; const prop = (t.matches ?? []).find((x) => x.status === "proposed"); const req = e.requests ?? [];
-    const cand = e.candidate ? `<div class="cand">Candidato: fattura ${esc(e.candidate.number ?? "")} di ${esc(e.candidate.supplier_name ?? "")} del ${dmy(e.candidate.doc_date)}, ${eur(e.candidate.gross_amount, t.currency)}${e.candidate.supplier_piva ? ` · P.IVA ${esc(e.candidate.supplier_piva)}` : ""}</div>` : "";
+    const cand = e.candidate ? `<div class="cand">Candidato: <a href="#/doc/${e.candidate.id}">fattura ${esc(e.candidate.number ?? "")}</a> di ${esc(e.candidate.supplier_name ?? "")} del ${dmy(e.candidate.doc_date)}, ${eur(e.candidate.gross_amount, t.currency)}${e.candidate.supplier_piva ? ` · P.IVA ${esc(e.candidate.supplier_piva)}` : ""}</div>` : "";
     const reqs = req.length ? `<div class="hint">Richieste: ${req.map((r) => `${r.target === "merchant" ? "esercente" : "dipendente"} (${esc(r.recipient)}) · ${r.status === "queued" ? "in coda" : r.status}`).join("; ")}</div>` : "";
     let actions = "";
     if (prop) actions += `<button class="good" data-a="confirm" data-m="${prop.id}">Conferma abbinamento</button> <button data-a="reject" data-m="${prop.id}">Rifiuta</button> `;
@@ -347,7 +344,7 @@ async function viewImport() {
     try {
       const documents = [];
       for (const f of files) documents.push({ xml: await readFile(f, false), source_ref: f.name });
-      const r = await api("import-documents", { documents });
+      const r = await api("import-documents", { documents }, { fn: FN_DOCS });
       $("#xres").innerHTML = `<div class="msg ok">${r.imported} fatture importate, ${r.duplicates} già presenti, ${r.rejected.length} non lette. Abbinati ora: ${(r.pipeline?.matched_auto ?? 0) + (r.pipeline?.matched_periodic ?? 0)}.</div>${r.rejected.length ? `<ul class="hint">${r.rejected.slice(0, 10).map((x) => `<li>${esc(files[x.index]?.name ?? x.index)}: ${esc(x.reason)}</li>`).join("")}</ul>` : ""}`;
     } catch (e) { $("#xres").innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
   };
@@ -462,6 +459,31 @@ async function viewClaim(token) {
   setTimeout(tick, 2000);
 }
 
+// ------------------------------------------------------------------ documento
+// Ogni riga del Mese si apre sul suo documento: la fattura elettronica leggibile
+// (dall'XML), lo scontrino caricato (file firmato), la fattura nata al tap (copia di
+// cortesia con l'intestazione dell'esercente). L'HTML arriva come JSON e vive in un
+// riquadro: il dominio supabase.co non lo servirebbe come pagina.
+async function viewDoc(id) {
+  main.innerHTML = `<div class="docbar"><a href="#/mese"><button>← Mese</button></a><span class="sub" id="docTitle">Apro il documento…</span><span id="docOpen"></span></div><div class="docframe" id="docFrame"></div>`;
+  const r = await api("render", { document_id: id }, { quiet: true, fn: FN_DOCS });
+  if (r.error) { $("#docTitle").textContent = r.error; return; }
+  const frame = document.createElement("iframe");
+  frame.title = "Documento"; frame.setAttribute("referrerpolicy", "no-referrer");
+  if (r.url) {
+    frame.src = r.url;
+    $("#docTitle").textContent = r.kind === "receipt" ? "Scontrino" : "Fattura";
+    $("#docOpen").innerHTML = `<a href="${esc(r.url)}" target="_blank" rel="noopener"><button class="ghost">Apri in una scheda</button></a>`;
+  } else {
+    frame.srcdoc = r.html;
+    $("#docTitle").textContent = r.title || "Documento";
+    const b = document.createElement("button"); b.className = "ghost"; b.textContent = "Apri in una scheda";
+    b.onclick = () => { const u = URL.createObjectURL(new Blob([r.html], { type: "text/html" })); window.open(u, "_blank", "noopener"); setTimeout(() => URL.revokeObjectURL(u), 60_000); };
+    $("#docOpen").appendChild(b);
+  }
+  $("#docFrame").appendChild(frame);
+}
+
 // ------------------------------------------------------------------ router
 async function route() {
   const h = location.hash || "#/mese";
@@ -476,6 +498,8 @@ async function route() {
   if (claim) return viewClaim(claim[1]);
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", h.startsWith(a.getAttribute("href"))));
   if (role === "partner") return viewMetrics();
+  const doc = /^#\/doc\/([0-9a-f-]{36})$/.exec(h);
+  if (doc) return viewDoc(doc[1]);
   if (h.startsWith("#/eccezioni")) return viewExceptions();
   if (h.startsWith("#/importa")) return viewImport();
   if (h.startsWith("#/metriche")) return viewMetrics();
