@@ -478,6 +478,7 @@ async function viewDoc(id, what = "document") {
     $("#docTitle").textContent = r.kind === "receipt" ? "Scontrino" : "Fattura";
     $("#docOpen").innerHTML = `<a href="${esc(r.url)}" target="_blank" rel="noopener"><button class="ghost">Apri in una scheda</button></a>`;
   } else {
+    if (r.sandbox) frame.setAttribute("sandbox", ""); // una email: niente script, niente form
     frame.srcdoc = r.html;
     $("#docTitle").textContent = r.title || "Documento";
     const b = document.createElement("button"); b.className = "ghost"; b.textContent = "Apri in una scheda";
