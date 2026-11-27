@@ -120,10 +120,11 @@ function monthRange(ym) { const [y, m] = ym.split("-").map(Number); const from =
 function thisMonth() { return new Date().toISOString().slice(0, 7); }
 
 async function api(route, body, opts = {}) {
-  const r = await fetch(`${opts.fn ?? FN}/${route}`, {
-    method: "POST",
+  const get = opts.method === "GET";
+  const r = await fetch(`${opts.fn ?? FN}/${route}${get ? "?" + new URLSearchParams(body) : ""}`, {
+    method: get ? "GET" : "POST",
     headers: { "Content-Type": "application/json", apikey: KEY, Authorization: `Bearer ${session.access_token}` },
-    body: JSON.stringify({ tenant_id: tenant?.id, ...body }),
+    body: get ? undefined : JSON.stringify({ tenant_id: tenant?.id, ...body }),
   });
   const data = await r.json().catch(() => ({ error: `Risposta non valida (${r.status})` }));
   if (!r.ok && !opts.quiet) throw new Error(data.error || `Errore ${r.status}`);
@@ -183,7 +184,7 @@ async function viewMonth() {
   $("#run").onclick = async () => { $("#run").disabled = true; try { const r = await api("pipeline-run", {}); toast(`Pipeline: ${r.matched_auto + r.matched_periodic} abbinati, ${r.exceptions_opened} eccezioni aperte`); viewMonth(); } catch (e) { toast(e.message); $("#run").disabled = false; } };
 
   const [{ data: rows, error }, { data: met }] = await Promise.all([
-    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, status, kind, in_network, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(kind, number, doc_date, supplier_name, gross_amount, vat_amount))")
+    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, status, kind, in_network, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(kind, number, doc_date, supplier_name, gross_amount, vat_amount, courtesy_url:raw->>courtesy_url))")
       .eq("tenant_id", tenant.id).gte("booking_date", from).lte("booking_date", to).in("matches.status", ["auto", "confirmed", "proposed"]).order("booking_date", { ascending: false }).limit(2000),
     sb.from("metrics_monthly").select("*").eq("tenant_id", tenant.id).eq("month", from).maybeSingle(),
   ]);
@@ -199,7 +200,7 @@ async function viewMonth() {
   if (rows.length === 0) { $("#table").innerHTML = `<div class="empty">Nessun movimento in questo mese. Carica un estratto da «Importa».</div>`; return; }
   $("#table").innerHTML = `<div class="scroller"><table><thead><tr><th>Data</th><th>Movimento</th><th>Esercente</th><th class="num">Importo</th><th>Documento</th><th>Stato</th></tr></thead><tbody>${rows.map((t) => {
     const mt = (t.matches ?? [])[0]; const d = mt?.document;
-    const doc = d ? `${d.kind === "receipt" ? "Scontrino" : "Fattura " + (d.number ?? "")} <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>` : `<span class="sub">—</span>`;
+    const doc = d ? `${d.kind === "receipt" ? "Scontrino" : (d.courtesy_url ? `<a href="${esc(d.courtesy_url)}" target="_blank" rel="noopener" title="Apri la copia di cortesia">Fattura ${esc(d.number ?? "")}</a>` : "Fattura " + esc(d.number ?? ""))} <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>` : `<span class="sub">—</span>`;
     const chip = t.in_network ? `<span class="chip rete">In rete · documentata alla fonte</span>` : t.kind ? `<span class="chip closed">${KIND[t.kind] ?? t.kind}</span>` : `<span class="chip ${t.status}">${STATUS[t.status] ?? t.status}</span>`;
     return `<tr><td class="date">${dmy(t.booking_date)}</td><td>${esc(t.raw_description)}</td><td>${esc(t.merchant?.canonical_name ?? t.counterparty_name ?? "")}${t.merchant ? "" : `<span class="sub">non identificato</span>`}</td><td class="num">${eur(t.amount, t.currency)}</td><td>${doc}</td><td>${chip}</td></tr>`;
   }).join("")}</tbody></table></div>`;
@@ -434,8 +435,24 @@ async function viewClaim(token) {
   }
   main.innerHTML = `<div class="card login"><h1>Fatto</h1>
     <p class="lead">${esc(r.merchant ?? "L'esercente")}${r.city ? `, ${esc(r.city)}` : ""} emette la fattura di <b>${eur(r.amount, r.currency)}</b> intestata a <b>${esc(r.company)}</b>.</p>
-    <p class="hint">La trovi in Gatebill già abbinata alla spesa. Non devi fare altro.</p>
-    <div class="row" style="margin-top:12px"><a href="#/mese"><button>Vai al mese</button></a></div></div>`;
+    <p class="hint" id="claimState">Il terminale sta emettendo la fattura…</p>
+    <div class="row" style="margin-top:12px" id="claimActions"><a href="#/mese"><button>Vai al mese</button></a></div></div>`;
+  // Il telefono aspetta che il terminale emetta: appena c'è, il link alla copia di cortesia.
+  const started = Date.now();
+  const tick = async () => {
+    if (!location.hash.includes(token)) return;
+    const st = await api("claim-status", { token }, { quiet: true, fn: FN_POS, method: "GET" });
+    const state = $("#claimState"); if (!state) return;
+    if (st.status === "issued" && st.invoice) {
+      state.textContent = `Fattura ${st.invoice.number} del ${dmy(st.invoice.doc_date)}, ${eur(st.invoice.gross_amount, r.currency)}: è già in Gatebill, abbinata alla spesa.`;
+      if (st.invoice_url) $("#claimActions").insertAdjacentHTML("afterbegin", `<a href="${esc(st.invoice_url)}" target="_blank" rel="noopener"><button class="primary">Apri la fattura</button></a> `);
+      return;
+    }
+    if (st.status === "declined" || st.status === "expired") { state.textContent = "Il terminale non ha emesso la fattura (operazione annullata o scaduta)."; return; }
+    if (Date.now() - started < 120_000) setTimeout(tick, 2500);
+    else state.textContent = "La fattura arriverà in Gatebill appena il terminale la emette: la troverai nel mese, abbinata alla spesa.";
+  };
+  setTimeout(tick, 2000);
 }
 
 // ------------------------------------------------------------------ router
