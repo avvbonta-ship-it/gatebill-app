@@ -184,7 +184,7 @@ async function viewMonth() {
   $("#run").onclick = async () => { $("#run").disabled = true; try { const r = await api("pipeline-run", {}); toast(`Pipeline: ${r.matched_auto + r.matched_periodic} abbinati, ${r.exceptions_opened} eccezioni aperte`); viewMonth(); } catch (e) { toast(e.message); $("#run").disabled = false; } };
 
   const [{ data: rows, error }, { data: met }] = await Promise.all([
-    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, status, kind, in_network, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(kind, number, doc_date, supplier_name, gross_amount, vat_amount, courtesy_url:raw->>courtesy_url))")
+    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, status, kind, in_network, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(kind, number, doc_date, supplier_name, gross_amount, vat_amount, storage_path, courtesy_url:raw->>courtesy_url))")
       .eq("tenant_id", tenant.id).gte("booking_date", from).lte("booking_date", to).in("matches.status", ["auto", "confirmed", "proposed"]).order("booking_date", { ascending: false }).limit(2000),
     sb.from("metrics_monthly").select("*").eq("tenant_id", tenant.id).eq("month", from).maybeSingle(),
   ]);
@@ -200,10 +200,17 @@ async function viewMonth() {
   if (rows.length === 0) { $("#table").innerHTML = `<div class="empty">Nessun movimento in questo mese. Carica un estratto da «Importa».</div>`; return; }
   $("#table").innerHTML = `<div class="scroller"><table><thead><tr><th>Data</th><th>Movimento</th><th>Esercente</th><th class="num">Importo</th><th>Documento</th><th>Stato</th></tr></thead><tbody>${rows.map((t) => {
     const mt = (t.matches ?? [])[0]; const d = mt?.document;
-    const doc = d ? `${d.kind === "receipt" ? "Scontrino" : (d.courtesy_url ? `<a href="${esc(d.courtesy_url)}" target="_blank" rel="noopener" title="Apri la copia di cortesia">Fattura ${esc(d.number ?? "")}</a>` : "Fattura " + esc(d.number ?? ""))} <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>` : `<span class="sub">—</span>`;
+    const doc = d ? `${d.kind === "receipt" ? (d.storage_path ? `<a href="#" data-receipt="${esc(d.storage_path)}" title="Apri lo scontrino">Scontrino</a>` : "Scontrino") : (d.courtesy_url ? `<a href="${esc(d.courtesy_url)}" target="_blank" rel="noopener" title="Apri la copia di cortesia">Fattura ${esc(d.number ?? "")}</a>` : "Fattura " + esc(d.number ?? ""))} <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>` : `<span class="sub">—</span>`;
     const chip = t.in_network ? `<span class="chip rete">In rete · documentata alla fonte</span>` : t.kind ? `<span class="chip closed">${KIND[t.kind] ?? t.kind}</span>` : `<span class="chip ${t.status}">${STATUS[t.status] ?? t.status}</span>`;
     return `<tr><td class="date">${dmy(t.booking_date)}</td><td>${esc(t.raw_description)}</td><td>${esc(t.merchant?.canonical_name ?? t.counterparty_name ?? "")}${t.merchant ? "" : `<span class="sub">non identificato</span>`}</td><td class="num">${eur(t.amount, t.currency)}</td><td>${doc}</td><td>${chip}</td></tr>`;
   }).join("")}</tbody></table></div>`;
+  // Lo scontrino caricato sta nel bucket privato: si apre con un link firmato, valido pochi minuti.
+  $("#table").querySelectorAll("a[data-receipt]").forEach((a) => { a.onclick = async (ev) => {
+    ev.preventDefault();
+    const { data, error } = await sb.storage.from("receipts").createSignedUrl(a.dataset.receipt, 300);
+    if (error || !data?.signedUrl) { alert("Scontrino non disponibile: " + (error?.message ?? "")); return; }
+    window.open(data.signedUrl, "_blank", "noopener");
+  }; });
   $("#export").onclick = () => {
     const lines = [["data", "movimento", "esercente", "importo", "valuta", "documento", "fornitore", "data documento", "iva", "stato"].join(";")];
     for (const t of rows) { const d = (t.matches ?? [])[0]?.document; lines.push([t.booking_date, t.raw_description, t.merchant?.canonical_name ?? t.counterparty_name ?? "", String(t.amount).replace(".", ","), t.currency, d ? (d.kind === "receipt" ? "scontrino" : d.number ?? "fattura") : "", d?.supplier_name ?? "", d?.doc_date ?? "", d?.vat_amount != null ? String(d.vat_amount).replace(".", ",") : "", t.in_network ? "in rete" : t.kind ? (KIND[t.kind] ?? t.kind) : STATUS[t.status]].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")); }
