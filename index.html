@@ -187,7 +187,7 @@ async function viewMonth() {
   $("#run").onclick = async () => { $("#run").disabled = true; try { const r = await api("pipeline-run", {}); toast(`Pipeline: ${r.matched_auto + r.matched_periodic} abbinati, ${r.exceptions_opened} eccezioni aperte`); viewMonth(); } catch (e) { toast(e.message); $("#run").disabled = false; } };
 
   const [{ data: rows, error }, { data: met }] = await Promise.all([
-    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, status, kind, in_network, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(id, kind, number, doc_date, supplier_name, gross_amount, vat_amount))")
+    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, status, kind, in_network, tipo:raw->>type, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(id, kind, number, doc_date, supplier_name, gross_amount, vat_amount))")
       .eq("tenant_id", tenant.id).gte("booking_date", from).lte("booking_date", to).in("matches.status", ["auto", "confirmed", "proposed"]).order("booking_date", { ascending: false }).limit(2000),
     sb.from("metrics_monthly").select("*").eq("tenant_id", tenant.id).eq("month", from).maybeSingle(),
   ]);
@@ -203,7 +203,8 @@ async function viewMonth() {
   if (rows.length === 0) { $("#table").innerHTML = `<div class="empty">Nessun movimento in questo mese. Carica un estratto da «Importa».</div>`; return; }
   $("#table").innerHTML = `<div class="scroller"><table><thead><tr><th>Data</th><th>Movimento</th><th>Esercente</th><th class="num">Importo</th><th>Documento</th><th>Stato</th></tr></thead><tbody>${rows.map((t) => {
     const mt = (t.matches ?? [])[0]; const d = mt?.document;
-    const doc = d ? `<a href="#/doc/${d.id}" title="Apri il documento">${d.kind === "receipt" ? "Scontrino" : d.kind === "self_invoice" ? "Autofattura " + esc(d.number ?? "") : "Fattura " + esc(d.number ?? "")}</a> <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>` : `<span class="sub">—</span>`;
+    const doc = d ? `<a href="#/doc/${d.id}" title="Apri il documento">${d.kind === "receipt" ? "Scontrino" : d.kind === "self_invoice" ? "Autofattura " + esc(d.number ?? "") : "Fattura " + esc(d.number ?? "")}</a> <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>`
+      : `<a href="#/pag/${t.id}" title="Quello che la banca sa di questo pagamento" class="sub">${t.tipo === "transfer" ? "Contabile bonifico" : t.tipo && t.tipo.startsWith("card_") ? "Ricevuta di pagamento" : "Movimento"}</a>${t.kind || t.in_network || t.amount > 0 ? "" : ` <span class="sub">· manca il documento fiscale</span>`}`;
     const chip = t.in_network ? `<span class="chip rete">In rete · documentata alla fonte</span>` : t.kind ? `<span class="chip closed">${KIND[t.kind] ?? t.kind}</span>` : `<span class="chip ${t.status}">${STATUS[t.status] ?? t.status}</span>`;
     return `<tr><td class="date">${dmy(t.booking_date)}</td><td>${esc(t.raw_description)}</td><td>${esc(t.merchant?.canonical_name ?? t.counterparty_name ?? "")}${t.merchant ? "" : `<span class="sub">non identificato</span>`}</td><td class="num">${eur(t.amount, t.currency)}</td><td>${doc}</td><td>${chip}</td></tr>`;
   }).join("")}</tbody></table></div>`;
@@ -464,9 +465,11 @@ async function viewClaim(token) {
 // (dall'XML), lo scontrino caricato (file firmato), la fattura nata al tap (copia di
 // cortesia con l'intestazione dell'esercente). L'HTML arriva come JSON e vive in un
 // riquadro: il dominio supabase.co non lo servirebbe come pagina.
-async function viewDoc(id) {
-  main.innerHTML = `<div class="docbar"><a href="#/mese"><button>← Mese</button></a><span class="sub" id="docTitle">Apro il documento…</span><span id="docOpen"></span></div><div class="docframe" id="docFrame"></div>`;
-  const r = await api("render", { document_id: id }, { quiet: true, fn: FN_DOCS });
+// La riga senza documento apre la ricevuta di pagamento (`#/pag/<id>`): i dati della
+// banca e, in chiaro, se il documento fiscale c'è, manca o non è dovuto.
+async function viewDoc(id, what = "document") {
+  main.innerHTML = `<div class="docbar"><a href="#/mese"><button>← Mese</button></a><span class="sub" id="docTitle">${what === "payment" ? "Apro la ricevuta…" : "Apro il documento…"}</span><span id="docOpen"></span></div><div class="docframe" id="docFrame"></div>`;
+  const r = what === "payment" ? await api("payment", { transaction_id: id }, { quiet: true, fn: FN_DOCS }) : await api("render", { document_id: id }, { quiet: true, fn: FN_DOCS });
   if (r.error) { $("#docTitle").textContent = r.error; return; }
   const frame = document.createElement("iframe");
   frame.title = "Documento"; frame.setAttribute("referrerpolicy", "no-referrer");
@@ -500,6 +503,8 @@ async function route() {
   if (role === "partner") return viewMetrics();
   const doc = /^#\/doc\/([0-9a-f-]{36})$/.exec(h);
   if (doc) return viewDoc(doc[1]);
+  const pag = /^#\/pag\/([0-9a-f-]{36})$/.exec(h);
+  if (pag) return viewDoc(pag[1], "payment");
   if (h.startsWith("#/eccezioni")) return viewExceptions();
   if (h.startsWith("#/importa")) return viewImport();
   if (h.startsWith("#/metriche")) return viewMetrics();
