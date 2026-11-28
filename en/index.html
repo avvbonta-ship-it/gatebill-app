@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gatebill — The invoice is born at payment</title>
+<meta name="description" content="Pay with the company card and a compliant e-invoice made out to your company is issued on the spot and delivered to the Italian tax authority's exchange system. For companies: every transaction with its document. For merchants: no more invoices to write afterwards, free.">
+<link rel="canonical" href="https://gatebill.it/en/">
+<link rel="alternate" hreflang="it" href="https://gatebill.it/">
+<link rel="alternate" hreflang="en" href="https://gatebill.it/en/">
+<meta property="og:title" content="Gatebill — The invoice is born at payment">
+<meta property="og:description" content="E-invoice issued at card payment on the merchant's behalf. Reconciliation of company transactions with their documents. Free pilot.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gatebill.it/en/">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#0a0c11">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Gatebill, home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="8" fill="url(#g1)"/>
+        <defs><linearGradient id="g1" x1="3" y1="3" x2="29" y2="29"><stop stop-color="#5b8cff"/><stop offset="1" stop-color="#38e2d2"/></linearGradient></defs>
+        <path d="M12.5 12.5a5 5 0 0 1 0 7M16 10a8.5 8.5 0 0 1 0 12M19.5 7.5a12 12 0 0 1 0 17" stroke="#0a0c11" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="10" cy="16" r="1.5" fill="#0a0c11"/>
+      </svg>
+      Gatebill
+    </a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#what-changes">What changes</a>
+      <a href="#companies">Companies</a>
+      <a href="#merchants">Merchants</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+      <span class="lang" aria-label="Language"><a href="../" hreflang="it">IT</a><a href="./" aria-current="page" hreflang="en">EN</a></span>
+      <a class="go" href="../app/">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="who" role="group" aria-label="Who are you">
+        <button type="button" data-pick="azienda" aria-pressed="true">Company</button>
+        <button type="button" data-pick="esercente" aria-pressed="false">Shop or restaurant</button>
+        <button type="button" data-pick="studio" aria-pressed="false">Accountant</button>
+      </div>
+
+      <div data-who="azienda" class="on">
+        <h1>The invoice is born <span class="grad">at payment.</span></h1>
+        <p class="lead">Pay with the company card and a compliant e-invoice made out to your company is issued on the spot and delivered to the Italian exchange system (SdI). Nothing to ask at the counter, no receipts to keep, no VAT left on the table.</p>
+      </div>
+      <div data-who="esercente">
+        <h1>The customer pays. <span class="grad">The invoice is done.</span></h1>
+        <p class="lead">An app on your Android payment terminal issues the e-invoice on your behalf the moment a card is tapped, sends it to the tax authority and emails the copy to the customer. Free, without touching your numbering or your acquirer.</p>
+      </div>
+      <div data-who="studio">
+        <h1>Every transaction <span class="grad">with its document.</span></h1>
+        <p class="lead">Clients hand you bank statements full of lines with no supporting document. Gatebill attaches to each transaction the invoice, the receipt or the self-billed invoice, asks for what is missing and, at participating merchants, has the invoice issued at payment.</p>
+      </div>
+
+      <div class="actions on" data-who="azienda">
+        <a class="btn primary" href="../app/#/registrati">Register your company</a>
+        <a class="btn ghost" href="#what-changes">What receipts cost you</a>
+      </div>
+      <div class="actions" data-who="esercente">
+        <a class="btn primary" href="../app/#/esercente">Activate your terminal</a>
+        <a class="btn ghost" href="#merchants">What changes at the counter</a>
+      </div>
+      <div class="actions" data-who="studio">
+        <a class="btn primary" href="../app/#/registrati">Try it with one client</a>
+        <a class="btn ghost" href="#accountants">What you get at month end</a>
+      </div>
+
+      <div class="facts-row">
+        <span><i aria-hidden="true"></i> Free pilot until 30 June 2027</span>
+        <span><i aria-hidden="true"></i> Data hosted in the European Union</span>
+        <span><i aria-hidden="true"></i> The card number is never stored</span>
+      </div>
+
+      <div class="scene" aria-label="Example: from payment to invoice">
+        <div class="slip">
+          <div class="hd"><span><b>Payment</b> · Bar Centrale</span><span class="pill"><i aria-hidden="true"></i> Approved</span></div>
+          <div class="amt">€48.00</div>
+          <div class="kv">
+            <span>Card</span><b>Visa •••• 4421</b>
+            <span>Authorisation</span><b>0C8A1</b>
+            <span>Terminal</span><b>SmartPOS · Cagliari</b>
+            <span>Time</span><b>14:02</b>
+          </div>
+        </div>
+        <div class="beam" aria-hidden="true"></div>
+        <div class="slip inv">
+          <div class="hd"><span><b>Invoice</b> · GB/2026/000127</span><span class="pill"><i aria-hidden="true"></i> Delivered to SdI</span></div>
+          <div class="amt">€48.00</div>
+          <div class="kv">
+            <span>Billed to</span><b>Studio Rossi S.r.l.</b>
+            <span>Net</span><b>39.34</b>
+            <span>VAT 22%</span><b>8.66</b>
+            <span class="tot">Total</span><b>48.00</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">How it works</p>
+        <h2>Three moments. None of them falls on the person at the counter.</h2>
+      </div>
+      <div class="steps">
+        <div class="card step">
+          <span class="n" aria-hidden="true"></span>
+          <h3>You pay as usual</h3>
+          <p>The card taps the merchant's terminal. The Gatebill Cassa app, installed on the SmartPOS, receives amount, time, last four digits and authorisation code. The payment itself does not change and never goes through Gatebill.</p>
+        </div>
+        <div class="card step">
+          <span class="n" aria-hidden="true"></span>
+          <h3>The card says who you are</h3>
+          <p>If the card is registered by a Gatebill company, the buyer is known instantly. If it is not, the payer confirms the request from their phone: no details dictated at the counter, no invoice to chase afterwards.</p>
+        </div>
+        <div class="card step">
+          <span class="n" aria-hidden="true"></span>
+          <h3>Off to the tax authority</h3>
+          <p>Gatebill builds the e-invoice (FatturaPA) on the merchant's behalf, numbers it in a dedicated series, and transmits it to the exchange system. The courtesy copy arrives at once; in the app the transaction already has its document.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what-changes">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">What changes</p>
+        <h2>A receipt is a cost. An invoice is a right you were not exercising.</h2>
+        <p class="lead" style="margin-top:16px">Every time a business payment ends up as a till receipt, VAT is not recovered and the cost is often not deductible. Gatebill closes that gap line by line.</p>
+      </div>
+
+      <div class="bento">
+        <div class="card wide">
+          <h3>Before and after, in your app</h3>
+          <p>Every transaction shows the payment record and, when it is missing, the tax document that should be there. At Gatebill merchants the document is already there at payment.</p>
+          <div class="rowdemo" aria-label="Example row before and after">
+            <div class="r"><span>Date</span><span>Transaction</span><span>Amount</span></div>
+            <div class="r"><span class="d">3 Nov</span><span class="m">Bar Centrale S.n.c. · Cagliari<small>Payment record · <span class="chip miss">tax document missing</span></small></span><span class="amt">−48.00</span></div>
+            <div class="arrowdown">with Gatebill Cassa at the counter</div>
+            <div class="r"><span class="d">3 Nov</span><span class="m">Bar Centrale S.n.c. · Cagliari<small class="ok">Invoice GB/2026/000127 · <span class="chip ok">delivered to SdI</span></small></span><span class="amt">−48.00</span></div>
+          </div>
+        </div>
+
+        <div class="card tall calc" id="calc">
+          <h3>What receipts cost you</h3>
+          <p>Estimate for an Italian company under the ordinary regime: 22% VAT backed out of the gross, 24% corporate tax on the non-deducted cost.</p>
+          <label for="spesa">Card spend without an invoice, per month</label>
+          <div class="in"><span>€</span><input id="spesa" type="number" inputmode="numeric" min="0" step="50" value="1500" aria-describedby="fine"></div>
+          <input id="spesaRange" type="range" min="100" max="10000" step="50" value="1500" aria-label="Monthly spend">
+          <div class="out">
+            <div><span>VAT not recovered, per month</span><b id="iva">€270</b></div>
+            <div><span>Tax on the non-deducted cost, per month</span><b id="imp">€295</b></div>
+            <div class="big"><span>Left outside the company every year</span><b id="anno">€6,780</b></div>
+          </div>
+          <p class="fine" id="fine">An order of magnitude, not tax advice: VAT recovery and cost deductibility depend on the type of expense (meals, fuel and entertainment have their own limits) and on the company's regime. Your accountant has the exact figures.</p>
+        </div>
+
+        <div class="card">
+          <h3>One-tap request</h3>
+          <p>When a document is missing, the request to the merchant or the employee leaves from the app with amount, date and payment reference already filled in.</p>
+        </div>
+        <div class="card">
+          <h3>Mail channel</h3>
+          <p>Forward emails with receipts and attachments to Gatebill. It reads them, finds the right transaction and attaches the document, even when the document is the email itself.</p>
+        </div>
+        <div class="card">
+          <h3>Self-billing and foreign suppliers</h3>
+          <p>Self-billed invoices from the accounting system (TD17 and similar) cover foreign charges: the line counts as documented and nobody has to reconstruct it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="companies">
+    <div class="wrap grid2">
+      <div class="card pane">
+        <p class="label">For companies</p>
+        <h2>Every transaction with its document.</h2>
+        <p class="muted">Gatebill collects the transactions of company accounts and cards and attaches to each one its tax evidence: e-invoice, receipt, self-billed invoice. What is missing, it goes and gets. On the first pilot client, the share of expenses documented automatically went from 4% to 79% in one month.</p>
+        <ul>
+          <li><b>Invoice at payment</b> at Gatebill merchants: made out to your company, without asking.</li>
+          <li><b>Automatic reconciliation</b> with the e-invoices from your accounting system or tax mailbox, scored and confirmed with one tap.</li>
+          <li><b>Payment record</b> for every line, and the request for the missing document sent from the app.</li>
+          <li><b>Mail channel</b> for receipts that arrive by email.</li>
+        </ul>
+        <p class="price">Free pilot until 30 June 2027 <small>for companies registered by 31 March 2027. Afterwards a monthly fee per active user, announced 60 days in advance; no per-invoice cost. Cancel at any time.</small></p>
+        <div class="actions">
+          <a class="btn primary" href="../app/#/registrati">Register your company</a>
+          <a class="btn ghost" href="../app/">Already registered? Sign in</a>
+        </div>
+      </div>
+
+      <div class="card pane lit" id="merchants">
+        <p class="label">For merchants</p>
+        <h2>No more invoices to write afterwards.</h2>
+        <p class="muted">The business customer pays and the invoice is done: issued on your behalf, delivered to the tax authority, copy to them and to you. You keep printing receipts for everyone else.</p>
+        <ul>
+          <li><b>An app on your Android SmartPOS</b> (Nexi): Gatebill Cassa installs from the terminal's marketplace. No new hardware.</li>
+          <li><b>A free, revocable mandate</b>: Gatebill issues on your behalf in a separate series (GB), so your own numbering is untouched.</li>
+          <li><b>Zero cost</b> for the app, the issuing and the transmission. Your terminal and your acquirer stay as they are.</li>
+          <li><b>Monthly summary</b> for your accountant: number, date, customer, net, VAT, SdI outcome; XML and receipts downloadable.</li>
+          <li><b>More business customers</b>: anyone paying with a company card knows they lose no time with you.</li>
+        </ul>
+        <p class="price">Free for the merchant. <small>During the pilot, merchants are activated one by one with direct support.</small></p>
+        <div class="actions">
+          <a class="btn primary" href="../app/#/esercente">Activate your terminal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">Security</p>
+        <h2>The card number never travels.</h2>
+        <p class="lead" style="margin-top:16px">Gatebill is built as a system that handles tax and payment data: each piece of data enters once, in the place designed for it, and leaves a trace.</p>
+      </div>
+
+      <div class="net" aria-label="Data path">
+        <div class="card node">
+          <span class="where">Merchant's terminal</span>
+          <h3>Nexi SmartPOS</h3>
+          <p>The app receives from the terminal only what issuing requires. The payment is already authorised by the card network.</p>
+        </div>
+        <div class="wire"><span>amount · time · last 4 digits · authorisation code · card fingerprint</span></div>
+        <div class="card node">
+          <span class="where">Gatebill · EU, Frankfurt</span>
+          <h3>Issuing and archive</h3>
+          <p>Builds the FatturaPA file, numbers it in the GB series, stores it with the receipts and attaches it to the company's transaction.</p>
+        </div>
+        <div class="wire"><span>FatturaPA XML · SdI receipts</span></div>
+        <div class="card node">
+          <span class="where">Italian Revenue Agency</span>
+          <h3>Exchange system (SdI)</h3>
+          <p>Receives the invoice from an accredited intermediary and returns the delivery receipt, which Gatebill shows to both parties.</p>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div><b>No PAN</b><p>The terminal shares amount, time, network, last four digits, authorisation code and an irreversible fingerprint of the card. The full number never transits and is never stored.</p></div>
+        <div><b>Data in the European Union</b><p>Database, document archive and application functions in Frankfurt, with TLS in transit and encryption at rest.</p></div>
+        <div><b>Tenant isolation</b><p>Row-level access rules in the database: each company sees only its own transactions, documents and users, whichever way it comes in.</p></div>
+        <div><b>Keys never in clear</b><p>Integration keys are stored as digests only; messages arriving from providers (email, SdI receipts) are signature-verified before they are read.</p></div>
+        <div><b>Event log</b><p>Every issuing, match, request and acceptance leaves a line with date, time and author, in an append-only log.</p></div>
+        <div><b>Proven mandate</b><p>The merchant's acceptance keeps the signer's name, date and time, IP address, device and text version (<code>2026-11</code>).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="accountants">
+    <div class="wrap grid2">
+      <div>
+        <p class="label">For accountants</p>
+        <h2>Fewer documents to chase at month end.</h2>
+        <p class="lead" style="margin-top:16px">For the client company, every transaction arrives with its document or with the reason it is missing. For the merchant, invoices issued at payment live in a separate series and export in one go.</p>
+        <div class="actions"><a class="btn ghost" href="../app/#/registrati">Try it with one client</a></div>
+      </div>
+      <div class="facts" style="margin-top:0">
+        <div><b>Monthly summary</b><p>Number, date, customer, net, VAT and SdI outcome of every invoice issued, downloadable and forwardable.</p></div>
+        <div><b>XML and receipts</b><p>The FatturaPA file and the SdI notifications of every invoice, always available for bookkeeping and archiving.</p></div>
+        <div><b>GB series</b><p>Dedicated sequential numbering, reset yearly, separate from the merchant's other invoices.</p></div>
+        <div><b>Traceability</b><p>Every match keeps its method, score and who confirmed it: the final check stays with the client and their advisor.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">FAQ</p>
+        <h2>What people ask before they start.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Who issues the invoice?</summary>
+          <p>The merchant, through Gatebill. Gatebill acts as third-party issuer (art. 21(1), Italian Presidential Decree 633/1972) under a mandate the merchant accepts on the terminal or on the registration page; the file marks Gatebill as issuing party (TZ). Tax responsibility for the invoice stays with the merchant, as with any invoice issued by a third party on their behalf.</p>
+        </details>
+        <details>
+          <summary>How is this different from a receipt?</summary>
+          <p>A till receipt does not give the paying company VAT recovery and, in many cases, cost deduction; and it has to be asked for, kept and explained. With Gatebill the e-invoice is born at payment, made out to the company, without dictating details at the counter; the merchant backs it out of the day's takings as their advisor instructs.</p>
+        </details>
+        <details>
+          <summary>Do I need a new terminal?</summary>
+          <p>No. You need an Android SmartPOS on which the Gatebill Cassa app can be installed. We currently work on Nexi terminals; other Android terminals will follow. Your acquiring contract and fees do not change.</p>
+        </details>
+        <details>
+          <summary>Where does the card data go?</summary>
+          <p>The full card number never transits: Gatebill receives only the last four digits and an irreversible fingerprint, used to recognise the same card next time. No payment data is passed to networks, brands or third parties for marketing.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Nothing for the merchant: app, issuing and transmission are free. For the company the service is free until 30 June 2027 if registered by 31 March 2027; afterwards a monthly fee per active user, announced 60 days in advance, and no per-invoice cost. Cancel at any time.</p>
+        </details>
+        <details>
+          <summary>What if the network or the exchange system is down at payment?</summary>
+          <p>The invoice is built anyway and transmitted as soon as the service is back, within the legal deadline for immediate invoices (12 days from the transaction). Neither the customer nor the merchant has to do anything; both see the status in the app.</p>
+        </details>
+        <details>
+          <summary>Can I use Gatebill if my suppliers do not have the Gatebill terminal?</summary>
+          <p>Yes. Reconciliation of transactions with invoices, the payment record for every line, requests for missing documents and the mail channel work from day one with your account transactions. Invoicing at payment is added as merchants join.</p>
+        </details>
+        <details>
+          <summary>Does Gatebill touch money or my bank account?</summary>
+          <p>No. Gatebill is not a payment service, holds no funds and changes no payment. It reads transactions through the means you choose (statements, accounting system, account access with your consent) and produces documents.</p>
+        </details>
+        <details>
+          <summary>Is Gatebill only for Italy?</summary>
+          <p>Today, yes: it issues Italian e-invoices (FatturaPA) through the national exchange system, and the pilot runs in Italy. The same mechanism — recognising the payer at the terminal and issuing the compliant document on the merchant's behalf — applies to every country adopting mandatory e-invoicing. Terms and privacy documents are currently available in Italian.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="card">
+        <h2>Your next card payment can already have its invoice.</h2>
+        <p class="muted" style="margin:14px auto 0;max-width:44em">Registration takes two minutes with VAT number and SdI recipient code. Pilot merchants are activated by us, one by one.</p>
+        <div class="actions">
+          <a class="btn primary" href="../app/#/registrati">Register your company</a>
+          <a class="btn ghost" href="../app/#/esercente">Activate a terminal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b style="color:var(--ink)">Gatebill</b> is a service of risarcimento.net S.r.l. · Via XX Settembre 25, Cagliari, Italy · VAT IT04080050927 · Certified email <a href="mailto:risarcimento@pec-legal.it">risarcimento@pec-legal.it</a></p>
+      <p>Write to us: <a href="mailto:segreteria@risarcimento.net">segreteria@risarcimento.net</a>. Gatebill is not a payment service, holds no funds and does not replace your accountant.</p>
+    </div>
+    <nav aria-label="Documents">
+      <a href="../condizioni.html">Terms (IT)</a>
+      <a href="../privacy.html">Privacy (IT)</a>
+      <a href="../mandato.html">Invoicing mandate (IT)</a>
+      <a href="../">Italiano</a>
+      <a href="../app/">Sign in</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="stick">
+  <a class="btn primary" href="../app/#/registrati">Register company</a>
+  <a class="btn ghost" href="../app/#/esercente">I'm a merchant</a>
+</div>
+
+<script>
+(() => {
+  const picks = document.querySelectorAll(".who button");
+  function pick(who) {
+    picks.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === who)));
+    document.querySelectorAll(".hero [data-who]").forEach(el => el.classList.toggle("on", el.dataset.who === who));
+  }
+  picks.forEach(b => b.addEventListener("click", () => { pick(b.dataset.pick); history.replaceState(null, "", "#" + b.dataset.pick); }));
+  const h = location.hash.replace("#", "");
+  if (["azienda", "esercente", "studio"].includes(h)) pick(h);
+
+  const spesa = document.getElementById("spesa"), range = document.getElementById("spesaRange");
+  const eur = n => "€" + Math.round(n).toLocaleString("en-GB");
+  function calc(v) {
+    v = Math.max(0, Number(v) || 0);
+    const net = v / 1.22, vat = v - net, tax = net * 0.24;
+    document.getElementById("iva").textContent = eur(vat);
+    document.getElementById("imp").textContent = eur(tax);
+    document.getElementById("anno").textContent = eur((vat + tax) * 12);
+  }
+  spesa.addEventListener("input", () => { range.value = Math.min(10000, Math.max(100, spesa.value || 0)); calc(spesa.value); });
+  range.addEventListener("input", () => { spesa.value = range.value; calc(range.value); });
+  calc(spesa.value);
+})();
+</script>
+</body>
+</html>

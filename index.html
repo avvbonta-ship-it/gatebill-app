@@ -6,97 +6,23 @@
 <title>Gatebill — La fattura nasce al tap</title>
 <meta name="description" content="Paghi con la carta aziendale e la fattura elettronica intestata alla tua impresa parte da sola verso il Sistema di Interscambio. Per le aziende: ogni movimento con il suo documento. Per gli esercenti: niente più fatture da fare dopo, gratis.">
 <link rel="canonical" href="https://gatebill.it/">
+<link rel="alternate" hreflang="it" href="https://gatebill.it/">
+<link rel="alternate" hreflang="en" href="https://gatebill.it/en/">
 <meta property="og:title" content="Gatebill — La fattura nasce al tap">
 <meta property="og:description" content="Fattura elettronica emessa al pagamento con carta, per conto dell'esercente. Riconciliazione dei movimenti aziendali con i documenti. Pilota gratuito.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gatebill.it/">
 <meta property="og:locale" content="it_IT">
-<meta name="theme-color" content="#060a11">
+<meta name="theme-color" content="#0a0c11">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>
 // I vecchi link della app (…/#/registrati, …/#/pag/…) atterrano qui: li porto alla app, che ora vive in /app/.
-if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
+if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(location.hash)) location.replace("app/" + location.hash);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<style>
-/* Scelta del pubblico in testa alla pagina */
-.who { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line-2); border-radius: 24px; background: rgba(13,21,32,.8); margin-top: 22px }
-.who button { font: 500 .9rem/1 var(--sans); color: var(--ink-2); background: transparent; border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer; white-space: nowrap }
-.who button[aria-pressed="true"] { background: var(--cyan); color: var(--cyan-ink); font-weight: 600 }
-.who button:hover:not([aria-pressed="true"]) { color: #fff; background: var(--panel-2) }
-.hero [data-who] { display: none } .hero [data-who].on { display: block }
-.hero .actions[data-who].on { display: flex }
-
-/* Numeri veri */
-.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; background: var(--panel) }
-.nums > div { padding: 22px 24px; border-right: 1px solid var(--line) }
-.nums > div:last-child { border-right: 0 }
-@media (max-width: 760px) { .nums > div { border-right: 0; border-bottom: 1px solid var(--line) } .nums > div:last-child { border-bottom: 0 } }
-.nums b { display: block; font: 700 clamp(2rem, 4vw, 2.8rem)/1 var(--disp); color: var(--cyan); text-shadow: 0 0 24px rgba(63,216,255,.35); letter-spacing: -.01em }
-.nums b small { font-size: .5em; color: var(--ink-2); font-weight: 600; margin-left: 4px }
-.nums p { margin: 10px 0 0; color: var(--ink-2); font-size: .95rem }
-
-/* Bento: cosa cambia */
-.bento { display: grid; gap: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 36px }
-.bento > * { padding: 22px; grid-column: span 2 }
-.bento .wide { grid-column: span 4 }
-.bento .tall { grid-row: span 2 }
-@media (max-width: 980px) { .bento > *, .bento .wide { grid-column: span 3 } }
-@media (max-width: 640px) { .bento { grid-template-columns: 1fr } .bento > *, .bento .wide { grid-column: span 1 } }
-.bento h3 { margin-bottom: 8px }
-.bento p { color: var(--ink-2); margin: 0; font-size: .97rem }
-
-/* Riga della app, prima e dopo */
-.rowdemo { font-family: var(--mono); font-size: 12.5px; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; margin-top: 16px }
-.rowdemo .r { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; padding: 10px 12px; align-items: center; border-top: 1px solid var(--line) }
-.rowdemo .r:first-child { border-top: 0; color: var(--muted); font-size: 11px; letter-spacing: .05em; text-transform: uppercase }
-.rowdemo .d { color: var(--muted) } .rowdemo .m { color: var(--ink) ; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.rowdemo .m small { display: block; color: var(--muted); font-size: 11px }
-.rowdemo .m small.ok { color: var(--green) }
-.rowdemo .amt { color: var(--ink); font-weight: 600 }
-.rowdemo .chip { display: inline-block; border-radius: 4px; padding: 2px 7px; font-size: 11px; font-weight: 600 }
-.rowdemo .chip.miss { background: rgba(255,181,71,.14); color: var(--amber) }
-.rowdemo .chip.ok { background: var(--green-soft); color: var(--green) }
-.arrowdown { text-align: center; color: var(--cyan); font-family: var(--mono); font-size: 12px; padding: 6px 0 }
-
-/* Calcolatore */
-.calc label { display: block; font-size: .9rem; color: var(--ink-2); margin: 14px 0 6px }
-.calc .in { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 12px; background: var(--bg) }
-.calc .in span { color: var(--muted); font-family: var(--mono) }
-.calc input { width: 100%; min-width: 0; font: 600 1.4rem/1.2 var(--disp); color: var(--ink); background: transparent; border: 0; outline: 0; padding: 4px 0 }
-.calc input[type=range] { padding: 0; height: 28px; accent-color: var(--cyan); margin-top: 10px }
-.calc .out { margin-top: 16px; display: grid; gap: 10px }
-.calc .out div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 10px; font-size: .95rem; color: var(--ink-2) }
-.calc .out b { font: 600 1.15rem/1 var(--mono); color: var(--ink); white-space: nowrap }
-.calc .out .big b { font: 700 1.9rem/1 var(--disp); color: var(--cyan); text-shadow: 0 0 20px rgba(63,216,255,.35) }
-.calc .fine { font-size: .8rem; color: var(--muted); margin-top: 12px; line-height: 1.45 }
-
-/* Rete: il percorso dei dati, in colonne che si impilano sul telefono */
-.net { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; margin-top: 34px }
-.net .node { padding: 18px 18px 16px }
-.net .node h3 { font-size: 1.02rem; margin-bottom: 6px }
-.net .node p { margin: 0; font-size: .92rem; color: var(--ink-2) }
-.net .node .where { font: 500 .74rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; display: block }
-.net .wire { display: grid; place-items: center; min-width: 120px; position: relative; font: .76rem/1.35 var(--mono); color: var(--muted); text-align: center; padding: 0 6px }
-.net .wire::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: repeating-linear-gradient(90deg, var(--cyan) 0 6px, transparent 6px 14px); opacity: .8 }
-.net .wire span { background: var(--bg); padding: 6px 8px; border: 1px solid var(--line-2); border-radius: 6px; position: relative; max-width: 200px }
-@media (prefers-reduced-motion: no-preference) { .net .wire::before { animation: flow 1.6s linear infinite } }
-@keyframes flow { to { background-position: 28px 0 } }
-@media (max-width: 860px) {
-  .net { grid-template-columns: 1fr }
-  .net .wire { min-height: 70px; min-width: 0 }
-  .net .wire::before { left: 50%; right: auto; top: 0; bottom: 0; height: auto; width: 1px; background: repeating-linear-gradient(180deg, var(--cyan) 0 6px, transparent 6px 14px) }
-  @keyframes flow { to { background-position: 0 28px } }
-}
-
-/* Barra fissa sul telefono */
-.stick { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: none; gap: 10px; padding: 10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gutter); background: rgba(6,10,17,.9); backdrop-filter: blur(12px); border-top: 1px solid var(--line-2) }
-.stick .btn { flex: 1; justify-content: center; padding: 12px 10px; font-size: .95rem }
-@media (max-width: 680px) { .stick { display: flex } body { padding-bottom: 84px } }
-</style>
 </head>
 <body>
 
@@ -104,9 +30,10 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
   <div class="wrap">
     <a class="brand" href="./" aria-label="Gatebill, pagina iniziale">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M4 10V5h5M28 10V5h-5M4 22v5h5M28 22v5h-5" stroke="#3fd8ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M13 12.5a6 6 0 0 1 0 7M16.5 10a10 10 0 0 1 0 12M20 7.5a14 14 0 0 1 0 17" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="10.5" cy="16" r="1.6" fill="#3fd8ff"/>
+        <rect x="3" y="3" width="26" height="26" rx="8" fill="url(#g1)"/>
+        <defs><linearGradient id="g1" x1="3" y1="3" x2="29" y2="29"><stop stop-color="#5b8cff"/><stop offset="1" stop-color="#38e2d2"/></linearGradient></defs>
+        <path d="M12.5 12.5a5 5 0 0 1 0 7M16 10a8.5 8.5 0 0 1 0 12M19.5 7.5a12 12 0 0 1 0 17" stroke="#0a0c11" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="10" cy="16" r="1.5" fill="#0a0c11"/>
       </svg>
       Gatebill
     </a>
@@ -117,6 +44,7 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
       <a href="#esercenti">Esercenti</a>
       <a href="#sicurezza">Sicurezza</a>
       <a href="#faq">Domande</a>
+      <span class="lang" aria-label="Lingua"><a href="./" aria-current="page" hreflang="it">IT</a><a href="en/" hreflang="en">EN</a></span>
       <a class="go" href="app/">Accedi</a>
     </nav>
   </div>
@@ -125,96 +53,89 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
 <main>
   <section class="hero">
     <div class="wrap">
-      <div>
-        <span class="tag"><i aria-hidden="true"></i> Pilota aperto · gratuito fino al 30 giugno 2027</span>
-        <div class="who" role="group" aria-label="Per chi stai guardando">
-          <button type="button" data-pick="azienda" aria-pressed="true">Azienda</button>
-          <button type="button" data-pick="esercente" aria-pressed="false">Negozio o locale</button>
-          <button type="button" data-pick="studio" aria-pressed="false">Commercialista</button>
-        </div>
-
-        <div data-who="azienda" class="on">
-          <h1>La fattura nasce <em>al tap.</em></h1>
-          <p class="lead">Paghi con la carta aziendale e la fattura elettronica intestata alla tua impresa parte da sola verso il Sistema di Interscambio. Niente da chiedere alla cassa, niente scontrini che si perdono, niente IVA regalata.</p>
-        </div>
-        <div data-who="esercente">
-          <h1>Il cliente paga. <em>La fattura è fatta.</em></h1>
-          <p class="lead">Un'app sul tuo SmartPOS emette la fattura elettronica per tuo conto al momento del pagamento con carta, la trasmette al SdI e manda la copia al cliente. Gratis, senza toccare la tua numerazione né il tuo acquirer.</p>
-        </div>
-        <div data-who="studio">
-          <h1>Ogni movimento <em>con il suo documento.</em></h1>
-          <p class="lead">I clienti ti consegnano estratti conto pieni di righe senza pezza d'appoggio. Gatebill aggancia a ogni movimento la fattura, lo scontrino o l'autofattura, chiede quello che manca e, negli esercenti aderenti, fa nascere la fattura al pagamento.</p>
-        </div>
-
-        <div class="actions on" data-who="azienda">
-          <a class="btn primary" href="app/#/registrati">Registra la tua azienda</a>
-          <a class="btn ghost" href="#cosa-cambia">Quanto ti costano gli scontrini</a>
-        </div>
-        <div class="actions" data-who="esercente">
-          <a class="btn primary" href="app/#/esercente">Attiva il tuo terminale</a>
-          <a class="btn ghost" href="#esercenti">Cosa cambia alla cassa</a>
-        </div>
-        <div class="actions" data-who="studio">
-          <a class="btn primary" href="app/#/registrati">Prova con un cliente</a>
-          <a class="btn ghost" href="#commercialisti">Cosa ricevi a fine mese</a>
-        </div>
-
-        <div class="meta">
-          <span><b>FatturaPA</b> emessa per conto dell'esercente</span>
-          <span><b>SdI</b> via intermediario accreditato</span>
-          <span><b>UE</b> dati a Francoforte</span>
-          <span><b>0</b> numeri di carta conservati</span>
-        </div>
+      <div class="who" role="group" aria-label="Per chi stai guardando">
+        <button type="button" data-pick="azienda" aria-pressed="true">Azienda</button>
+        <button type="button" data-pick="esercente" aria-pressed="false">Negozio o locale</button>
+        <button type="button" data-pick="studio" aria-pressed="false">Commercialista</button>
       </div>
 
-      <div class="hud console" id="console" aria-label="Esempio: la traccia di una fattura emessa al tap">
-        <div class="bar"><i></i><i></i><i></i><span>gatebill · traccia di un tap · esempio</span></div>
-        <div class="log" id="log" aria-live="polite">
-          <div class="ln"><span class="t">14:02:11.408</span><span class="k">TAP</span><span class="v"><b>€ 48,00</b> · carta ****4421 · aut. 0C8A1 · Nexi SmartPOS</span></div>
-          <div class="ln"><span class="t">14:02:11.415</span><span class="k">HASH</span><span class="v">impronta della carta calcolata · <b>il numero completo non lascia il terminale</b></span></div>
-          <div class="ln"><span class="t">14:02:11.471</span><span class="k">MATCH</span><span class="v">cessionario riconosciuto · <b>Studio Rossi S.r.l.</b> · P.IVA 02••••••••3</span></div>
-          <div class="ln"><span class="t">14:02:11.690</span><span class="k">XML</span><span class="v">FatturaPA <b>GB/2026/000127</b> · imponibile 39,34 · IVA 22% 8,66 · MP08</span></div>
-          <div class="ln"><span class="t">14:02:12.004</span><span class="k ok">APP</span><span class="v">copia di cortesia al cliente · movimento <b>agganciato</b> al documento</span></div>
-          <div class="ln"><span class="t">14:23:00.118</span><span class="k">SDI</span><span class="v">trasmessa all'intermediario accreditato · in attesa di ricevuta</span></div>
-          <div class="ln"><span class="t">14:24:41.560</span><span class="k ok">SDI ✓</span><span class="v">ricevuta di consegna <b>RC</b> · id 7f3a…c91e · visibile a entrambi</span></div>
-          <div class="ln"><span class="t">—</span><span class="k">IDLE</span><span class="v">in attesa del prossimo tap<span class="cur" aria-hidden="true"></span></span></div>
-        </div>
-        <div class="foot">
-          <span class="pill"><i aria-hidden="true"></i> copia al cliente in meno di un secondo · SdI entro l'ora</span>
-          <button type="button" id="replay">riproduci</button>
-        </div>
+      <div data-who="azienda" class="on">
+        <h1>La fattura nasce <span class="grad">al pagamento.</span></h1>
+        <p class="lead">Paghi con la carta aziendale e la fattura elettronica intestata alla tua impresa parte da sola verso il Sistema di Interscambio. Niente da chiedere alla cassa, niente scontrini che si perdono, niente IVA regalata.</p>
       </div>
-    </div>
-  </section>
+      <div data-who="esercente">
+        <h1>Il cliente paga. <span class="grad">La fattura è fatta.</span></h1>
+        <p class="lead">Un'app sul tuo SmartPOS emette la fattura elettronica per tuo conto al momento del pagamento con carta, la trasmette al SdI e manda la copia al cliente. Gratis, senza toccare la tua numerazione né il tuo acquirer.</p>
+      </div>
+      <div data-who="studio">
+        <h1>Ogni movimento <span class="grad">con il suo documento.</span></h1>
+        <p class="lead">I clienti ti consegnano estratti conto pieni di righe senza pezza d'appoggio. Gatebill aggancia a ogni movimento la fattura, lo scontrino o l'autofattura, chiede quello che manca e, negli esercenti aderenti, fa nascere la fattura al pagamento.</p>
+      </div>
 
-  <section style="padding-block:0;border-top:0">
-    <div class="wrap">
-      <div class="nums">
-        <div><b>79<small>%</small></b><p>dei movimenti di ottobre documentati in automatico sul primo cliente pilota, partendo dal 4% che il gestionale copriva da solo.</p></div>
-        <div><b>0</b><p>numeri di carta che transitano o vengono conservati: solo ultime quattro cifre e un'impronta irreversibile.</p></div>
-        <div><b>12<small>giorni</small></b><p>il termine di legge per la fattura immediata, rispettato in automatico anche se la rete o il SdI al momento del tap non rispondono.</p></div>
-        <div><b>€ 0</b><p>per l'esercente, sempre. Per l'azienda, gratis fino al 30 giugno 2027 se si registra entro il 31 marzo 2027.</p></div>
+      <div class="actions on" data-who="azienda">
+        <a class="btn primary" href="app/#/registrati">Registra la tua azienda</a>
+        <a class="btn ghost" href="#cosa-cambia">Quanto ti costano gli scontrini</a>
+      </div>
+      <div class="actions" data-who="esercente">
+        <a class="btn primary" href="app/#/esercente">Attiva il tuo terminale</a>
+        <a class="btn ghost" href="#esercenti">Cosa cambia alla cassa</a>
+      </div>
+      <div class="actions" data-who="studio">
+        <a class="btn primary" href="app/#/registrati">Prova con un cliente</a>
+        <a class="btn ghost" href="#commercialisti">Cosa ricevi a fine mese</a>
+      </div>
+
+      <div class="facts-row">
+        <span><i aria-hidden="true"></i> Pilota gratuito fino al 30 giugno 2027</span>
+        <span><i aria-hidden="true"></i> Dati in Unione europea</span>
+        <span><i aria-hidden="true"></i> Il numero della carta non viene mai conservato</span>
+      </div>
+
+      <div class="scene" aria-label="Esempio: dal pagamento alla fattura">
+        <div class="slip">
+          <div class="hd"><span><b>Pagamento</b> · Bar Centrale</span><span class="pill"><i aria-hidden="true"></i> Approvato</span></div>
+          <div class="amt">€ 48,00</div>
+          <div class="kv">
+            <span>Carta</span><b>Visa •••• 4421</b>
+            <span>Autorizzazione</span><b>0C8A1</b>
+            <span>Terminale</span><b>SmartPOS · Cagliari</b>
+            <span>Ora</span><b>14:02</b>
+          </div>
+        </div>
+        <div class="beam" aria-hidden="true"></div>
+        <div class="slip inv">
+          <div class="hd"><span><b>Fattura</b> · GB/2026/000127</span><span class="pill"><i aria-hidden="true"></i> Consegnata al SdI</span></div>
+          <div class="amt">€ 48,00</div>
+          <div class="kv">
+            <span>Intestata a</span><b>Studio Rossi S.r.l.</b>
+            <span>Imponibile</span><b>39,34</b>
+            <span>IVA 22%</span><b>8,66</b>
+            <span class="tot">Totale</span><b>48,00</b>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="come-funziona">
     <div class="wrap">
-      <p class="kicker">Come funziona</p>
-      <h2>Tre momenti. Nessuno è a carico di chi sta alla cassa.</h2>
+      <div class="center">
+        <p class="label">Come funziona</p>
+        <h2>Tre momenti. Nessuno è a carico di chi sta alla cassa.</h2>
+      </div>
       <div class="steps">
-        <div class="hud step">
-          <span class="n">Il pagamento</span>
+        <div class="card step">
+          <span class="n" aria-hidden="true"></span>
           <h3>Paghi come sempre</h3>
           <p>La carta tocca il terminale dell'esercente. L'app Gatebill Cassa, installata sul suo SmartPOS, riceve importo, ora, ultime quattro cifre e codice di autorizzazione. Il pagamento non cambia e non passa da Gatebill.</p>
         </div>
-        <div class="hud step">
-          <span class="n">Il riconoscimento</span>
+        <div class="card step">
+          <span class="n" aria-hidden="true"></span>
           <h3>La carta dice chi sei</h3>
           <p>Se la carta è registrata da un'azienda Gatebill, il cessionario è noto all'istante. Se non lo è, chi paga conferma la richiesta dal proprio telefono: nessun dato dettato al banco, nessuna fattura da chiedere dopo.</p>
         </div>
-        <div class="hud step">
-          <span class="n">La fattura</span>
+        <div class="card step">
+          <span class="n" aria-hidden="true"></span>
           <h3>Parte verso il SdI</h3>
           <p>Gatebill forma la fattura elettronica per conto dell'esercente, numerata nel sezionale dedicato GB, e la trasmette al Sistema di Interscambio. La copia di cortesia arriva subito; nell'app il movimento ha già il suo documento.</p>
         </div>
@@ -224,23 +145,25 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
 
   <section id="cosa-cambia">
     <div class="wrap">
-      <p class="kicker">Cosa cambia</p>
-      <h2>Lo scontrino è un costo. La fattura è un diritto che non stavi esercitando.</h2>
-      <p class="lead">Ogni volta che un pagamento aziendale finisce in uno scontrino, l'IVA non si detrae e il costo spesso non si deduce. Gatebill chiude quel buco riga per riga.</p>
+      <div class="center">
+        <p class="label">Cosa cambia</p>
+        <h2>Lo scontrino è un costo. La fattura è un diritto che non stavi esercitando.</h2>
+        <p class="lead" style="margin-top:16px">Ogni volta che un pagamento aziendale finisce in uno scontrino, l'IVA non si detrae e il costo spesso non si deduce. Gatebill chiude quel buco riga per riga.</p>
+      </div>
 
       <div class="bento">
-        <div class="hud wide">
+        <div class="card wide">
           <h3>Prima e dopo, nella tua app</h3>
-          <p>Ogni movimento mostra la ricevuta del pagamento e, se manca, il documento fiscale che dovrebbe esserci. Negli esercenti Gatebill il documento c'è già al momento del tap.</p>
+          <p>Ogni movimento mostra la ricevuta del pagamento e, se manca, il documento fiscale che dovrebbe esserci. Negli esercenti Gatebill il documento c'è già al momento del pagamento.</p>
           <div class="rowdemo" aria-label="Esempio di riga prima e dopo">
-            <div class="r"><span>data</span><span>movimento</span><span>importo</span></div>
-            <div class="r"><span class="d">03/11</span><span class="m">BAR CENTRALE SNC · CAGLIARI<small>Ricevuta di pagamento · <span class="chip miss">manca il documento fiscale</span></small></span><span class="amt">−48,00</span></div>
-            <div class="arrowdown">↓ con Gatebill Cassa alla cassa</div>
-            <div class="r"><span class="d">03/11</span><span class="m">BAR CENTRALE SNC · CAGLIARI<small class="ok">Fattura GB/2026/000127 · <span class="chip ok">consegnata al SdI</span></small></span><span class="amt">−48,00</span></div>
+            <div class="r"><span>Data</span><span>Movimento</span><span>Importo</span></div>
+            <div class="r"><span class="d">03/11</span><span class="m">Bar Centrale S.n.c. · Cagliari<small>Ricevuta di pagamento · <span class="chip miss">manca il documento fiscale</span></small></span><span class="amt">−48,00</span></div>
+            <div class="arrowdown">con Gatebill Cassa alla cassa</div>
+            <div class="r"><span class="d">03/11</span><span class="m">Bar Centrale S.n.c. · Cagliari<small class="ok">Fattura GB/2026/000127 · <span class="chip ok">consegnata al SdI</span></small></span><span class="amt">−48,00</span></div>
           </div>
         </div>
 
-        <div class="hud tall calc" id="calc">
+        <div class="card tall calc" id="calc">
           <h3>Quanto ti costano gli scontrini</h3>
           <p>Stima per un'azienda in regime ordinario: IVA al 22% scorporata e imposte sul reddito al 24% sul costo non dedotto.</p>
           <label for="spesa">Spese su carta senza fattura, al mese</label>
@@ -254,15 +177,15 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
           <p class="fine" id="fine">Ordine di grandezza, non un calcolo fiscale: la detraibilità dell'IVA e la deducibilità del costo dipendono dal tipo di spesa (pasti, carburante, rappresentanza hanno limiti propri) e dal regime dell'azienda. Il tuo commercialista ha i numeri esatti.</p>
         </div>
 
-        <div class="hud">
+        <div class="card">
           <h3>Richiesta con un tocco</h3>
-          <p>Quando il documento manca, la richiesta all'esercente o al dipendente parte dall'app, con l'importo, la data e il riferimento del pagamento già compilati.</p>
+          <p>Quando il documento manca, la richiesta all'esercente o al dipendente parte dall'app, con importo, data e riferimento del pagamento già compilati.</p>
         </div>
-        <div class="hud">
+        <div class="card">
           <h3>Canale posta</h3>
           <p>Inoltri a Gatebill le email con ricevute e allegati. Le legge, trova il movimento giusto e aggancia il documento, anche quando è il corpo dell'email stessa.</p>
         </div>
-        <div class="hud">
+        <div class="card">
           <h3>Autofatture e estero</h3>
           <p>Le autofatture del gestionale (TD17 e simili) coprono gli addebiti esteri: la riga risulta documentata e il commercialista non deve più ricostruirla.</p>
         </div>
@@ -272,12 +195,12 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
 
   <section id="aziende">
     <div class="wrap grid2">
-      <div class="hud pane" id="per-le-aziende">
-        <p class="kicker">Per le aziende</p>
+      <div class="card pane" id="per-le-aziende">
+        <p class="label">Per le aziende</p>
         <h2>Ogni movimento con il suo documento.</h2>
-        <p class="muted">Gatebill raccoglie i movimenti dei conti e delle carte aziendali e aggancia a ciascuno la prova fiscale: fattura elettronica, scontrino, autofattura. Quello che manca, lo va a prendere.</p>
+        <p class="muted">Gatebill raccoglie i movimenti dei conti e delle carte aziendali e aggancia a ciascuno la prova fiscale: fattura elettronica, scontrino, autofattura. Quello che manca, lo va a prendere. Sul primo cliente pilota la quota di spese documentate in automatico è passata dal 4% al 79% in un mese.</p>
         <ul>
-          <li><b>Fattura al tap</b> negli esercenti Gatebill: intestata alla tua azienda, senza chiederla.</li>
+          <li><b>Fattura al pagamento</b> negli esercenti Gatebill: intestata alla tua azienda, senza chiederla.</li>
           <li><b>Riconciliazione automatica</b> con le fatture elettroniche del gestionale o del cassetto fiscale, con punteggio e conferma a un tocco.</li>
           <li><b>Ricevuta di pagamento</b> per ogni riga, e la richiesta del documento mancante che parte dall'app.</li>
           <li><b>Canale posta</b> per le ricevute che arrivano via email.</li>
@@ -289,8 +212,8 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
         </div>
       </div>
 
-      <div class="hud pane lit" id="esercenti">
-        <p class="kicker">Per gli esercenti</p>
+      <div class="card pane lit" id="esercenti">
+        <p class="label">Per gli esercenti</p>
         <h2>Niente più fatture da fare dopo.</h2>
         <p class="muted">Il cliente aziendale paga e la fattura è fatta: emessa per tuo conto, trasmessa al SdI, con copia a lui e a te. Tu continui a battere lo scontrino a tutti gli altri.</p>
         <ul>
@@ -298,7 +221,7 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
           <li><b>Un mandato, gratuito e revocabile</b>: Gatebill emette per tuo conto in un sezionale separato (serie GB), così la tua numerazione non si tocca.</li>
           <li><b>Zero costi</b> per l'app, l'emissione e la trasmissione. Il terminale e il tuo acquirer restano come sono.</li>
           <li><b>Riepilogo mensile</b> per il commercialista: numero, data, cliente, imponibile, IVA, esito SdI; XML e ricevute scaricabili.</li>
-          <li><b>Più clienti aziendali</b>: l'adesivo «qui la fattura nasce al tap» dice a chi paga con carta aziendale che da te non perde tempo.</li>
+          <li><b>Più clienti aziendali</b>: chi paga con carta aziendale sa che da te non perde tempo.</li>
         </ul>
         <p class="price">Gratis per l'esercente. <small>Nella fase pilota gli esercenti vengono attivati uno a uno, con assistenza diretta.</small></p>
         <div class="actions">
@@ -310,24 +233,26 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
 
   <section id="sicurezza">
     <div class="wrap">
-      <p class="kicker">Sicurezza</p>
-      <h2>Il numero della carta non viaggia. Mai.</h2>
-      <p class="lead">Gatebill è costruito come un sistema che tratta dati fiscali e di pagamento: ogni dato entra una volta, nel posto previsto, e lascia una traccia.</p>
+      <div class="center">
+        <p class="label">Sicurezza</p>
+        <h2>Il numero della carta non viaggia. Mai.</h2>
+        <p class="lead" style="margin-top:16px">Gatebill è costruito come un sistema che tratta dati fiscali e di pagamento: ogni dato entra una volta, nel posto previsto, e lascia una traccia.</p>
+      </div>
 
       <div class="net" aria-label="Percorso dei dati">
-        <div class="hud node">
-          <span class="where">Terminale · esercente</span>
+        <div class="card node">
+          <span class="where">Terminale dell'esercente</span>
           <h3>Nexi SmartPOS</h3>
           <p>L'app riceve dal terminale solo quanto serve all'emissione. Il pagamento è già autorizzato dal circuito.</p>
         </div>
-        <div class="wire"><span>importo · ora · ultime 4 cifre · codice aut. · impronta</span></div>
-        <div class="hud node">
+        <div class="wire"><span>importo · ora · ultime 4 cifre · codice di autorizzazione · impronta della carta</span></div>
+        <div class="card node">
           <span class="where">Gatebill · UE, Francoforte</span>
           <h3>Emissione e archivio</h3>
           <p>Forma la FatturaPA, la numera nel sezionale GB, la conserva con le ricevute e la aggancia al movimento dell'azienda.</p>
         </div>
         <div class="wire"><span>XML FatturaPA · ricevute SdI</span></div>
-        <div class="hud node">
+        <div class="card node">
           <span class="where">Agenzia delle Entrate</span>
           <h3>Sistema di Interscambio</h3>
           <p>Riceve la fattura da un intermediario accreditato e restituisce la ricevuta di consegna, che Gatebill mostra a entrambe le parti.</p>
@@ -348,13 +273,13 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
   <section id="commercialisti">
     <div class="wrap grid2">
       <div>
-        <p class="kicker">Per i commercialisti</p>
+        <p class="label">Per i commercialisti</p>
         <h2>Meno documenti da inseguire a fine mese.</h2>
-        <p class="lead">Per l'azienda cliente, ogni movimento arriva già con il documento o con la ragione per cui manca. Per l'esercente, le fatture emesse al tap vivono in un sezionale separato e si esportano in un colpo.</p>
+        <p class="lead" style="margin-top:16px">Per l'azienda cliente, ogni movimento arriva già con il documento o con la ragione per cui manca. Per l'esercente, le fatture emesse al pagamento vivono in un sezionale separato e si esportano in un colpo.</p>
         <div class="actions"><a class="btn ghost" href="app/#/registrati">Prova con un cliente</a></div>
       </div>
       <div class="facts" style="margin-top:0">
-        <div><b>Riepilogo mensile</b><p>Numero, data, cliente, imponibile, IVA ed esito SdI di ogni fattura emessa al tap, scaricabile e inviabile.</p></div>
+        <div><b>Riepilogo mensile</b><p>Numero, data, cliente, imponibile, IVA ed esito SdI di ogni fattura emessa, scaricabile e inviabile.</p></div>
         <div><b>XML e ricevute</b><p>Il file FatturaPA e le notifiche del SdI di ogni fattura, sempre disponibili per la registrazione e la conservazione.</p></div>
         <div><b>Sezionale GB</b><p>Numerazione progressiva dedicata con azzeramento annuale, distinta dalle altre fatture dell'esercente.</p></div>
         <div><b>Tracciabilità</b><p>Per ogni abbinamento resta il metodo, il punteggio e chi lo ha confermato: il controllo finale è del cliente e del suo consulente.</p></div>
@@ -364,9 +289,11 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
 
   <section id="faq">
     <div class="wrap">
-      <p class="kicker">Domande</p>
-      <h2>Quello che ci chiedono prima di iniziare.</h2>
-      <div class="faq" style="margin-top:28px">
+      <div class="center">
+        <p class="label">Domande</p>
+        <h2>Quello che ci chiedono prima di iniziare.</h2>
+      </div>
+      <div class="faq">
         <details>
           <summary>Chi emette la fattura?</summary>
           <p>L'esercente, per il tramite di Gatebill. Gatebill agisce come terzo emittente (art. 21, comma 1, DPR 633/1972) sulla base di un mandato che l'esercente accetta sul terminale o sulla pagina di registrazione; il file indica Gatebill come soggetto emittente (TZ). La responsabilità fiscale della fattura resta dell'esercente, come per ogni fattura emessa da un terzo per suo conto.</p>
@@ -385,15 +312,15 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
         </details>
         <details>
           <summary>Quanto costa?</summary>
-          <p>Per l'esercente nulla: app, emissione e trasmissione sono gratuite. Per l'azienda il servizio è gratuito fino al 30 giugno 2027 se si registra entro il 31 marzo 2027; poi un canone per utente attivo al mese, comunicato con 60 giorni di preavviso, e nessun costo per fattura emessa al tap. Si recede in ogni momento.</p>
+          <p>Per l'esercente nulla: app, emissione e trasmissione sono gratuite. Per l'azienda il servizio è gratuito fino al 30 giugno 2027 se si registra entro il 31 marzo 2027; poi un canone per utente attivo al mese, comunicato con 60 giorni di preavviso, e nessun costo per fattura. Si recede in ogni momento.</p>
         </details>
         <details>
-          <summary>E se la rete o il SdI non rispondono al momento del tap?</summary>
+          <summary>E se la rete o il SdI non rispondono al momento del pagamento?</summary>
           <p>La fattura viene formata comunque e trasmessa appena il servizio riprende, entro i termini di legge della fattura immediata (12 giorni dall'operazione). Né il cliente né l'esercente devono fare nulla; entrambi vedono lo stato nell'app.</p>
         </details>
         <details>
           <summary>Posso usare Gatebill anche se i miei fornitori non hanno il terminale Gatebill?</summary>
-          <p>Sì. La riconciliazione dei movimenti con le fatture, la ricevuta di pagamento per ogni riga, la richiesta dei documenti mancanti e il canale posta funzionano da subito con i movimenti dei tuoi conti. La fattura al tap si aggiunge man mano che gli esercenti aderiscono.</p>
+          <p>Sì. La riconciliazione dei movimenti con le fatture, la ricevuta di pagamento per ogni riga, la richiesta dei documenti mancanti e il canale posta funzionano da subito con i movimenti dei tuoi conti. La fattura al pagamento si aggiunge man mano che gli esercenti aderiscono.</p>
         </details>
         <details>
           <summary>Gatebill tocca i soldi o il mio conto?</summary>
@@ -405,12 +332,10 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
 
   <section class="cta">
     <div class="wrap">
-      <div class="hud">
-        <div>
-          <h2>Il prossimo pagamento con carta può già avere la sua fattura.</h2>
-          <p class="muted" style="margin:12px 0 0">Registrazione in due minuti con partita IVA e codice destinatario. Gli esercenti del pilota li attiviamo noi, uno a uno.</p>
-        </div>
-        <div class="actions" style="margin-top:0">
+      <div class="card">
+        <h2>Il prossimo pagamento con carta può già avere la sua fattura.</h2>
+        <p class="muted" style="margin:14px auto 0;max-width:44em">Registrazione in due minuti con partita IVA e codice destinatario. Gli esercenti del pilota li attiviamo noi, uno a uno.</p>
+        <div class="actions">
           <a class="btn primary" href="app/#/registrati">Registra la tua azienda</a>
           <a class="btn ghost" href="app/#/esercente">Attiva il terminale</a>
         </div>
@@ -429,12 +354,13 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
       <a href="condizioni.html">Condizioni</a>
       <a href="privacy.html">Privacy</a>
       <a href="mandato.html">Mandato di fatturazione</a>
+      <a href="en/">English</a>
       <a href="app/">Accedi</a>
     </nav>
   </div>
 </footer>
 
-<div class="stick" aria-hidden="false">
+<div class="stick">
   <a class="btn primary" href="app/#/registrati">Registra l'azienda</a>
   <a class="btn ghost" href="app/#/esercente">Sono un esercente</a>
 </div>
@@ -450,23 +376,6 @@ if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
   picks.forEach(b => b.addEventListener("click", () => { pick(b.dataset.pick); history.replaceState(null, "", "#" + b.dataset.pick); }));
   const h = location.hash.replace("#", "");
   if (["azienda", "esercente", "studio"].includes(h)) pick(h);
-
-  // La traccia: gli intervalli ricalcano i tempi scritti, accelerati, e l'attesa del SdI è compressa.
-  const lines = Array.from(document.querySelectorAll("#log .ln"));
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const at = [0, 350, 800, 1350, 1900, 3000, 3700, 4400];
-  let timers = [];
-  function play() {
-    timers.forEach(clearTimeout); timers = [];
-    lines.forEach(l => l.classList.remove("on"));
-    if (reduce) { lines.forEach(l => l.classList.add("on")); return; }
-    lines.forEach((l, i) => timers.push(setTimeout(() => l.classList.add("on"), 400 + at[i])));
-  }
-  document.getElementById("replay").addEventListener("click", play);
-  if ("IntersectionObserver" in window && !reduce) {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { play(); io.disconnect(); } }, { threshold: .3 });
-    io.observe(document.getElementById("console"));
-  } else play();
 
   // Il calcolatore: IVA 22% scorporata dal lordo, imposte 24% sul netto non dedotto.
   const spesa = document.getElementById("spesa"), range = document.getElementById("spesaRange");
