@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagina non trovata — Gatebill</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060a11">
+<script>
+// Su GitHub Pages il sito può stare in una sottocartella (…/gatebill-app/): i link relativi partono da lì.
+(() => { const m = location.pathname.match(/^\/[^/]+\//); const base = location.hostname.endsWith("github.io") && m ? m[0] : "/"; window.BASE = base;
+  document.write('<link rel="stylesheet" href="' + base + 'assets/site.css">'); })();
+</script>
+</head>
+<body>
+<main class="wrap doc" style="min-height:70vh">
+  <p class="version">404 · nessuna pagina a questo indirizzo</p>
+  <h1>Qui non c'è niente da fatturare.</h1>
+  <p>La pagina che cercavi non esiste o si è spostata. La app vive in <a href="/app/" id="appLink">/app/</a>; il resto parte dalla <a href="/" id="homeLink">pagina iniziale</a>.</p>
+</main>
+<script>
+  document.getElementById("appLink").href = BASE + "app/";
+  document.getElementById("homeLink").href = BASE;
+</script>
+</body>
+</html>
