@@ -90,6 +90,7 @@ td.date{white-space:nowrap;color:var(--muted)}
     <a href="#/importa">Importa</a>
     <a href="#/metriche">Metriche</a>
     <a href="#/impostazioni">Impostazioni</a>
+    <a href="#/operazioni" id="navOps" hidden>Esercenti</a>
   </nav>
 </header>
 <main id="main"><div class="empty">Caricamento…</div></main>
@@ -103,6 +104,7 @@ const KEY = "sb_publishable_bl0nCFHXdm-EJoTlRHTTeA_Gpe03hIV";
 const FN = `${SUPABASE_URL}/functions/v1/gatebill`;
 const FN_POS = `${SUPABASE_URL}/functions/v1/gatebill-pos`;   // «Fattura al tap»: funzione separata
 const FN_DOCS = `${SUPABASE_URL}/functions/v1/gatebill-docs`; // documenti: import e fattura leggibile
+const FN_ACCOUNT = `${SUPABASE_URL}/functions/v1/gatebill-account`; // registrazione aziende, operazioni, notifiche SdI
 const sb = createClient(SUPABASE_URL, KEY);
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -116,7 +118,7 @@ const STATUS = { imported: "Importato", merchant_identified: "Esercente trovato"
 const KIND = { payroll: "Stipendio", payout: "Pagamento a cliente", owner: "Socio", tax: "Tasse", internal: "Giroconto", other: "Non è una spesa" };
 const REASON = { merchant_unknown: "Esercente non identificato", document_missing: "Documento non trovato", amount_mismatch: "Importo diverso", wrong_piva: "Documento senza P.IVA del cliente" };
 
-let session = null, tenants = [], tenant = null, role = null;
+let session = null, tenants = [], tenant = null, role = null, isOps = null;
 
 function toast(t, ms = 3500) { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), ms); }
 function monthRange(ym) { const [y, m] = ym.split("-").map(Number); const from = `${ym}-01`; const to = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); return { from, to }; }
@@ -166,7 +168,8 @@ function viewLogin(msg, next) {
     <label>Email</label><input type="email" id="email" autocomplete="username">
     <label>Password</label><input type="password" id="pw" autocomplete="current-password">
     <div class="row" style="margin-top:12px"><button class="primary" id="go">Entra</button></div>
-    <p class="hint" style="margin-top:14px">Non hai ancora un account? Chiedi un invito all'amministratore della tua azienda.</p></div>`;
+    <p class="hint" style="margin-top:14px">La tua azienda non è ancora su Gatebill? <a href="#/registrati">Registrala in due minuti</a>. Sei un dipendente? Chiedi un invito all'amministratore.</p>
+    <p class="hint">Sei un esercente e vuoi la fattura al tap? <a href="#/esercente">Registra la tua attività</a>.</p></div>`;
   const go = async () => {
     const { error } = await sb.auth.signInWithPassword({ email: $("#email").value.trim(), password: $("#pw").value });
     if (error) return viewLogin("Email o password non corrette", next);
@@ -174,6 +177,95 @@ function viewLogin(msg, next) {
   };
   $("#go").onclick = go;
   $("#pw").onkeydown = (e) => { if (e.key === "Enter") go(); };
+}
+
+
+// ------------------------------------------------------------------ registrazione azienda (self-service)
+function pivaOk(p) { if (!/^\d{11}$/.test(p)) return false; let t = 0; for (let i = 0; i < 10; i++) { const n = +p[i]; if (i % 2 === 0) t += n; else { const d = n * 2; t += d > 9 ? d - 9 : d; } } return (10 - t % 10) % 10 === +p[10]; }
+function viewSignup(msg) {
+  $("#nav").hidden = true;
+  main.innerHTML = `<div class="card login" style="max-width:520px"><h1>Registra la tua azienda</h1>
+    <p class="hint">Due minuti. Da subito: i movimenti del conto con il loro documento, le fatture intestate all'azienda al momento del pagamento negli esercenti con Gatebill, la posta che si aggancia da sola.</p>
+    ${msg ? `<div class="msg err">${esc(msg)}</div>` : ""}
+    <label>Ragione sociale</label><input id="c_name" placeholder="Es. Rossi S.r.l.">
+    <div class="row" style="gap:10px"><div style="flex:1"><label>Partita IVA</label><input id="c_piva" inputmode="numeric" placeholder="11 cifre"></div><div style="flex:1"><label>Codice destinatario SdI</label><input id="c_sdi" placeholder="7 caratteri" style="text-transform:uppercase"></div></div>
+    <label>PEC (se non hai il codice SdI)</label><input id="c_pec" type="email" placeholder="azienda@pec.it">
+    <div class="row" style="gap:10px"><div style="flex:2"><label>Indirizzo</label><input id="c_addr"></div><div style="flex:1"><label>CAP</label><input id="c_cap" inputmode="numeric"></div></div>
+    <div class="row" style="gap:10px"><div style="flex:2"><label>Comune</label><input id="c_city"></div><div style="flex:1"><label>Prov.</label><input id="c_prov" maxlength="2" style="text-transform:uppercase"></div></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <label>Il tuo nome</label><input id="u_name" autocomplete="name">
+    <label>Email di lavoro</label><input id="u_email" type="email" autocomplete="username">
+    <label>Password (almeno 8 caratteri)</label><input id="u_pw" type="password" autocomplete="new-password">
+    <input id="u_web" style="display:none" tabindex="-1" autocomplete="off">
+    <p class="hint">Registrandoti accetti le <a href="#/condizioni" target="_blank">condizioni del servizio</a> e l'<a href="#/privacy" target="_blank">informativa privacy</a>. L'azienda resta titolare dei suoi dati; Gatebill li tratta per conto suo, in Europa.</p>
+    <div class="row" style="margin-top:12px"><button class="primary" id="go">Crea l'azienda</button><a href="#/accesso" style="margin-left:12px">Ho già un account</a></div></div>`;
+  $("#go").onclick = async () => {
+    const piva = $("#c_piva").value.replace(/\D/g, "");
+    if (!pivaOk(piva)) return viewSignup("Partita IVA non valida: controlla le 11 cifre");
+    const email = $("#u_email").value.trim(), password = $("#u_pw").value;
+    const body = { company: { name: $("#c_name").value, piva, sdi_code: $("#c_sdi").value, pec: $("#c_pec").value, address: $("#c_addr").value, cap: $("#c_cap").value, city: $("#c_city").value, province: $("#c_prov").value },
+      user: { email, password, display_name: $("#u_name").value }, website: $("#u_web").value };
+    $("#go").disabled = true; $("#go").textContent = "Un attimo…";
+    const r = await fetch(`${FN_ACCOUNT}/signup`, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(body) }).then((x) => x.json()).catch(() => ({ error: "Rete non raggiungibile" }));
+    if (r.error) { const keep = { ...body }; viewSignup(r.error); for (const [k, v] of [["c_name", keep.company.name], ["c_piva", piva], ["c_sdi", keep.company.sdi_code], ["c_pec", keep.company.pec], ["c_addr", keep.company.address], ["c_cap", keep.company.cap], ["c_city", keep.company.city], ["c_prov", keep.company.province], ["u_name", keep.user.display_name], ["u_email", email]]) $("#" + k).value = v ?? ""; return; }
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) return viewLogin("Azienda creata: entra con email e password");
+    tenants = []; store.set("gb.tenant", r.tenant_id); location.hash = "#/mese"; route();
+  };
+}
+
+// ------------------------------------------------------------------ esercente: registrazione dal web (senza terminale)
+function viewMerchantSignup(msg) {
+  $("#nav").hidden = true;
+  main.innerHTML = `<div class="card login" style="max-width:560px"><h1>Fattura al tap per la tua attività</h1>
+    <p class="hint">Il cliente aziendale paga con la carta e la fattura intestata alla sua azienda nasce da sola: emessa per tuo conto, trasmessa a SdI, conservata, con una copia nel tuo gestionale. Tu non scrivi più una fattura. Gratis per l'esercente.</p>
+    ${msg ? `<div class="msg err">${esc(msg)}</div>` : ""}
+    <label>Denominazione (come in fattura)</label><input id="m_name">
+    <div class="row" style="gap:10px"><div style="flex:1"><label>Partita IVA</label><input id="m_piva" inputmode="numeric"></div><div style="flex:1"><label>Codice fiscale (se diverso)</label><input id="m_cf" style="text-transform:uppercase"></div></div>
+    <div class="row" style="gap:10px"><div style="flex:2"><label>Indirizzo</label><input id="m_addr"></div><div style="flex:1"><label>CAP</label><input id="m_cap" inputmode="numeric"></div></div>
+    <div class="row" style="gap:10px"><div style="flex:2"><label>Comune</label><input id="m_city"></div><div style="flex:1"><label>Prov.</label><input id="m_prov" maxlength="2" style="text-transform:uppercase"></div></div>
+    <div class="row" style="gap:10px"><div style="flex:1"><label>Regime</label><select id="m_regime"><option value="RF01">Ordinario</option><option value="RF19">Forfettario</option></select></div><div style="flex:1"><label>IVA abituale</label><select id="m_vat"><option value="22">22%</option><option value="10">10% (bar, ristoranti, alberghi)</option><option value="4">4%</option><option value="0">0% (forfettario / esente)</option></select></div></div>
+    <div class="row" style="gap:10px"><div style="flex:1"><label>Email</label><input id="m_email" type="email"></div><div style="flex:1"><label>Telefono</label><input id="m_phone" inputmode="tel"></div></div>
+    <label>PEC (per le comunicazioni fiscali)</label><input id="m_pec" type="email">
+    <label>Chi accetta il mandato (nome e cognome del titolare o legale rappresentante)</label><input id="m_by">
+    <div class="card" style="background:var(--neutral);font-size:13px;line-height:1.5"><b>Mandato di fatturazione</b> (versione 2026-11). L'esercente incarica Gatebill (risarcimento.net S.r.l., P.IVA 04080050927) di emettere per suo conto, ai sensi dell'art. 21, comma 1, DPR 633/1972, le fatture elettroniche relative ai pagamenti con carta dei clienti che ne fanno richiesta attraverso Gatebill, con numerazione in sezionale dedicato (serie GB), e di trasmetterle al Sistema di Interscambio. L'esercente resta responsabile dei dati fiscali comunicati e della corretta annotazione nei propri registri; Gatebill consegna copia di ogni fattura e il riepilogo mensile per il commercialista. Il mandato è gratuito e revocabile in ogni momento. <a href="#/mandato" target="_blank">Testo completo</a>.</div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="m_ok" style="width:auto;margin-top:4px"> <span>Accetto il mandato e dichiaro di poter impegnare l'attività.</span></label>
+    <div class="row" style="margin-top:12px"><button class="primary" id="go">Registra l'attività</button></div></div>`;
+  $("#go").onclick = async () => {
+    const piva = $("#m_piva").value.replace(/\D/g, "");
+    if (!pivaOk(piva)) return toast("Partita IVA non valida");
+    if (!$("#m_ok").checked || $("#m_by").value.trim().length < 3) return toast("Serve il nome di chi accetta il mandato e la spunta");
+    const body = { platform: "web", piva, cf: $("#m_cf").value || null, name: $("#m_name").value, address: $("#m_addr").value, cap: $("#m_cap").value, city: $("#m_city").value, province: $("#m_prov").value,
+      regime_fiscale: $("#m_regime").value, vat_rate_default: Number($("#m_vat").value), email: $("#m_email").value, phone: $("#m_phone").value, pec: $("#m_pec").value, accept: true, accepted_by: $("#m_by").value.trim(), label: "registrazione web" };
+    $("#go").disabled = true;
+    const r = await fetch(`${FN_POS}/register`, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(body) }).then((x) => x.json()).catch(() => ({ error: "Rete non raggiungibile" }));
+    if (r.error) { $("#go").disabled = false; return toast(r.error); }
+    main.innerHTML = `<div class="card login" style="max-width:560px"><h1>Grazie, ${esc(body.name)}</h1>
+      <div class="msg ok">${r.status === "active" ? "La tua attività è attiva: le fatture al tap partono subito." : "Attività registrata. Gatebill verifica i dati e ti attiva, di solito entro un giorno lavorativo: ti scriviamo a " + esc(body.email || "l'indirizzo indicato") + "."}</div>
+      <p>Poi: se hai un Nexi SmartPOS, installa <b>Gatebill Cassa</b> dal marketplace del terminale e accedi con la stessa partita IVA. Negli altri casi ti contattiamo noi.</p>
+      <p class="hint">Codice della registrazione: <code>${esc(String(r.merchant_id).slice(0, 8))}</code></p></div>`;
+  };
+}
+
+// ------------------------------------------------------------------ operazioni Gatebill: esercenti da attivare
+async function viewOps() {
+  main.innerHTML = `<h1>Esercenti</h1><div id="opsBox"><div class="empty">Caricamento…</div></div>`;
+  const r = await api("ops/merchants", {}, { fn: FN_ACCOUNT, method: "GET", quiet: true });
+  if (r.error) { $("#opsBox").innerHTML = `<div class="msg err">${esc(r.error)}</div>`; return; }
+  const st = { pending: "Da attivare", active: "Attivo", suspended: "Sospeso" };
+  const rows = (r.merchants ?? []).map((m) => {
+    const inv = Object.entries(m.invoices ?? {}).map(([k, v]) => `${v} ${k}`).join(", ") || "—";
+    const dev = (m.pos_devices ?? []).map((d) => `${d.platform}${d.label ? " · " + esc(d.label) : ""}`).join("<br>") || "—";
+    return `<tr><td>${esc(m.name)}<br><span class="sub">P.IVA ${esc(m.piva)}${m.city ? " · " + esc(m.city) : ""}</span></td><td>${esc(m.email ?? "")}<br><span class="sub">${esc(m.phone ?? "")}</span></td><td>${dev}</td><td>${esc(m.mandate_accepted_by ?? "—")}<br><span class="sub">${m.mandate_accepted_at ? dmy(m.mandate_accepted_at) : ""}</span></td><td>${inv}</td><td><span class="chip ${m.status === "active" ? "matched_auto" : m.status === "pending" ? "exception" : "imported"}">${st[m.status] ?? m.status}</span></td>
+      <td>${m.status !== "active" ? `<button class="primary" data-act="active" data-id="${m.id}">Attiva</button>` : `<button data-act="suspended" data-id="${m.id}">Sospendi</button>`}</td></tr>`;
+  }).join("");
+  $("#opsBox").innerHTML = rows ? `<table><thead><tr><th>Esercente</th><th>Contatti</th><th>Terminali</th><th>Mandato</th><th>Fatture</th><th>Stato</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : `<div class="empty">Nessun esercente registrato.</div>`;
+  $("#opsBox").querySelectorAll("button[data-act]").forEach((b) => b.onclick = async () => {
+    b.disabled = true;
+    const x = await api("ops/activate", { merchant_id: b.dataset.id, status: b.dataset.act }, { fn: FN_ACCOUNT, quiet: true });
+    if (x.error) { toast(x.error); b.disabled = false; return; }
+    toast(`${x.updated.name}: ${st[x.updated.status]}`); viewOps();
+  });
 }
 
 // ------------------------------------------------------------------ mese
@@ -494,6 +586,8 @@ async function route() {
   const m = /^#\/carica\/([0-9a-f]{32})$/.exec(h);
   if (m) return viewUpload(m[1]);
   const claim = /^#\/t\/([0-9a-f]{32})$/.exec(h);
+  if (h.startsWith("#/registrati")) return viewSignup();
+  if (h.startsWith("#/esercente")) return viewMerchantSignup();
   if (!session) { $("#nav").hidden = true; return viewLogin(claim ? "Accedi per intestare la fattura alla tua azienda" : undefined, claim ? h : undefined); }
   if (!tenants.length) {
     try { await loadTenants(); } catch (e) { return viewLogin(e.message); }
@@ -501,6 +595,8 @@ async function route() {
   }
   if (claim) return viewClaim(claim[1]);
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", h.startsWith(a.getAttribute("href"))));
+  if (isOps === null) { isOps = false; api("ops/me", {}, { fn: FN_ACCOUNT, method: "GET", quiet: true }).then((r) => { isOps = !!r.ops; $("#navOps").hidden = !isOps; }).catch(() => {}); }
+  if (h.startsWith("#/operazioni")) return viewOps();
   if (role === "partner") return viewMetrics();
   const doc = /^#\/doc\/([0-9a-f-]{36})$/.exec(h);
   if (doc) return viewDoc(doc[1]);
