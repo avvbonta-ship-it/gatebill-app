@@ -39,6 +39,7 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
     </a>
     <nav aria-label="Sezioni">
       <a href="#come-funziona">Come funziona</a>
+      <a href="#documenti">Scontrino o fattura</a>
       <a href="#cosa-cambia">Cosa cambia</a>
       <a href="#aziende">Aziende</a>
       <a href="#esercenti">Esercenti</a>
@@ -61,7 +62,7 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
 
       <div data-who="azienda" class="on">
         <h1>La fattura nasce <span class="grad">al pagamento.</span></h1>
-        <p class="lead">Paghi con la carta aziendale e la fattura elettronica intestata alla tua impresa parte da sola verso il Sistema di Interscambio. Niente da chiedere alla cassa, niente scontrini che si perdono, niente IVA regalata.</p>
+        <p class="lead">Paghi con la carta aziendale e la fattura elettronica intestata alla tua impresa parte da sola verso il Sistema di Interscambio. Niente da chiedere alla cassa, niente fatture da reclamare dopo, niente IVA regalata.</p>
       </div>
       <div data-who="esercente">
         <h1>Il cliente paga. <span class="grad">La fattura è fatta.</span></h1>
@@ -74,7 +75,7 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
 
       <div class="actions on" data-who="azienda">
         <a class="btn primary" href="app/#/registrati">Registra la tua azienda</a>
-        <a class="btn ghost" href="#cosa-cambia">Quanto ti costano gli scontrini</a>
+        <a class="btn ghost" href="#cosa-cambia">Quanto costa comprare senza fattura</a>
       </div>
       <div class="actions" data-who="esercente">
         <a class="btn primary" href="app/#/esercente">Attiva il tuo terminale</a>
@@ -143,12 +144,39 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
     </div>
   </section>
 
+  <section id="documenti">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">Scontrino, fattura, ricevuta</p>
+        <h2>Tre documenti diversi. Gatebill non li confonde.</h2>
+        <p class="lead" style="margin-top:16px">Ogni acquisto lascia una prova del pagamento e, a seconda di chi compra, un documento fiscale. Gatebill tiene i tre separati e mette ciascuno al suo posto.</p>
+      </div>
+      <div class="grid3" style="margin-top:40px">
+        <div class="card pane">
+          <h3>Lo scontrino</h3>
+          <p class="muted">Il documento commerciale che la cassa rilascia a chiunque. Prova l'acquisto, serve al consumatore per garanzia e cambio. Non è intestato e non dà a un'impresa la detrazione dell'IVA.</p>
+          <p class="muted"><b style="color:var(--ink)">Per chi:</b> i clienti privati.<br><b style="color:var(--ink)">Con Gatebill:</b> resta com'è. Se un'azienda lo carica per una piccola spesa, viene agganciato al movimento. Per i privati, lo scontrino che arriva nell'app al posto della carta è la prossima fase.</p>
+        </div>
+        <div class="card pane lit">
+          <h3>La fattura</h3>
+          <p class="muted">La fattura elettronica, intestata a un'impresa o a un professionista, trasmessa al Sistema di Interscambio. Dà IVA detraibile e costo deducibile. È il documento che spetta a chi compra per lavoro.</p>
+          <p class="muted"><b style="color:var(--ink)">Per chi:</b> aziende e professionisti.<br><b style="color:var(--ink)">Con Gatebill:</b> nasce al pagamento, emessa dall'esercente per il tramite di Gatebill, e per quella vendita prende il posto dello scontrino.</p>
+        </div>
+        <div class="card pane">
+          <h3>La ricevuta di pagamento</h3>
+          <p class="muted">Quello che la banca o il circuito sanno: data e ora, esercente, importo, carta, codice di autorizzazione. Prova che hai pagato, ma non è un documento fiscale: non sostituisce né lo scontrino né la fattura.</p>
+          <p class="muted"><b style="color:var(--ink)">Per chi:</b> chi tiene i conti.<br><b style="color:var(--ink)">Con Gatebill:</b> c'è su ogni movimento, e dice se il documento fiscale esiste, non è dovuto o manca.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="cosa-cambia">
     <div class="wrap">
       <div class="center">
         <p class="label">Cosa cambia</p>
-        <h2>Lo scontrino è un costo. La fattura è un diritto che non stavi esercitando.</h2>
-        <p class="lead" style="margin-top:16px">Ogni volta che un pagamento aziendale finisce in uno scontrino, l'IVA non si detrae e il costo spesso non si deduce. Gatebill chiude quel buco riga per riga.</p>
+        <h2>Per un'impresa lo scontrino non è il documento giusto. La fattura sì.</h2>
+        <p class="lead" style="margin-top:16px">Quando un acquisto aziendale si chiude con uno scontrino, l'IVA non si detrae e il costo spesso non si deduce. Gatebill fa nascere la fattura al pagamento e aggancia a ogni movimento il documento che gli spetta.</p>
       </div>
 
       <div class="bento">
@@ -164,7 +192,7 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
         </div>
 
         <div class="card tall calc" id="calc">
-          <h3>Quanto ti costano gli scontrini</h3>
+          <h3>Quanto costa comprare senza fattura</h3>
           <p>Stima per un'azienda in regime ordinario: IVA al 22% scorporata e imposte sul reddito al 24% sul costo non dedotto.</p>
           <label for="spesa">Spese su carta senza fattura, al mese</label>
           <div class="in"><span>€</span><input id="spesa" type="number" inputmode="numeric" min="0" step="50" value="1500" aria-describedby="fine"></div>
@@ -198,7 +226,7 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
       <div class="card pane" id="per-le-aziende">
         <p class="label">Per le aziende</p>
         <h2>Ogni movimento con il suo documento.</h2>
-        <p class="muted">Gatebill raccoglie i movimenti dei conti e delle carte aziendali e aggancia a ciascuno la prova fiscale: fattura elettronica, scontrino, autofattura. Quello che manca, lo va a prendere. Sul primo cliente pilota la quota di spese documentate in automatico è passata dal 4% al 79% in un mese.</p>
+        <p class="muted">Gatebill raccoglie i movimenti dei conti e delle carte aziendali e aggancia a ciascuno il suo documento: fattura elettronica, autofattura o, per le piccole spese, lo scontrino caricato. Quello che manca, lo va a prendere. Sul primo cliente pilota la quota di spese documentate in automatico è passata dal 4% al 79% in un mese.</p>
         <ul>
           <li><b>Fattura al pagamento</b> negli esercenti Gatebill: intestata alla tua azienda, senza chiederla.</li>
           <li><b>Riconciliazione automatica</b> con le fatture elettroniche del gestionale o del cassetto fiscale, con punteggio e conferma a un tocco.</li>
@@ -215,7 +243,7 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
       <div class="card pane lit" id="esercenti">
         <p class="label">Per gli esercenti</p>
         <h2>Niente più fatture da fare dopo.</h2>
-        <p class="muted">Il cliente aziendale paga e la fattura è fatta: emessa per tuo conto, trasmessa al SdI, con copia a lui e a te. Tu continui a battere lo scontrino a tutti gli altri.</p>
+        <p class="muted">Il cliente aziendale paga e la fattura è fatta: emessa per tuo conto, trasmessa al SdI, con copia a lui e a te. Per quella vendita la fattura prende il posto dello scontrino; ai clienti privati continui a batterlo come sempre.</p>
         <ul>
           <li><b>Un'app sul tuo SmartPOS Android</b> (Nexi): Gatebill Cassa si installa dal marketplace del terminale. Nessun hardware nuovo.</li>
           <li><b>Un mandato, gratuito e revocabile</b>: Gatebill emette per tuo conto in un sezionale separato (serie GB), così la tua numerazione non si tocca.</li>
@@ -300,7 +328,11 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
         </details>
         <details>
           <summary>Che differenza c'è rispetto allo scontrino?</summary>
-          <p>Il documento commerciale (lo scontrino) non dà all'impresa che paga la detrazione dell'IVA e, in molti casi, la deduzione del costo; e va chiesto, conservato, spiegato. Con Gatebill la fattura elettronica nasce al momento del pagamento, intestata all'azienda, senza dettare i dati al banco; l'esercente la scorpora dai corrispettivi del giorno secondo le indicazioni del suo consulente.</p>
+          <p>Sono due documenti diversi. Lo scontrino (documento commerciale) è quello che la cassa rilascia a chiunque: prova l'acquisto e serve al consumatore, ma non è intestato e non dà all'impresa la detrazione dell'IVA né, in genere, la deduzione del costo. La fattura elettronica è il documento che spetta a un'impresa o a un professionista: intestata, trasmessa al SdI, con IVA detraibile e costo deducibile. Con Gatebill la fattura nasce al pagamento e per quella vendita prende il posto dello scontrino; se la cassa lo ha già battuto, il consulente dell'esercente lo scorpora dai corrispettivi del giorno.</p>
+        </details>
+        <details>
+          <summary>E lo scontrino digitale per i clienti privati?</summary>
+          <p>È la fase successiva di Gatebill, distinta da questa: lo stesso riconoscimento al pagamento consegnerà lo scontrino nell'app del cliente privato, al posto della carta termica, utile per garanzie e resi. Il pilota di oggi riguarda le imprese e la fattura.</p>
         </details>
         <details>
           <summary>Serve un nuovo POS?</summary>

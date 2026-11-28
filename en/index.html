@@ -35,6 +35,7 @@
     </a>
     <nav aria-label="Sections">
       <a href="#how">How it works</a>
+      <a href="#documents">Receipt or invoice</a>
       <a href="#what-changes">What changes</a>
       <a href="#companies">Companies</a>
       <a href="#merchants">Merchants</a>
@@ -57,7 +58,7 @@
 
       <div data-who="azienda" class="on">
         <h1>The invoice is born <span class="grad">at payment.</span></h1>
-        <p class="lead">Pay with the company card and a compliant e-invoice made out to your company is issued on the spot and delivered to the Italian exchange system (SdI). Nothing to ask at the counter, no receipts to keep, no VAT left on the table.</p>
+        <p class="lead">Pay with the company card and a compliant e-invoice made out to your company is issued on the spot and delivered to the Italian exchange system (SdI). Nothing to ask at the counter, no invoices to chase afterwards, no VAT left on the table.</p>
       </div>
       <div data-who="esercente">
         <h1>The customer pays. <span class="grad">The invoice is done.</span></h1>
@@ -70,7 +71,7 @@
 
       <div class="actions on" data-who="azienda">
         <a class="btn primary" href="../app/#/registrati">Register your company</a>
-        <a class="btn ghost" href="#what-changes">What receipts cost you</a>
+        <a class="btn ghost" href="#what-changes">What buying without an invoice costs</a>
       </div>
       <div class="actions" data-who="esercente">
         <a class="btn primary" href="../app/#/esercente">Activate your terminal</a>
@@ -139,12 +140,39 @@
     </div>
   </section>
 
+  <section id="documents">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">Receipt, invoice, payment record</p>
+        <h2>Three different documents. Gatebill keeps them apart.</h2>
+        <p class="lead" style="margin-top:16px">Every purchase leaves a proof of payment and, depending on who is buying, a tax document. Gatebill keeps the three separate and puts each in its place.</p>
+      </div>
+      <div class="grid3" style="margin-top:40px">
+        <div class="card pane">
+          <h3>The receipt</h3>
+          <p class="muted">The till receipt (documento commerciale) the register hands to anyone. It proves the purchase and serves the consumer for warranty and returns. It is not made out to anyone and gives a company no VAT recovery.</p>
+          <p class="muted"><b style="color:var(--ink)">For:</b> private customers.<br><b style="color:var(--ink)">With Gatebill:</b> unchanged. If a company uploads one for a small expense, it is attached to the transaction. For consumers, a receipt delivered into the app instead of paper is the next phase.</p>
+        </div>
+        <div class="card pane lit">
+          <h3>The invoice</h3>
+          <p class="muted">The e-invoice, made out to a company or a professional and delivered through the national exchange system. It gives VAT recovery and cost deduction. It is the document that belongs to whoever buys for work.</p>
+          <p class="muted"><b style="color:var(--ink)">For:</b> companies and professionals.<br><b style="color:var(--ink)">With Gatebill:</b> it is born at payment, issued by the merchant through Gatebill, and for that sale it takes the place of the receipt.</p>
+        </div>
+        <div class="card pane">
+          <h3>The payment record</h3>
+          <p class="muted">What the bank or the card network knows: date and time, merchant, amount, card, authorisation code. It proves you paid, but it is not a tax document: it replaces neither the receipt nor the invoice.</p>
+          <p class="muted"><b style="color:var(--ink)">For:</b> whoever keeps the books.<br><b style="color:var(--ink)">With Gatebill:</b> it is on every transaction, and says whether the tax document exists, is not due, or is missing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="what-changes">
     <div class="wrap">
       <div class="center">
         <p class="label">What changes</p>
-        <h2>A receipt is a cost. An invoice is a right you were not exercising.</h2>
-        <p class="lead" style="margin-top:16px">Every time a business payment ends up as a till receipt, VAT is not recovered and the cost is often not deductible. Gatebill closes that gap line by line.</p>
+        <h2>For a company, a receipt is not the right document. An invoice is.</h2>
+        <p class="lead" style="margin-top:16px">When a business purchase ends with a till receipt, VAT is not recovered and the cost is often not deductible. Gatebill has the invoice issued at payment and attaches to every transaction the document it deserves.</p>
       </div>
 
       <div class="bento">
@@ -160,7 +188,7 @@
         </div>
 
         <div class="card tall calc" id="calc">
-          <h3>What receipts cost you</h3>
+          <h3>What buying without an invoice costs</h3>
           <p>Estimate for an Italian company under the ordinary regime: 22% VAT backed out of the gross, 24% corporate tax on the non-deducted cost.</p>
           <label for="spesa">Card spend without an invoice, per month</label>
           <div class="in"><span>€</span><input id="spesa" type="number" inputmode="numeric" min="0" step="50" value="1500" aria-describedby="fine"></div>
@@ -194,7 +222,7 @@
       <div class="card pane">
         <p class="label">For companies</p>
         <h2>Every transaction with its document.</h2>
-        <p class="muted">Gatebill collects the transactions of company accounts and cards and attaches to each one its tax evidence: e-invoice, receipt, self-billed invoice. What is missing, it goes and gets. On the first pilot client, the share of expenses documented automatically went from 4% to 79% in one month.</p>
+        <p class="muted">Gatebill collects the transactions of company accounts and cards and attaches to each one its document: e-invoice, self-billed invoice or, for small expenses, the uploaded receipt. What is missing, it goes and gets. On the first pilot client, the share of expenses documented automatically went from 4% to 79% in one month.</p>
         <ul>
           <li><b>Invoice at payment</b> at Gatebill merchants: made out to your company, without asking.</li>
           <li><b>Automatic reconciliation</b> with the e-invoices from your accounting system or tax mailbox, scored and confirmed with one tap.</li>
@@ -211,7 +239,7 @@
       <div class="card pane lit" id="merchants">
         <p class="label">For merchants</p>
         <h2>No more invoices to write afterwards.</h2>
-        <p class="muted">The business customer pays and the invoice is done: issued on your behalf, delivered to the tax authority, copy to them and to you. You keep printing receipts for everyone else.</p>
+        <p class="muted">The business customer pays and the invoice is done: issued on your behalf, delivered to the tax authority, copy to them and to you. For that sale the invoice takes the place of the receipt; private customers keep getting their receipt as always.</p>
         <ul>
           <li><b>An app on your Android SmartPOS</b> (Nexi): Gatebill Cassa installs from the terminal's marketplace. No new hardware.</li>
           <li><b>A free, revocable mandate</b>: Gatebill issues on your behalf in a separate series (GB), so your own numbering is untouched.</li>
@@ -296,7 +324,11 @@
         </details>
         <details>
           <summary>How is this different from a receipt?</summary>
-          <p>A till receipt does not give the paying company VAT recovery and, in many cases, cost deduction; and it has to be asked for, kept and explained. With Gatebill the e-invoice is born at payment, made out to the company, without dictating details at the counter; the merchant backs it out of the day's takings as their advisor instructs.</p>
+          <p>They are two different documents. The till receipt (documento commerciale) is what the register hands to anyone: it proves the purchase and serves the consumer, but it is not made out to anyone and gives a company no VAT recovery and, as a rule, no cost deduction. The e-invoice is the document that belongs to a company or a professional: made out to them, delivered through the exchange system, with recoverable VAT and a deductible cost. With Gatebill the invoice is born at payment and, for that sale, takes the place of the receipt; if the register has already printed one, the merchant's advisor backs it out of the day's takings.</p>
+        </details>
+        <details>
+          <summary>What about digital receipts for private customers?</summary>
+          <p>That is Gatebill's next phase, separate from this one: the same recognition at payment will deliver the receipt into the private customer's app instead of thermal paper, useful for warranties and returns. Today's pilot is about companies and invoices.</p>
         </details>
         <details>
           <summary>Do I need a new terminal?</summary>
