@@ -194,13 +194,16 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
         <div class="card tall calc" id="calc">
           <h3>Quanto costa comprare senza fattura</h3>
           <p>Stima per un'azienda in regime ordinario: IVA al 22% scorporata e imposte sul reddito al 24% sul costo non dedotto.</p>
-          <label for="spesa">Spese su carta senza fattura, al mese</label>
-          <div class="in"><span>€</span><input id="spesa" type="number" inputmode="numeric" min="0" step="50" value="1500" aria-describedby="fine"></div>
-          <input id="spesaRange" type="range" min="100" max="10000" step="50" value="1500" aria-label="Spese al mese">
+          <label for="persone">Persone con carta aziendale o nota spese</label>
+          <div class="in"><input id="persone" type="number" inputmode="numeric" min="1" step="1" value="10" aria-describedby="fine"></div>
+          <input id="personeRange" type="range" min="1" max="5000" step="1" value="10" aria-label="Persone">
+          <label for="spesa">Spese su carta senza fattura, a testa, al mese</label>
+          <div class="in"><span>€</span><input id="spesa" type="number" inputmode="numeric" min="0" step="10" value="200" aria-describedby="fine"></div>
+          <input id="spesaRange" type="range" min="20" max="2000" step="10" value="200" aria-label="Spese a testa al mese">
           <div class="out">
-            <div><span>IVA non detratta, al mese</span><b id="iva">€ 270</b></div>
-            <div><span>Imposte sul costo non dedotto, al mese</span><b id="imp">€ 295</b></div>
-            <div class="big"><span>In un anno restano fuori dall'azienda</span><b id="anno">€ 6.780</b></div>
+            <div><span>IVA non detratta, al mese</span><b id="iva">€ 361</b></div>
+            <div><span>Imposte sul costo non dedotto, al mese</span><b id="imp">€ 393</b></div>
+            <div class="big"><span>In un anno restano fuori dall'azienda</span><b id="anno">€ 9.049</b></div>
           </div>
           <p class="fine" id="fine">Ordine di grandezza, non un calcolo fiscale: la detraibilità dell'IVA e la deducibilità del costo dipendono dal tipo di spesa (pasti, carburante, rappresentanza hanno limiti propri) e dal regime dell'azienda. Il tuo commercialista ha i numeri esatti.</p>
         </div>
@@ -218,6 +221,23 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
           <p>Le autofatture del gestionale (TD17 e simili) coprono gli addebiti esteri: la riga risulta documentata e il commercialista non deve più ricostruirla.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="mille" class="band">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">Un'azienda da 1.000 dipendenti</p>
+        <h2>Oltre 900.000 € l'anno che escono dall'azienda senza una fattura.</h2>
+        <p class="lead" style="margin-top:16px">Mille persone, 200 € a testa al mese di spese su carta chiuse con uno scontrino: pranzi, taxi, parcheggi, carburante, piccoli acquisti, abbonamenti. Sono 200.000 € al mese su cui l'IVA non si detrae e il costo non si deduce.</p>
+      </div>
+      <div class="bignums">
+        <div><b>€ 432.787</b><span>IVA non detratta in un anno</span></div>
+        <div><b>€ 472.131</b><span>imposte sul costo non dedotto in un anno</span></div>
+        <div class="tot"><b>€ 904.918</b><span>in un anno · <strong>4,5 milioni in cinque</strong></span></div>
+      </div>
+      <p class="fine center" style="max-width:62em;margin:22px auto 0">Ipotesi: regime ordinario, IVA 22% scorporata, IRES 24%. La quota di spese che nasce davvero senza fattura e i limiti di deducibilità per tipo di spesa cambiano il risultato: usa il calcolatore qui sopra con i tuoi numeri.</p>
+      <div class="actions" style="justify-content:center"><a class="btn primary" href="app/#/registrati">Registra la tua azienda</a><a class="btn ghost" href="#calc" data-preset="1000">Rifai il conto con 1.000 persone</a></div>
     </div>
   </section>
 
@@ -411,17 +431,21 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
 
   // Il calcolatore: IVA 22% scorporata dal lordo, imposte 24% sul netto non dedotto.
   const spesa = document.getElementById("spesa"), range = document.getElementById("spesaRange");
+  const persone = document.getElementById("persone"), prange = document.getElementById("personeRange");
   const eur = n => "€ " + Math.round(n).toLocaleString("it-IT");
-  function calc(v) {
-    v = Math.max(0, Number(v) || 0);
+  function calc() {
+    const n = Math.max(1, Number(persone.value) || 1), v = Math.max(0, Number(spesa.value) || 0) * n;
     const netto = v / 1.22, iva = v - netto, imp = netto * 0.24;
     document.getElementById("iva").textContent = eur(iva);
     document.getElementById("imp").textContent = eur(imp);
     document.getElementById("anno").textContent = eur((iva + imp) * 12);
   }
-  spesa.addEventListener("input", () => { range.value = Math.min(10000, Math.max(100, spesa.value || 0)); calc(spesa.value); });
-  range.addEventListener("input", () => { spesa.value = range.value; calc(range.value); });
-  calc(spesa.value);
+  spesa.addEventListener("input", () => { range.value = Math.min(2000, Math.max(20, spesa.value || 0)); calc(); });
+  range.addEventListener("input", () => { spesa.value = range.value; calc(); });
+  persone.addEventListener("input", () => { prange.value = Math.min(5000, Math.max(1, persone.value || 1)); calc(); });
+  prange.addEventListener("input", () => { persone.value = prange.value; calc(); });
+  document.querySelectorAll("[data-preset]").forEach(a => a.addEventListener("click", () => { persone.value = prange.value = a.dataset.preset; spesa.value = range.value = 200; calc(); }));
+  calc();
 })();
 </script>
 </body>

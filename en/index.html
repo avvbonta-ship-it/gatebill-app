@@ -190,13 +190,16 @@
         <div class="card tall calc" id="calc">
           <h3>What buying without an invoice costs</h3>
           <p>Estimate for an Italian company under the ordinary regime: 22% VAT backed out of the gross, 24% corporate tax on the non-deducted cost.</p>
-          <label for="spesa">Card spend without an invoice, per month</label>
-          <div class="in"><span>€</span><input id="spesa" type="number" inputmode="numeric" min="0" step="50" value="1500" aria-describedby="fine"></div>
-          <input id="spesaRange" type="range" min="100" max="10000" step="50" value="1500" aria-label="Monthly spend">
+          <label for="persone">People with a company card or expense claims</label>
+          <div class="in"><input id="persone" type="number" inputmode="numeric" min="1" step="1" value="10" aria-describedby="fine"></div>
+          <input id="personeRange" type="range" min="1" max="5000" step="1" value="10" aria-label="People">
+          <label for="spesa">Card spend without an invoice, per person, per month</label>
+          <div class="in"><span>€</span><input id="spesa" type="number" inputmode="numeric" min="0" step="10" value="200" aria-describedby="fine"></div>
+          <input id="spesaRange" type="range" min="20" max="2000" step="10" value="200" aria-label="Monthly spend per person">
           <div class="out">
-            <div><span>VAT not recovered, per month</span><b id="iva">€270</b></div>
-            <div><span>Tax on the non-deducted cost, per month</span><b id="imp">€295</b></div>
-            <div class="big"><span>Left outside the company every year</span><b id="anno">€6,780</b></div>
+            <div><span>VAT not recovered, per month</span><b id="iva">€361</b></div>
+            <div><span>Tax on the non-deducted cost, per month</span><b id="imp">€393</b></div>
+            <div class="big"><span>Left outside the company every year</span><b id="anno">€9,049</b></div>
           </div>
           <p class="fine" id="fine">An order of magnitude, not tax advice: VAT recovery and cost deductibility depend on the type of expense (meals, fuel and entertainment have their own limits) and on the company's regime. Your accountant has the exact figures.</p>
         </div>
@@ -214,6 +217,23 @@
           <p>Self-billed invoices from the accounting system (TD17 and similar) cover foreign charges: the line counts as documented and nobody has to reconstruct it.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="thousand" class="band">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">A company with 1,000 employees</p>
+        <h2>Over €900,000 a year leaving the company without an invoice.</h2>
+        <p class="lead" style="margin-top:16px">A thousand people, €200 each per month of card spend that ends with a till receipt: lunches, taxis, parking, fuel, small purchases, subscriptions. That is €200,000 a month on which VAT is not recovered and the cost is not deducted.</p>
+      </div>
+      <div class="bignums">
+        <div><b>€432,787</b><span>VAT not recovered in a year</span></div>
+        <div><b>€472,131</b><span>tax on the non-deducted cost in a year</span></div>
+        <div class="tot"><b>€904,918</b><span>in one year · <strong>€4.5 million in five</strong></span></div>
+      </div>
+      <p class="fine center" style="max-width:62em;margin:22px auto 0">Assumptions: ordinary regime, 22% VAT backed out, 24% corporate tax. The share of spend that really happens without an invoice and the deductibility limits by expense type change the result: use the calculator above with your own numbers.</p>
+      <div class="actions" style="justify-content:center"><a class="btn primary" href="../app/#/registrati">Register your company</a><a class="btn ghost" href="#calc" data-preset="1000">Run it with 1,000 people</a></div>
     </div>
   </section>
 
@@ -409,17 +429,21 @@
   if (["azienda", "esercente", "studio"].includes(h)) pick(h);
 
   const spesa = document.getElementById("spesa"), range = document.getElementById("spesaRange");
+  const persone = document.getElementById("persone"), prange = document.getElementById("personeRange");
   const eur = n => "€" + Math.round(n).toLocaleString("en-GB");
-  function calc(v) {
-    v = Math.max(0, Number(v) || 0);
+  function calc() {
+    const n = Math.max(1, Number(persone.value) || 1), v = Math.max(0, Number(spesa.value) || 0) * n;
     const net = v / 1.22, vat = v - net, tax = net * 0.24;
     document.getElementById("iva").textContent = eur(vat);
     document.getElementById("imp").textContent = eur(tax);
     document.getElementById("anno").textContent = eur((vat + tax) * 12);
   }
-  spesa.addEventListener("input", () => { range.value = Math.min(10000, Math.max(100, spesa.value || 0)); calc(spesa.value); });
-  range.addEventListener("input", () => { spesa.value = range.value; calc(range.value); });
-  calc(spesa.value);
+  spesa.addEventListener("input", () => { range.value = Math.min(2000, Math.max(20, spesa.value || 0)); calc(); });
+  range.addEventListener("input", () => { spesa.value = range.value; calc(); });
+  persone.addEventListener("input", () => { prange.value = Math.min(5000, Math.max(1, persone.value || 1)); calc(); });
+  prange.addEventListener("input", () => { persone.value = prange.value; calc(); });
+  document.querySelectorAll("[data-preset]").forEach(a => a.addEventListener("click", () => { persone.value = prange.value = a.dataset.preset; spesa.value = range.value = 200; calc(); }));
+  calc();
 })();
 </script>
 </body>

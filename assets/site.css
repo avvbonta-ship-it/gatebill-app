@@ -178,6 +178,18 @@ section { padding-block: clamp(64px, 9vw, 120px); position: relative }
 .calc .out .big b { font-size: 1.8rem; letter-spacing: -0.03em; background: linear-gradient(92deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent }
 .calc .fine { font-size: .8rem; color: var(--muted); margin-top: 14px; line-height: 1.5 }
 
+
+/* La fascia dello scenario: numeri grandi, una volta sola */
+.band { background: linear-gradient(180deg, rgba(91,140,255,.08), transparent 70%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line) }
+.bignums { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 40px }
+.bignums div { padding: 26px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-align: center }
+.bignums b { display: block; font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink) }
+.bignums span { display: block; margin-top: 10px; color: var(--ink-2); font-size: .95rem }
+.bignums .tot { background: linear-gradient(160deg, rgba(91,140,255,.2), rgba(56,226,210,.08)); border-color: rgba(91,140,255,.35) }
+.bignums .tot b { background: linear-gradient(92deg, #8db1ff, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent }
+.bignums strong { color: var(--ink); font-weight: 600 }
+.fine { font-size: .82rem; color: var(--muted); line-height: 1.5 }
+
 /* Due pubblici */
 .pane { padding: clamp(26px, 3.5vw, 40px); display: flex; flex-direction: column; gap: 14px }
 .pane.lit { background: linear-gradient(160deg, rgba(91,140,255,.16), rgba(56,226,210,.05) 55%, rgba(255,255,255,.03)) }
