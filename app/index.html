@@ -75,6 +75,14 @@ td.date{white-space:nowrap;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--on-ink);padding:10px 14px;border-radius:8px;font-size:14px;z-index:20;max-width:92vw}
 @media (max-width:640px){.bar .brand span{display:none}}
 </style>
+<meta name="theme-color" content="#17202a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gatebill">
 </head>
 <body>
 <header>
@@ -169,7 +177,9 @@ function viewLogin(msg, next) {
     <label>Password</label><input type="password" id="pw" autocomplete="current-password">
     <div class="row" style="margin-top:12px"><button class="primary" id="go">Entra</button></div>
     <p class="hint" style="margin-top:14px">La tua azienda non è ancora su Gatebill? <a href="#/registrati">Registrala in due minuti</a>. Sei un dipendente? Chiedi un invito all'amministratore.</p>
-    <p class="hint">Sei un esercente e vuoi la fattura al tap? <a href="#/esercente">Registra la tua attività</a>.</p></div>`;
+    <p class="hint">Sei un esercente e vuoi la fattura al tap? <a href="#/esercente">Registra la tua attività</a>.</p>
+    <p class="hint" id="installHint" hidden>Sul telefono Gatebill si installa come app: <span id="installHow"></span></p></div>`;
+  installHint();
   const go = async () => {
     const { error } = await sb.auth.signInWithPassword({ email: $("#email").value.trim(), password: $("#pw").value });
     if (error) return viewLogin("Email o password non corrette", next);
@@ -610,6 +620,25 @@ async function route() {
 }
 window.addEventListener("hashchange", route);
 boot();
+
+// La app sul telefono: service worker (installabile, apre anche senza rete) e il suggerimento giusto per il sistema.
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; installHint(); });
+function installHint() {
+  const p = document.getElementById("installHint"), how = document.getElementById("installHow");
+  if (!p || !how) return;
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone) { p.hidden = true; return; }
+  const ua = navigator.userAgent;
+  if (installPrompt) { how.innerHTML = '<a href="#" id="installNow">aggiungila alla schermata Home</a>.'; p.hidden = false;
+    document.getElementById("installNow").onclick = async (ev) => { ev.preventDefault(); installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; p.hidden = true; }; return; }
+  if (/iPhone|iPad|iPod/.test(ua)) { how.textContent = "in Safari tocca Condividi e poi «Aggiungi alla schermata Home»."; p.hidden = false; return; }
+  if (/Android/.test(ua)) { how.textContent = "nel menu del browser (⋮) scegli «Installa app» o «Aggiungi a schermata Home»."; p.hidden = false; return; }
+  p.hidden = true;
+}
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>
