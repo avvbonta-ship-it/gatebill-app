@@ -3,33 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gatebill — La fattura nasce al tap</title>
-<meta name="description" content="Paghi con la carta aziendale e la fattura elettronica intestata alla tua impresa parte da sola verso il Sistema di Interscambio. Per le aziende: ogni movimento con il suo documento. Per gli esercenti: niente più fatture da fare dopo, gratis.">
-<link rel="canonical" href="https://gatebill.it/">
-<link rel="alternate" hreflang="it" href="https://gatebill.it/">
-<link rel="alternate" hreflang="en" href="https://gatebill.it/en/">
-<link rel="alternate" hreflang="sv" href="https://gatebill.it/sv/">
-<meta property="og:title" content="Gatebill — La fattura nasce al tap">
-<meta property="og:description" content="Fattura elettronica emessa al pagamento con carta, per conto dell'esercente. Riconciliazione dei movimenti aziendali con i documenti. Pilota gratuito.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://gatebill.it/">
-<meta property="og:locale" content="it_IT">
+<title>Gatebill</title>
+<meta name="description" content="Gatebill. In arrivo.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0c11">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>
-// I vecchi link della app (…/#/registrati, …/#/pag/…) atterrano qui: li porto alla app, che ora vive in /app/.
-if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(location.hash)) location.replace("app/" + location.hash);
+// I vecchi link della app (…/#/registrati, …/#/pag/…) atterrano qui: li porto alla app, che vive in /app/.
+if (/^#\/?[a-z]/i.test(location.hash)) location.replace("app/" + location.hash);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+  .soon { min-height: 100svh; display: grid; place-items: center; text-align: center; position: relative; isolation: isolate; overflow: clip }
+  .soon::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -1; pointer-events: none; filter: blur(30px);
+    background: radial-gradient(42% 38% at 50% 30%, rgba(91,140,255,.26), transparent 70%), radial-gradient(30% 30% at 70% 45%, rgba(56,226,210,.14), transparent 70%) }
+  .soon .brand { font-size: 1.6rem; gap: 12px }
+  .soon .brand svg { width: 40px; height: 40px }
+  .soon h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin-top: 28px; font-weight: 600; letter-spacing: -0.03em }
+  .soon p { color: var(--ink-2); margin: 14px auto 0; max-width: 34em }
+  .soon .links { margin-top: 30px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap }
+  .soon footer { position: absolute; bottom: 0; left: 0; right: 0; border: 0; padding-block: 20px; font-size: .84rem }
+</style>
 </head>
 <body>
-
-<header class="top">
+<main class="soon">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Gatebill, pagina iniziale">
+    <a class="brand" href="./" aria-label="Gatebill">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <rect x="3" y="3" width="26" height="26" rx="8" fill="url(#g1)"/>
         <defs><linearGradient id="g1" x1="3" y1="3" x2="29" y2="29"><stop stop-color="#5b8cff"/><stop offset="1" stop-color="#38e2d2"/></linearGradient></defs>
@@ -38,418 +40,14 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
       </svg>
       Gatebill
     </a>
-    <nav aria-label="Sezioni">
-      <a href="#come-funziona">Come funziona</a>
-      <a href="#documenti">Scontrino o fattura</a>
-      <a href="#cosa-cambia">Cosa cambia</a>
-      <a href="#mille">1.000 dipendenti</a>
-      <a href="#aziende">Aziende</a>
-      <a href="#esercenti">Esercenti</a>
-      <a href="#sicurezza">Sicurezza</a>
-      <a href="#faq">Domande</a>
-      <span class="lang" aria-label="Lingua"><a href="./" aria-current="page" hreflang="it">IT</a><a href="en/" hreflang="en">EN</a><a href="sv/" hreflang="sv">SV</a></span>
-      <a class="go" href="app/">Accedi</a>
-    </nav>
+    <h1>La fattura nasce al pagamento.</h1>
+    <p>Stiamo lavorando con i primi esercenti e le prime aziende. Il sito apre a breve.</p>
+    <div class="links">
+      <a class="btn ghost" href="app/">Accedi</a>
+      <a class="btn ghost" href="mailto:segreteria@risarcimento.net">Scrivici</a>
+    </div>
   </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="who" role="group" aria-label="Per chi stai guardando">
-        <button type="button" data-pick="azienda" aria-pressed="true">Azienda</button>
-        <button type="button" data-pick="esercente" aria-pressed="false">Negozio o locale</button>
-        <button type="button" data-pick="studio" aria-pressed="false">Commercialista</button>
-      </div>
-
-      <div data-who="azienda" class="on">
-        <h1>La fattura nasce <span class="grad">al pagamento.</span></h1>
-        <p class="lead">Paghi con la carta aziendale e la fattura elettronica intestata alla tua impresa parte da sola verso il Sistema di Interscambio. Niente da chiedere alla cassa, niente fatture da reclamare dopo, niente IVA regalata.</p>
-      </div>
-      <div data-who="esercente">
-        <h1>Il cliente paga. <span class="grad">La fattura è fatta.</span></h1>
-        <p class="lead">Un'app sul tuo SmartPOS emette la fattura elettronica per tuo conto al momento del pagamento con carta, la trasmette al SdI e manda la copia al cliente. Gratis, senza toccare la tua numerazione né il tuo acquirer.</p>
-      </div>
-      <div data-who="studio">
-        <h1>Ogni movimento <span class="grad">con il suo documento.</span></h1>
-        <p class="lead">I clienti ti consegnano estratti conto pieni di righe senza pezza d'appoggio. Gatebill aggancia a ogni movimento la fattura, lo scontrino o l'autofattura, chiede quello che manca e, negli esercenti aderenti, fa nascere la fattura al pagamento.</p>
-      </div>
-
-      <div class="actions on" data-who="azienda">
-        <a class="btn primary" href="app/#/registrati">Registra la tua azienda</a>
-        <a class="btn ghost" href="#cosa-cambia">Quanto perdi senza fattura</a>
-      </div>
-      <div class="actions" data-who="esercente">
-        <a class="btn primary" href="app/#/esercente">Attiva il tuo terminale</a>
-        <a class="btn ghost" href="#esercenti">Cosa cambia alla cassa</a>
-      </div>
-      <div class="actions" data-who="studio">
-        <a class="btn primary" href="app/#/registrati">Prova con un cliente</a>
-        <a class="btn ghost" href="#commercialisti">Cosa ricevi a fine mese</a>
-      </div>
-
-      <div class="facts-row">
-        <span><i aria-hidden="true"></i> Pilota gratuito fino al 30 giugno 2027</span>
-        <span><i aria-hidden="true"></i> Dati in Unione europea</span>
-        <span><i aria-hidden="true"></i> Il numero della carta non viene mai conservato</span>
-      </div>
-
-      <div class="scene" aria-label="Esempio: dal pagamento alla fattura">
-        <div class="slip">
-          <div class="hd"><span><b>Pagamento</b> · Bar Centrale</span><span class="pill"><i aria-hidden="true"></i> Approvato</span></div>
-          <div class="amt">€ 48,00</div>
-          <div class="kv">
-            <span>Carta</span><b>Visa •••• 4421</b>
-            <span>Autorizzazione</span><b>0C8A1</b>
-            <span>Terminale</span><b>SmartPOS · Cagliari</b>
-            <span>Ora</span><b>14:02</b>
-          </div>
-        </div>
-        <div class="beam" aria-hidden="true"></div>
-        <div class="slip inv">
-          <div class="hd"><span><b>Fattura</b> · GB/2026/000127</span><span class="pill"><i aria-hidden="true"></i> Consegnata al SdI</span></div>
-          <div class="amt">€ 48,00</div>
-          <div class="kv">
-            <span>Intestata a</span><b>Studio Rossi S.r.l.</b>
-            <span>Imponibile</span><b>39,34</b>
-            <span>IVA 22%</span><b>8,66</b>
-            <span class="tot">Totale</span><b>48,00</b>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="come-funziona">
-    <div class="wrap">
-      <div class="center">
-        <p class="label">Come funziona</p>
-        <h2>Tre momenti. Nessuno è a carico di chi sta alla cassa.</h2>
-      </div>
-      <div class="steps">
-        <div class="card step">
-          <span class="n" aria-hidden="true"></span>
-          <h3>Paghi come sempre</h3>
-          <p>La carta tocca il terminale dell'esercente. L'app Gatebill Cassa, installata sul suo SmartPOS, riceve importo, ora, ultime quattro cifre e codice di autorizzazione. Il pagamento non cambia e non passa da Gatebill.</p>
-        </div>
-        <div class="card step">
-          <span class="n" aria-hidden="true"></span>
-          <h3>La carta dice chi sei</h3>
-          <p>Se la carta è registrata da un'azienda Gatebill, il cessionario è noto all'istante. Se non lo è, chi paga conferma la richiesta dal proprio telefono: nessun dato dettato al banco, nessuna fattura da chiedere dopo.</p>
-        </div>
-        <div class="card step">
-          <span class="n" aria-hidden="true"></span>
-          <h3>Parte verso il SdI</h3>
-          <p>Gatebill forma la fattura elettronica per conto dell'esercente, numerata nel sezionale dedicato GB, e la trasmette al Sistema di Interscambio. La copia di cortesia arriva subito; nell'app il movimento ha già il suo documento.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="documenti">
-    <div class="wrap">
-      <div class="center">
-        <p class="label">Scontrino, fattura, ricevuta</p>
-        <h2>Tre documenti diversi. Gatebill non li confonde.</h2>
-        <p class="lead" style="margin-top:16px">Ogni acquisto lascia una prova del pagamento e, a seconda di chi compra, un documento fiscale. Gatebill tiene i tre separati e mette ciascuno al suo posto.</p>
-      </div>
-      <div class="grid3" style="margin-top:40px">
-        <div class="card pane">
-          <h3>Lo scontrino</h3>
-          <p class="muted">Il documento commerciale che la cassa rilascia a chiunque. Prova l'acquisto, serve al consumatore per garanzia e cambio. Non è intestato e non dà a un'impresa la detrazione dell'IVA.</p>
-          <p class="muted"><b style="color:var(--ink)">Per chi:</b> i clienti privati.<br><b style="color:var(--ink)">Con Gatebill:</b> resta com'è. Se un'azienda lo carica per una piccola spesa, viene agganciato al movimento. Per i privati, lo scontrino che arriva nell'app al posto della carta è la prossima fase.</p>
-        </div>
-        <div class="card pane lit">
-          <h3>La fattura</h3>
-          <p class="muted">La fattura elettronica, intestata a un'impresa o a un professionista, trasmessa al Sistema di Interscambio. Dà IVA detraibile e costo deducibile. È il documento che spetta a chi compra per lavoro.</p>
-          <p class="muted"><b style="color:var(--ink)">Per chi:</b> aziende e professionisti.<br><b style="color:var(--ink)">Con Gatebill:</b> nasce al pagamento, emessa dall'esercente per il tramite di Gatebill, e per quella vendita prende il posto dello scontrino.</p>
-        </div>
-        <div class="card pane">
-          <h3>La ricevuta di pagamento</h3>
-          <p class="muted">Quello che la banca o il circuito sanno: data e ora, esercente, importo, carta, codice di autorizzazione. Prova che hai pagato, ma non è un documento fiscale: non sostituisce né lo scontrino né la fattura.</p>
-          <p class="muted"><b style="color:var(--ink)">Per chi:</b> chi tiene i conti.<br><b style="color:var(--ink)">Con Gatebill:</b> c'è su ogni movimento, e dice se il documento fiscale esiste, non è dovuto o manca.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="cosa-cambia">
-    <div class="wrap">
-      <div class="center">
-        <p class="label">Cosa cambia</p>
-        <h2>Per un'impresa lo scontrino non è il documento giusto. La fattura sì.</h2>
-        <p class="lead" style="margin-top:16px">Quando un acquisto aziendale si chiude con uno scontrino, l'IVA non si detrae e il costo spesso non si deduce. Gatebill fa nascere la fattura al pagamento e aggancia a ogni movimento il documento che gli spetta.</p>
-      </div>
-
-      <div class="bento">
-        <div class="card wide">
-          <h3>Prima e dopo, nella tua app</h3>
-          <p>Ogni movimento mostra la ricevuta del pagamento e, se manca, il documento fiscale che dovrebbe esserci. Negli esercenti Gatebill il documento c'è già al momento del pagamento.</p>
-          <div class="rowdemo" aria-label="Esempio di riga prima e dopo">
-            <div class="r"><span>Data</span><span>Movimento</span><span>Importo</span></div>
-            <div class="r"><span class="d">03/11</span><span class="m">Bar Centrale S.n.c. · Cagliari<small>Ricevuta di pagamento · <span class="chip miss">manca il documento fiscale</span></small></span><span class="amt">−48,00</span></div>
-            <div class="arrowdown">con Gatebill Cassa alla cassa</div>
-            <div class="r"><span class="d">03/11</span><span class="m">Bar Centrale S.n.c. · Cagliari<small class="ok">Fattura GB/2026/000127 · <span class="chip ok">consegnata al SdI</span></small></span><span class="amt">−48,00</span></div>
-          </div>
-        </div>
-
-        <div class="card tall calc" id="calc">
-          <h3>Quanto perde la tua azienda senza fattura</h3>
-          <p>Stima per un'azienda in regime ordinario: IVA al 22% scorporata e imposte sul reddito al 24% sul costo non dedotto.</p>
-          <label for="persone">Persone con carta aziendale o nota spese</label>
-          <div class="in"><input id="persone" type="number" inputmode="numeric" min="1" step="1" value="10" aria-describedby="fine"></div>
-          <input id="personeRange" type="range" min="1" max="5000" step="1" value="10" aria-label="Persone">
-          <label for="spesa">Spese su carta senza fattura, a testa, al mese</label>
-          <div class="in"><span>€</span><input id="spesa" type="number" inputmode="numeric" min="0" step="10" value="200" aria-describedby="fine"></div>
-          <input id="spesaRange" type="range" min="20" max="2000" step="10" value="200" aria-label="Spese a testa al mese">
-          <div class="out">
-            <div><span>IVA non detratta, al mese</span><b id="iva">€ 361</b></div>
-            <div><span>Imposte sul costo non dedotto, al mese</span><b id="imp">€ 393</b></div>
-            <div class="big"><span>In un anno restano fuori dall'azienda</span><b id="anno">€ 9.049</b></div>
-          </div>
-          <p class="fine" id="fine">Ordine di grandezza, non un calcolo fiscale: la detraibilità dell'IVA e la deducibilità del costo dipendono dal tipo di spesa (pasti, carburante, rappresentanza hanno limiti propri) e dal regime dell'azienda. Il tuo commercialista ha i numeri esatti.</p>
-        </div>
-
-        <div class="card">
-          <h3>Richiesta con un tocco</h3>
-          <p>Quando il documento manca, la richiesta all'esercente o al dipendente parte dall'app, con importo, data e riferimento del pagamento già compilati.</p>
-        </div>
-        <div class="card">
-          <h3>Canale posta</h3>
-          <p>Inoltri a Gatebill le email con ricevute e allegati. Le legge, trova il movimento giusto e aggancia il documento, anche quando è il corpo dell'email stessa.</p>
-        </div>
-        <div class="card">
-          <h3>Autofatture e estero</h3>
-          <p>Le autofatture del gestionale (TD17 e simili) coprono gli addebiti esteri: la riga risulta documentata e il commercialista non deve più ricostruirla.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="mille" class="band">
-    <div class="wrap">
-      <div class="center">
-        <p class="label">Un'azienda da 1.000 dipendenti</p>
-        <h2>Oltre 900.000 € l'anno che escono dall'azienda senza una fattura.</h2>
-        <p class="lead" style="margin-top:16px">Mille persone, 200 € a testa al mese di spese su carta chiuse con uno scontrino: pranzi, taxi, parcheggi, carburante, piccoli acquisti, abbonamenti. Sono 200.000 € al mese su cui l'IVA non si detrae e il costo non si deduce.</p>
-      </div>
-      <div class="bignums">
-        <div><b>€ 432.787</b><span>IVA non detratta in un anno</span></div>
-        <div><b>€ 472.131</b><span>imposte sul costo non dedotto in un anno</span></div>
-        <div class="tot"><b>€ 904.918</b><span>persi ogni anno · <strong>in cinque anni: 4,5 milioni di euro</strong></span></div>
-      </div>
-      <p class="fine center" style="max-width:62em;margin:22px auto 0">Ipotesi: regime ordinario, IVA 22% scorporata, IRES 24%. La quota di spese che nasce davvero senza fattura e i limiti di deducibilità per tipo di spesa cambiano il risultato: usa il calcolatore qui sopra con i tuoi numeri.</p>
-      <div class="actions" style="justify-content:center"><a class="btn primary" href="app/#/registrati">Registra la tua azienda</a><a class="btn ghost" href="#calc" data-preset="1000">Rifai il conto con 1.000 persone</a></div>
-    </div>
-  </section>
-
-  <section id="aziende">
-    <div class="wrap grid2">
-      <div class="card pane" id="per-le-aziende">
-        <p class="label">Per le aziende</p>
-        <h2>Ogni movimento con il suo documento.</h2>
-        <p class="muted">Gatebill raccoglie i movimenti dei conti e delle carte aziendali e aggancia a ciascuno il suo documento: fattura elettronica, autofattura o, per le piccole spese, lo scontrino caricato. Quello che manca, lo va a prendere. Sul primo cliente pilota la quota di spese documentate in automatico è passata dal 4% al 79% in un mese.</p>
-        <ul>
-          <li><b>Fattura al pagamento</b> negli esercenti Gatebill: intestata alla tua azienda, senza chiederla.</li>
-          <li><b>Riconciliazione automatica</b> con le fatture elettroniche del gestionale o del cassetto fiscale, con punteggio e conferma a un tocco.</li>
-          <li><b>Ricevuta di pagamento</b> per ogni riga, e la richiesta del documento mancante che parte dall'app.</li>
-          <li><b>Canale posta</b> per le ricevute che arrivano via email.</li>
-        </ul>
-        <p class="price">Pilota gratuito fino al 30 giugno 2027 <small>per le aziende registrate entro il 31 marzo 2027. Poi un canone per utente attivo al mese, comunicato con 60 giorni di preavviso; nessun costo per fattura. Recesso in ogni momento.</small></p>
-        <div class="actions">
-          <a class="btn primary" href="app/#/registrati">Registra la tua azienda</a>
-          <a class="btn ghost" href="app/">Hai già un account? Accedi</a>
-        </div>
-      </div>
-
-      <div class="card pane lit" id="esercenti">
-        <p class="label">Per gli esercenti</p>
-        <h2>Niente più fatture da fare dopo.</h2>
-        <p class="muted">Il cliente aziendale paga e la fattura è fatta: emessa per tuo conto, trasmessa al SdI, con copia a lui e a te. Per quella vendita la fattura prende il posto dello scontrino; ai clienti privati continui a batterlo come sempre.</p>
-        <ul>
-          <li><b>Un'app sul tuo SmartPOS Android</b> (Nexi): Gatebill Cassa si installa dal marketplace del terminale. Nessun hardware nuovo.</li>
-          <li><b>Un mandato, gratuito e revocabile</b>: Gatebill emette per tuo conto in un sezionale separato (serie GB), così la tua numerazione non si tocca.</li>
-          <li><b>Zero costi</b> per l'app, l'emissione e la trasmissione. Il terminale e il tuo acquirer restano come sono.</li>
-          <li><b>Riepilogo mensile</b> per il commercialista: numero, data, cliente, imponibile, IVA, esito SdI; XML e ricevute scaricabili.</li>
-          <li><b>Più clienti aziendali</b>: chi paga con carta aziendale sa che da te non perde tempo.</li>
-        </ul>
-        <p class="price">Gratis per l'esercente. <small>Nella fase pilota gli esercenti vengono attivati uno a uno, con assistenza diretta.</small></p>
-        <div class="actions">
-          <a class="btn primary" href="app/#/esercente">Attiva il tuo terminale</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="sicurezza">
-    <div class="wrap">
-      <div class="center">
-        <p class="label">Sicurezza</p>
-        <h2>Il numero della carta non viaggia. Mai.</h2>
-        <p class="lead" style="margin-top:16px">Gatebill è costruito come un sistema che tratta dati fiscali e di pagamento: ogni dato entra una volta, nel posto previsto, e lascia una traccia.</p>
-      </div>
-
-      <div class="net" aria-label="Percorso dei dati">
-        <div class="card node">
-          <span class="where">Terminale dell'esercente</span>
-          <h3>Nexi SmartPOS</h3>
-          <p>L'app riceve dal terminale solo quanto serve all'emissione. Il pagamento è già autorizzato dal circuito.</p>
-        </div>
-        <div class="wire"><span>importo · ora · ultime 4 cifre · codice di autorizzazione · impronta della carta</span></div>
-        <div class="card node">
-          <span class="where">Gatebill · UE, Francoforte</span>
-          <h3>Emissione e archivio</h3>
-          <p>Forma la FatturaPA, la numera nel sezionale GB, la conserva con le ricevute e la aggancia al movimento dell'azienda.</p>
-        </div>
-        <div class="wire"><span>XML FatturaPA · ricevute SdI</span></div>
-        <div class="card node">
-          <span class="where">Agenzia delle Entrate</span>
-          <h3>Sistema di Interscambio</h3>
-          <p>Riceve la fattura da un intermediario accreditato e restituisce la ricevuta di consegna, che Gatebill mostra a entrambe le parti.</p>
-        </div>
-      </div>
-
-      <div class="facts">
-        <div><b>Niente PAN</b><p>Il terminale comunica importo, ora, circuito, ultime quattro cifre, codice di autorizzazione e un'impronta irreversibile della carta. Il numero completo non transita e non viene conservato.</p></div>
-        <div><b>Dati in Unione europea</b><p>Database, archivio dei documenti e funzioni applicative a Francoforte, con cifratura TLS in transito e cifratura a riposo.</p></div>
-        <div><b>Separazione per cliente</b><p>Regole di accesso a livello di riga nel database: ogni azienda vede solo i propri movimenti, documenti e utenti, qualunque sia la strada con cui entra.</p></div>
-        <div><b>Chiavi mai in chiaro</b><p>Le chiavi di integrazione sono conservate solo come impronta; i messaggi che arrivano dai fornitori (email, ricevute SdI) sono verificati con firma prima di essere letti.</p></div>
-        <div><b>Registro degli eventi</b><p>Ogni emissione, abbinamento, richiesta e accettazione lascia una riga con data, ora e autore, in un registro a sola aggiunta.</p></div>
-        <div><b>Il mandato è provato</b><p>L'accettazione dell'esercente conserva nome di chi firma, data e ora, indirizzo IP, dispositivo e versione del testo (<code>2026-11</code>).</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="commercialisti">
-    <div class="wrap grid2">
-      <div>
-        <p class="label">Per i commercialisti</p>
-        <h2>Meno documenti da inseguire a fine mese.</h2>
-        <p class="lead" style="margin-top:16px">Per l'azienda cliente, ogni movimento arriva già con il documento o con la ragione per cui manca. Per l'esercente, le fatture emesse al pagamento vivono in un sezionale separato e si esportano in un colpo.</p>
-        <div class="actions"><a class="btn ghost" href="app/#/registrati">Prova con un cliente</a></div>
-      </div>
-      <div class="facts" style="margin-top:0">
-        <div><b>Riepilogo mensile</b><p>Numero, data, cliente, imponibile, IVA ed esito SdI di ogni fattura emessa, scaricabile e inviabile.</p></div>
-        <div><b>XML e ricevute</b><p>Il file FatturaPA e le notifiche del SdI di ogni fattura, sempre disponibili per la registrazione e la conservazione.</p></div>
-        <div><b>Sezionale GB</b><p>Numerazione progressiva dedicata con azzeramento annuale, distinta dalle altre fatture dell'esercente.</p></div>
-        <div><b>Tracciabilità</b><p>Per ogni abbinamento resta il metodo, il punteggio e chi lo ha confermato: il controllo finale è del cliente e del suo consulente.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <div class="center">
-        <p class="label">Domande</p>
-        <h2>Quello che ci chiedono prima di iniziare.</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>Chi emette la fattura?</summary>
-          <p>L'esercente, per il tramite di Gatebill. Gatebill agisce come terzo emittente (art. 21, comma 1, DPR 633/1972) sulla base di un mandato che l'esercente accetta sul terminale o sulla pagina di registrazione; il file indica Gatebill come soggetto emittente (TZ). La responsabilità fiscale della fattura resta dell'esercente, come per ogni fattura emessa da un terzo per suo conto.</p>
-        </details>
-        <details>
-          <summary>Che differenza c'è rispetto allo scontrino?</summary>
-          <p>Sono due documenti diversi. Lo scontrino (documento commerciale) è quello che la cassa rilascia a chiunque: prova l'acquisto e serve al consumatore, ma non è intestato e non dà all'impresa la detrazione dell'IVA né, in genere, la deduzione del costo. La fattura elettronica è il documento che spetta a un'impresa o a un professionista: intestata, trasmessa al SdI, con IVA detraibile e costo deducibile. Con Gatebill la fattura nasce al pagamento e per quella vendita prende il posto dello scontrino; se la cassa lo ha già battuto, il consulente dell'esercente lo scorpora dai corrispettivi del giorno.</p>
-        </details>
-        <details>
-          <summary>E lo scontrino digitale per i clienti privati?</summary>
-          <p>È la fase successiva di Gatebill, distinta da questa: lo stesso riconoscimento al pagamento consegnerà lo scontrino nell'app del cliente privato, al posto della carta termica, utile per garanzie e resi. Il pilota di oggi riguarda le imprese e la fattura.</p>
-        </details>
-        <details>
-          <summary>Serve un nuovo POS?</summary>
-          <p>No. Serve uno SmartPOS Android su cui installare l'app Gatebill Cassa. Oggi lavoriamo sui terminali Nexi; altri terminali Android arriveranno. Il contratto con l'acquirer e le commissioni non cambiano.</p>
-        </details>
-        <details>
-          <summary>Dove finiscono i dati della carta?</summary>
-          <p>Il numero completo della carta non transita mai: Gatebill riceve solo le ultime quattro cifre e un'impronta irreversibile, che serve a riconoscere la stessa carta la volta successiva. Nessun dato di pagamento viene ceduto a circuiti, marche o terzi per finalità di marketing.</p>
-        </details>
-        <details>
-          <summary>Quanto costa?</summary>
-          <p>Per l'esercente nulla: app, emissione e trasmissione sono gratuite. Per l'azienda il servizio è gratuito fino al 30 giugno 2027 se si registra entro il 31 marzo 2027; poi un canone per utente attivo al mese, comunicato con 60 giorni di preavviso, e nessun costo per fattura. Si recede in ogni momento.</p>
-        </details>
-        <details>
-          <summary>E se la rete o il SdI non rispondono al momento del pagamento?</summary>
-          <p>La fattura viene formata comunque e trasmessa appena il servizio riprende, entro i termini di legge della fattura immediata (12 giorni dall'operazione). Né il cliente né l'esercente devono fare nulla; entrambi vedono lo stato nell'app.</p>
-        </details>
-        <details>
-          <summary>Posso usare Gatebill anche se i miei fornitori non hanno il terminale Gatebill?</summary>
-          <p>Sì. La riconciliazione dei movimenti con le fatture, la ricevuta di pagamento per ogni riga, la richiesta dei documenti mancanti e il canale posta funzionano da subito con i movimenti dei tuoi conti. La fattura al pagamento si aggiunge man mano che gli esercenti aderiscono.</p>
-        </details>
-        <details>
-          <summary>Gatebill tocca i soldi o il mio conto?</summary>
-          <p>No. Gatebill non è un servizio di pagamento, non detiene fondi e non modifica alcun pagamento. Legge i movimenti con gli strumenti che scegli tu (estratti conto, gestionale, accesso ai conti con il tuo consenso) e produce documenti.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="wrap">
-      <div class="card">
-        <h2>Il prossimo pagamento con carta può già avere la sua fattura.</h2>
-        <p class="muted" style="margin:14px auto 0;max-width:44em">Registrazione in due minuti con partita IVA e codice destinatario. Gli esercenti del pilota li attiviamo noi, uno a uno.</p>
-        <div class="actions">
-          <a class="btn primary" href="app/#/registrati">Registra la tua azienda</a>
-          <a class="btn ghost" href="app/#/esercente">Attiva il terminale</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <footer class="wrap">Gatebill è un servizio di risarcimento.net S.r.l. · P.IVA 04080050927 · <a href="privacy.html">Privacy</a> · <a href="condizioni.html">Condizioni</a></footer>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <p><b style="color:var(--ink)">Gatebill</b> è un servizio di risarcimento.net S.r.l. · Via XX Settembre 25, Cagliari · P.IVA 04080050927 · PEC <a href="mailto:risarcimento@pec-legal.it">risarcimento@pec-legal.it</a></p>
-      <p>Scrivici: <a href="mailto:segreteria@risarcimento.net">segreteria@risarcimento.net</a>. Gatebill non è un servizio di pagamento, non detiene fondi e non sostituisce il commercialista.</p>
-    </div>
-    <nav aria-label="Documenti">
-      <a href="condizioni.html">Condizioni</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="mandato.html">Mandato di fatturazione</a>
-      <a href="en/">English</a>
-      <a href="sv/">Svenska</a>
-      <a href="app/">Accedi</a>
-    </nav>
-  </div>
-</footer>
-
-<div class="stick">
-  <a class="btn primary" href="app/#/registrati">Registra l'azienda</a>
-  <a class="btn ghost" href="app/#/esercente">Sono un esercente</a>
-</div>
-
-<script>
-(() => {
-  // Scelta del pubblico: cambia titolo, testo e bottoni; resta nel link (#azienda…) così si può condividere.
-  const picks = document.querySelectorAll(".who button");
-  function pick(who) {
-    picks.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === who)));
-    document.querySelectorAll(".hero [data-who]").forEach(el => el.classList.toggle("on", el.dataset.who === who));
-  }
-  picks.forEach(b => b.addEventListener("click", () => { pick(b.dataset.pick); history.replaceState(null, "", "#" + b.dataset.pick); }));
-  const h = location.hash.replace("#", "");
-  if (["azienda", "esercente", "studio"].includes(h)) pick(h);
-
-  // Il calcolatore: IVA 22% scorporata dal lordo, imposte 24% sul netto non dedotto.
-  const spesa = document.getElementById("spesa"), range = document.getElementById("spesaRange");
-  const persone = document.getElementById("persone"), prange = document.getElementById("personeRange");
-  const eur = n => "€ " + Math.round(n).toLocaleString("it-IT");
-  function calc() {
-    const n = Math.max(1, Number(persone.value) || 1), v = Math.max(0, Number(spesa.value) || 0) * n;
-    const netto = v / 1.22, iva = v - netto, imp = netto * 0.24;
-    document.getElementById("iva").textContent = eur(iva);
-    document.getElementById("imp").textContent = eur(imp);
-    document.getElementById("anno").textContent = eur((iva + imp) * 12);
-  }
-  spesa.addEventListener("input", () => { range.value = Math.min(2000, Math.max(20, spesa.value || 0)); calc(); });
-  range.addEventListener("input", () => { spesa.value = range.value; calc(); });
-  persone.addEventListener("input", () => { prange.value = Math.min(5000, Math.max(1, persone.value || 1)); calc(); });
-  prange.addEventListener("input", () => { persone.value = prange.value; calc(); });
-  document.querySelectorAll("[data-preset]").forEach(a => a.addEventListener("click", () => { persone.value = prange.value = a.dataset.preset; spesa.value = range.value = 200; calc(); }));
-  calc();
-})();
-</script>
 </body>
 </html>
