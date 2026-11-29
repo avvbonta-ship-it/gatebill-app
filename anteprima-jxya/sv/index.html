@@ -38,6 +38,7 @@
       <a href="#thousand">1 000 anställda</a>
       <a href="#companies">Företag</a>
       <a href="#merchants">Handlare</a>
+      <a href="#individuals">Privatpersoner</a>
       <a href="#security">Säkerhet</a>
       <a href="#faq">Frågor</a>
       <span class="lang" aria-label="Språk"><a href="../" hreflang="it">IT</a><a href="../en/" hreflang="en">EN</a><a href="./" aria-current="page" hreflang="sv">SV</a></span>
@@ -53,6 +54,7 @@
         <button type="button" data-pick="azienda" aria-pressed="true">Företag</button>
         <button type="button" data-pick="esercente" aria-pressed="false">Butik eller restaurang</button>
         <button type="button" data-pick="studio" aria-pressed="false">Redovisningskonsult</button>
+        <button type="button" data-pick="privato" aria-pressed="false">Privatperson</button>
       </div>
 
       <div data-who="azienda" class="on">
@@ -67,6 +69,10 @@
         <h1>Varje transaktion <span class="grad">med sitt underlag.</span></h1>
         <p class="lead">Kunderna lämnar kontoutdrag fulla av rader utan verifikation. Gatebill kopplar fakturan, kvittot eller självfaktureringen till varje transaktion, begär det som saknas och låter fakturan ställas ut vid betalningen hos anslutna handlare.</p>
       </div>
+      <div data-who="privato">
+        <h1>Kvittot hamnar <span class="grad">i appen. Av sig självt.</span></h1>
+        <p class="lead">Betala med ditt kort så finns underlaget för ditt köp, kvitto eller faktura, i Gatebill-appen i samma stund som du betalar. Inget termopapper som bleknar, inga foton att ta: garantier, returer, avdragsgilla utgifter och hushållsekonomi, allt på ett ställe och gratis.</p>
+      </div>
 
       <div class="actions on" data-who="azienda">
         <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registrera ditt företag</a>
@@ -79,6 +85,10 @@
       <div class="actions" data-who="studio">
         <a class="btn primary" href="https://app.gatebill.it/#/registrati">Prova med en kund</a>
         <a class="btn ghost" href="#accountants">Vad du får vid månadsslut</a>
+      </div>
+      <div class="actions" data-who="privato">
+        <a class="btn primary" href="https://app.gatebill.it/">Hämta appen</a>
+        <a class="btn ghost" href="#individuals">Så fungerar det för dig</a>
       </div>
 
       <div class="facts-row">
@@ -274,6 +284,33 @@
     </div>
   </section>
 
+  <section id="individuals">
+    <div class="wrap grid2">
+      <div>
+        <p class="label">För dig som betalar ur egen ficka</p>
+        <h2>Kvitton som inte försvinner. Eller bleknar.</h2>
+        <p class="lead" style="margin-top:16px">Samma mekanism som skapar fakturan för företag levererar ditt underlag till dig: du betalar med kort, Gatebill-handlaren ställer ut det, appen tar emot det. Inga foton, inget att be om i kassan, inget papper.</p>
+        <ul class="plain">
+          <li><b>Garantier och returer</b>: kvittot för kylskåpet, telefonen, skorna finns i appen den dag det behövs, två år senare.</li>
+          <li><b>Avdragsgilla utgifter</b>: apotek, veterinär, skola, barnens idrott. Vid årets slut en lista, inte ett kuvert med papper.</li>
+          <li><b>Faktura när du behöver</b>: för köp du vill ha i ditt namn eller på ditt momsnummer skapas fakturan vid betalningen, precis som för företag.</li>
+          <li><b>Hushållsekonomi</b>: varje utgift med sitt underlag, per butik och per månad.</li>
+          <li><b>Noll papper</b>: färre utskrivna kvitton, mindre termopapper (som inte kan återvinnas) hemma.</li>
+        </ul>
+        <p class="price">Gratis för privatpersoner, för alltid. <small>Fungerar hos Gatebill-handlare: leta efter dekalen vid kassan. Ju fler som ansluter, desto fler kvitton kommer av sig själva; hos övriga går det alltid att fota kvittot i appen.</small></p>
+        <div class="actions">
+          <a class="btn primary" href="https://app.gatebill.it/">Hämta appen</a>
+        </div>
+      </div>
+      <div class="facts" style="margin-top:0">
+        <div><b>Installeras med ett tryck</b><p>På iPhone och Android från webbläsaren, ”Lägg till på hemskärmen”: ingen butik, ingen väntan. Versioner för App Store och Google Play följer.</p></div>
+        <div><b>Kortet förblir ditt</b><p>Gatebill ser eller sparar aldrig kortnumret: betalningen känns igen via ett fingeravtryck som terminalen beräknar och som inte kan vändas.</p></div>
+        <div><b>En QR-kod första gången</b><p>Om kortet inte är kopplat än visar terminalen en QR-kod: skanna, bekräfta, och därefter kommer dina kvitton av sig själva.</p></div>
+        <div><b>Ingen reklam, ingen vidareförsäljning</b><p>Dina köp är till för dig. De säljs inte, profileras inte och används inte för reklam.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="security">
     <div class="wrap">
       <div class="center">
@@ -414,7 +451,7 @@
 
 <div class="stick">
   <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registrera företag</a>
-  <a class="btn ghost" href="https://app.gatebill.it/#/esercente">Jag är handlare</a>
+  <a class="btn ghost" href="https://app.gatebill.it/">Hämta appen</a>
 </div>
 
 <script>
@@ -426,7 +463,7 @@
   }
   picks.forEach(b => b.addEventListener("click", () => { pick(b.dataset.pick); history.replaceState(null, "", "#" + b.dataset.pick); }));
   const h = location.hash.replace("#", "");
-  if (["azienda", "esercente", "studio"].includes(h)) pick(h);
+  if (["azienda", "esercente", "studio", "privato"].includes(h)) pick(h);
 
   const spesa = document.getElementById("spesa"), range = document.getElementById("spesaRange");
   const persone = document.getElementById("persone"), prange = document.getElementById("personeRange");

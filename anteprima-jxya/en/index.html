@@ -38,6 +38,7 @@
       <a href="#thousand">1,000 employees</a>
       <a href="#companies">Companies</a>
       <a href="#merchants">Merchants</a>
+      <a href="#individuals">Individuals</a>
       <a href="#security">Security</a>
       <a href="#faq">FAQ</a>
       <span class="lang" aria-label="Language"><a href="../" hreflang="it">IT</a><a href="./" aria-current="page" hreflang="en">EN</a><a href="../sv/" hreflang="sv">SV</a></span>
@@ -53,6 +54,7 @@
         <button type="button" data-pick="azienda" aria-pressed="true">Company</button>
         <button type="button" data-pick="esercente" aria-pressed="false">Shop or restaurant</button>
         <button type="button" data-pick="studio" aria-pressed="false">Accountant</button>
+        <button type="button" data-pick="privato" aria-pressed="false">Individual</button>
       </div>
 
       <div data-who="azienda" class="on">
@@ -67,6 +69,10 @@
         <h1>Every transaction <span class="grad">with its document.</span></h1>
         <p class="lead">Clients hand you bank statements full of lines with no supporting document. Gatebill attaches to each transaction the invoice, the receipt or the self-billed invoice, asks for what is missing and, at participating merchants, has the invoice issued at payment.</p>
       </div>
+      <div data-who="privato">
+        <h1>The receipt lands <span class="grad">in the app. By itself.</span></h1>
+        <p class="lead">Pay with your card and the document for your purchase, receipt or invoice, is in the Gatebill app the moment you pay. No fading thermal paper, no photos to take: warranties, returns, deductible expenses and household accounts, all in one place and free.</p>
+      </div>
 
       <div class="actions on" data-who="azienda">
         <a class="btn primary" href="https://app.gatebill.it/#/registrati">Register your company</a>
@@ -79,6 +85,10 @@
       <div class="actions" data-who="studio">
         <a class="btn primary" href="https://app.gatebill.it/#/registrati">Try it with one client</a>
         <a class="btn ghost" href="#accountants">What you get at month end</a>
+      </div>
+      <div class="actions" data-who="privato">
+        <a class="btn primary" href="https://app.gatebill.it/">Get the app</a>
+        <a class="btn ghost" href="#individuals">How it works for you</a>
       </div>
 
       <div class="facts-row">
@@ -274,6 +284,33 @@
     </div>
   </section>
 
+  <section id="individuals">
+    <div class="wrap grid2">
+      <div>
+        <p class="label">For people paying out of their own pocket</p>
+        <h2>Receipts that don't get lost. Or fade.</h2>
+        <p class="lead" style="margin-top:16px">The same mechanism that creates the invoice for companies delivers your document to you: you pay by card, the Gatebill merchant issues it, the app receives it. No photos, nothing to ask at the counter, no paper.</p>
+        <ul class="plain">
+          <li><b>Warranties and returns</b>: the receipt for the fridge, the phone, the shoes is in the app the day you need it, two years later.</li>
+          <li><b>Deductible expenses</b>: pharmacy, vet, school, the kids' sports. At year end a list, not an envelope of paper.</li>
+          <li><b>An invoice when you need one</b>: for purchases you want in your name or your VAT number, the invoice is created at payment, as for companies.</li>
+          <li><b>Household accounts</b>: every expense with its document, by shop and by month.</li>
+          <li><b>Zero paper</b>: fewer printed receipts, less thermal paper (which cannot be recycled) around the house.</li>
+        </ul>
+        <p class="price">Free for individuals, forever. <small>Works at Gatebill merchants: look for the sticker at the till. The more join, the more receipts arrive by themselves; for the others, a photo in the app is always possible.</small></p>
+        <div class="actions">
+          <a class="btn primary" href="https://app.gatebill.it/">Get the app</a>
+        </div>
+      </div>
+      <div class="facts" style="margin-top:0">
+        <div><b>Installs in one tap</b><p>On iPhone and Android from the browser, “Add to Home Screen”: no store, no waiting. App Store and Google Play versions follow.</p></div>
+        <div><b>Your card stays yours</b><p>Gatebill never sees or stores the card number: it recognises the payment from a fingerprint the terminal computes, which cannot be reversed.</p></div>
+        <div><b>A QR code the first time</b><p>If the card is not linked yet, the terminal shows a QR code: scan it, confirm, and from then on your receipts arrive by themselves.</p></div>
+        <div><b>No ads, no resale</b><p>Your purchases are for you. They are not sold, profiled or used to advertise to you.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="security">
     <div class="wrap">
       <div class="center">
@@ -414,7 +451,7 @@
 
 <div class="stick">
   <a class="btn primary" href="https://app.gatebill.it/#/registrati">Register company</a>
-  <a class="btn ghost" href="https://app.gatebill.it/#/esercente">I'm a merchant</a>
+  <a class="btn ghost" href="https://app.gatebill.it/">Get the app</a>
 </div>
 
 <script>
@@ -426,7 +463,7 @@
   }
   picks.forEach(b => b.addEventListener("click", () => { pick(b.dataset.pick); history.replaceState(null, "", "#" + b.dataset.pick); }));
   const h = location.hash.replace("#", "");
-  if (["azienda", "esercente", "studio"].includes(h)) pick(h);
+  if (["azienda", "esercente", "studio", "privato"].includes(h)) pick(h);
 
   const spesa = document.getElementById("spesa"), range = document.getElementById("spesaRange");
   const persone = document.getElementById("persone"), prange = document.getElementById("personeRange");

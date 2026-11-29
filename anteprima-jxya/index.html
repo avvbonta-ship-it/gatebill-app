@@ -42,6 +42,7 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
       <a href="#mille">1.000 dipendenti</a>
       <a href="#aziende">Aziende</a>
       <a href="#esercenti">Esercenti</a>
+      <a href="#privati">Privati</a>
       <a href="#sicurezza">Sicurezza</a>
       <a href="#faq">Domande</a>
       <span class="lang" aria-label="Lingua"><a href="./" aria-current="page" hreflang="it">IT</a><a href="en/" hreflang="en">EN</a><a href="sv/" hreflang="sv">SV</a></span>
@@ -57,6 +58,7 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
         <button type="button" data-pick="azienda" aria-pressed="true">Azienda</button>
         <button type="button" data-pick="esercente" aria-pressed="false">Negozio o locale</button>
         <button type="button" data-pick="studio" aria-pressed="false">Commercialista</button>
+        <button type="button" data-pick="privato" aria-pressed="false">Privato</button>
       </div>
 
       <div data-who="azienda" class="on">
@@ -71,6 +73,10 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
         <h1>Ogni movimento <span class="grad">con il suo documento.</span></h1>
         <p class="lead">I clienti ti consegnano estratti conto pieni di righe senza pezza d'appoggio. Gatebill aggancia a ogni movimento la fattura, lo scontrino o l'autofattura, chiede quello che manca e, negli esercenti aderenti, fa nascere la fattura al pagamento.</p>
       </div>
+      <div data-who="privato">
+        <h1>Lo scontrino arriva <span class="grad">nell'app. Da solo.</span></h1>
+        <p class="lead">Paghi con la tua carta e il documento del tuo acquisto, scontrino o fattura, è nell'app Gatebill nel momento in cui paghi. Niente carta termica che sbiadisce, niente foto da fare: garanzie, resi, spese da detrarre e conti di casa, tutto in un posto e gratis.</p>
+      </div>
 
       <div class="actions on" data-who="azienda">
         <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registra la tua azienda</a>
@@ -83,6 +89,10 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
       <div class="actions" data-who="studio">
         <a class="btn primary" href="https://app.gatebill.it/#/registrati">Prova con un cliente</a>
         <a class="btn ghost" href="#commercialisti">Cosa ricevi a fine mese</a>
+      </div>
+      <div class="actions" data-who="privato">
+        <a class="btn primary" href="https://app.gatebill.it/">Scarica l'app</a>
+        <a class="btn ghost" href="#privati">Come funziona per te</a>
       </div>
 
       <div class="facts-row">
@@ -278,6 +288,33 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
     </div>
   </section>
 
+  <section id="privati">
+    <div class="wrap grid2">
+      <div>
+        <p class="label">Per chi paga di tasca propria</p>
+        <h2>Lo scontrino non si perde più. E non sbiadisce.</h2>
+        <p class="lead" style="margin-top:16px">Lo stesso meccanismo che fa nascere la fattura per le aziende consegna a te il tuo documento: paghi con la carta, l'esercente Gatebill lo emette, l'app lo riceve. Senza foto, senza chiedere nulla alla cassa, senza carta.</p>
+        <ul class="plain">
+          <li><b>Garanzie e resi</b>: lo scontrino del frigorifero, del telefono, delle scarpe è nell'app il giorno che serve, due anni dopo.</li>
+          <li><b>Spese da detrarre</b>: farmacia, veterinario, scuola, sport dei figli. A fine anno un elenco, non una busta di carta.</li>
+          <li><b>Fattura quando ti serve</b>: per le spese che vuoi intestare a te o alla tua partita IVA, la fattura nasce al pagamento come per le aziende.</li>
+          <li><b>Conti di casa</b>: ogni spesa con il suo documento, divisa per negozio e per mese.</li>
+          <li><b>Zero carta</b>: meno scontrini stampati, meno carta termica (che non si ricicla) in giro per casa.</li>
+        </ul>
+        <p class="price">Gratis per i privati, per sempre. <small>Funziona negli esercenti Gatebill: li riconosci dall'adesivo alla cassa. Più ne entrano, più scontrini arrivano da soli; per gli altri, la foto nell'app resta sempre possibile.</small></p>
+        <div class="actions">
+          <a class="btn primary" href="https://app.gatebill.it/">Scarica l'app</a>
+        </div>
+      </div>
+      <div class="facts" style="margin-top:0">
+        <div><b>Si installa in un tocco</b><p>Su iPhone e Android dal browser, «Aggiungi alla schermata Home»: niente store, niente attese. Le versioni per App Store e Google Play seguono.</p></div>
+        <div><b>La carta resta tua</b><p>Gatebill non vede né conserva il numero della carta: riconosce il pagamento da un'impronta che il terminale calcola e che non si può invertire.</p></div>
+        <div><b>La prima volta, un QR</b><p>Se la carta non è ancora collegata, il terminale mostra un QR: lo inquadri, confermi, e da quel momento i tuoi scontrini arrivano da soli.</p></div>
+        <div><b>Niente pubblicità, niente rivendita</b><p>I tuoi acquisti servono a te. Non vengono venduti, profilati né usati per farti pubblicità.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="sicurezza">
     <div class="wrap">
       <div class="center">
@@ -414,7 +451,7 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
 
 <div class="stick">
   <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registra l'azienda</a>
-  <a class="btn ghost" href="https://app.gatebill.it/#/esercente">Sono un esercente</a>
+  <a class="btn ghost" href="https://app.gatebill.it/">Scarica l'app</a>
 </div>
 
 <script>
@@ -427,7 +464,7 @@ if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(l
   }
   picks.forEach(b => b.addEventListener("click", () => { pick(b.dataset.pick); history.replaceState(null, "", "#" + b.dataset.pick); }));
   const h = location.hash.replace("#", "");
-  if (["azienda", "esercente", "studio"].includes(h)) pick(h);
+  if (["azienda", "esercente", "studio", "privato"].includes(h)) pick(h);
 
   // Il calcolatore: IVA 22% scorporata dal lordo, imposte 24% sul netto non dedotto.
   const spesa = document.getElementById("spesa"), range = document.getElementById("spesaRange");
