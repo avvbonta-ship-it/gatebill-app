@@ -15,7 +15,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script>
 // I vecchi link della app (…/#/registrati, …/#/pag/…) atterrano qui: li porto alla app, che ora vive in /app/.
-if (/^#\/?[a-z]/i.test(location.hash) && !/^#(azienda|esercente|studio)$/.test(location.hash)) location.replace("../app/" + location.hash);
+if (/^#\/[a-z]/i.test(location.hash)) location.replace("../app/" + location.hash); // solo i link della app (#/…): le ancore del sito (#italia, #faq) restano qui
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
