@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mandato di fatturazione — Gatebill</title>
-<meta name="description" content="Il mandato con cui l'esercente incarica Gatebill (risarcimento.net S.r.l.) di emettere per suo conto le fatture elettroniche al pagamento con carta. Versione 2026-11.">
+<meta name="description" content="Il mandato con cui l'esercente incarica Gatebill (risarcimento.net S.r.l.) di emettere per suo conto le fatture elettroniche al pagamento con carta. Versione 2026-12.">
 <link rel="canonical" href="https://gatebill.it/mandato.html">
 <meta name="theme-color" content="#0a0c11">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -31,7 +31,7 @@
 
 <main class="wrap doc">
   <h1>Mandato di fatturazione</h1>
-  <p class="version">esercente → Gatebill · versione 2026-11 · pubblicato il 28 novembre 2026</p>
+  <p class="version">esercente → Gatebill · versione 2026-12 · pubblicato il 30 novembre 2026</p>
 
   <p class="note">Questo è il testo che l'esercente accetta sul terminale (Gatebill Cassa) o nella pagina di registrazione, con la spunta e il nome di chi accetta. Gatebill conserva data, ora, indirizzo IP, dispositivo e versione del testo come prova dell'accordo.</p>
 
@@ -42,18 +42,19 @@
 
   <h2>1.2 Come nasce la fattura</h2>
   <p>Al pagamento con carta, l'app Gatebill Cassa installata sul terminale dell'Esercente riceve dal terminale l'importo, l'ora, le ultime quattro cifre della carta e il codice di autorizzazione; se il cliente è un'impresa riconosciuta da Gatebill, oppure conferma la richiesta dal proprio telefono, Gatebill forma la fattura in formato FatturaPA con: i dati dell'Esercente come cedente/prestatore, i dati fiscali del cliente come cessionario/committente, una riga descrittiva, l'imponibile e l'IVA scorporati dal totale pagato all'aliquota indicata dall'Esercente in fase di registrazione (modificabile in ogni momento), modalità di pagamento MP08 (carta), e l'indicazione «SoggettoEmittente TZ» (terzo). Gatebill figura come terzo intermediario/soggetto emittente; il trasmittente è il provider di cui al punto 1.4.</p>
+  <p>La richiesta può arrivare anche dall'adesivo Gatebill esposto accanto al POS, dalla Cassa web o dal sito dell'Esercente. Dove è possibile la fattura nasce <b>al posto dello scontrino</b>. Se per la stessa vendita l'Esercente ha già emesso il documento commerciale, la fattura lo cita nel blocco «AltriDatiGestionali» (identificativo, numero e data), come indicato dall'Agenzia delle Entrate (FAQ n. 45 del 21 dicembre 2018), e l'importo va scorporato dai corrispettivi di quel giorno: il conteggio lo prepara Gatebill (punto 1.6).</p>
 
   <h2>1.3 Numerazione</h2>
   <p>Le fatture emesse per conto dell'Esercente portano una numerazione progressiva in un <b>sezionale dedicato (serie «GB»)</b>, distinto dalla numerazione delle altre fatture dell'Esercente, con azzeramento annuale. L'Esercente si impegna a istituire il sezionale nei propri registri e a non riutilizzare la serie «GB» per altre fatture.</p>
 
   <h2>1.4 Trasmissione al Sistema di Interscambio e conservazione</h2>
-  <p>Gatebill trasmette le fatture al SdI tramite un intermediario accreditato (oggi Openapi S.r.l.), riceve le ricevute e le notifiche e le rende visibili all'Esercente. La conservazione a norma delle fatture emesse è a cura dell'Esercente, anche tramite il servizio di conservazione dell'Agenzia delle Entrate cui abbia aderito; Gatebill gli consegna il file XML e le ricevute di ogni fattura. L'Esercente conserva comunque la facoltà di scaricare in ogni momento XML, ricevute e riepiloghi.</p>
+  <p>Gatebill trasmette le fatture al SdI tramite un intermediario accreditato (oggi Openapi S.r.l.), riceve le ricevute e le notifiche e le rende visibili all'Esercente. La conservazione a norma delle fatture emesse resta, per legge, in capo all'Esercente, ma non gli chiede lavoro: se ha aderito al servizio gratuito di conservazione dell'Agenzia delle Entrate (portale «Fatture e Corrispettivi»), le fatture della serie «GB» vi entrano da sole come tutte le altre sue fatture elettroniche. Gatebill verifica l'adesione al momento dell'attivazione e, se manca, guida l'Esercente a farla, una volta sola; gli consegna comunque il file XML e le ricevute di ogni fattura. L'Esercente conserva comunque la facoltà di scaricare in ogni momento XML, ricevute e riepiloghi.</p>
 
   <h2>1.5 Cosa l'Esercente garantisce</h2>
-  <p>L'esattezza e l'aggiornamento dei propri dati fiscali (denominazione, partita IVA, sede, regime, aliquota IVA abituale, eventuali esenzioni o regimi speciali); la legittimazione di chi accetta il mandato a impegnare l'impresa; l'annotazione nei propri registri delle fatture emesse al tap e lo scorporo dei relativi importi dai corrispettivi giornalieri, secondo le indicazioni del proprio consulente. Gatebill emette sulla base dei dati forniti dall'Esercente e del pagamento rilevato dal terminale: <b>la responsabilità fiscale della fattura resta dell'Esercente</b>, come per ogni fattura emessa da un terzo per suo conto.</p>
+  <p>L'esattezza e l'aggiornamento dei propri dati fiscali (denominazione, partita IVA, sede, regime, aliquota IVA abituale, eventuali esenzioni o regimi speciali); la legittimazione di chi accetta il mandato a impegnare l'impresa; l'annotazione nei propri registri delle fatture emesse per suo conto e, quando per la stessa vendita esiste anche lo scontrino, lo scorporo del relativo importo dai corrispettivi giornalieri, sulla base del riepilogo mensile che Gatebill predispone e invia a chi gli tiene la contabilità. Gatebill emette sulla base dei dati forniti dall'Esercente e del pagamento rilevato dal terminale: <b>la responsabilità fiscale della fattura resta dell'Esercente</b>, come per ogni fattura emessa da un terzo per suo conto.</p>
 
   <h2>1.6 Cosa Gatebill garantisce</h2>
-  <p>Conformità del file alle specifiche tecniche FatturaPA vigenti; trasmissione entro i termini di legge (fattura immediata: entro 12 giorni dall'operazione); copia di cortesia leggibile per il cliente e per l'Esercente; riepilogo mensile delle fatture emesse (numero, data, cliente, imponibile, IVA, esito SdI) scaricabile e inviabile al consulente; registro delle notifiche SdI; rimedio alle fatture scartate (NS) con riemissione corretta o nota di credito, secondo il caso, previo avviso all'Esercente.</p>
+  <p>Conformità del file alle specifiche tecniche FatturaPA vigenti; trasmissione entro i termini di legge (fattura immediata: entro 12 giorni dall'operazione); copia di cortesia leggibile per il cliente e per l'Esercente; riepilogo mensile delle fatture emesse (numero, data, cliente, imponibile, IVA, esito SdI, scontrino di riferimento e importi da scorporare dai corrispettivi, per giorno e per aliquota), <b>inviato da Gatebill entro il giorno 5 di ogni mese</b> all'indirizzo di chi tiene la contabilità dell'Esercente o, in mancanza, all'Esercente, e sempre scaricabile; registro delle notifiche SdI; rimedio alle fatture scartate (NS) con riemissione corretta o nota di credito, secondo il caso, previo avviso all'Esercente.</p>
 
   <h2>1.7 Corrispettivo</h2>
   <p>Il mandato è <b>gratuito</b> per l'Esercente. Gatebill si riserva di introdurre in futuro condizioni economiche solo per nuove funzioni e solo con accettazione espressa dell'Esercente.</p>
