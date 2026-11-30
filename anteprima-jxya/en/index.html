@@ -127,17 +127,17 @@
     <div class="wrap">
       <div class="center">
         <p class="label">In Italy, every year</p>
-        <h2>Nearly €4 billion stays with the State simply because an invoice is missing.</h2>
-        <p class="lead" style="margin-top:16px">This is our estimate of the VAT and income tax that companies and professionals overpay on work expenses that end with a till receipt: coffees, lunches, parking, taxis, small purchases. Money the law lets them recover, provided they hold the right document.</p>
+        <h2>About €1.5 billion of VAT stays with the State simply because an invoice is missing.</h2>
+        <p class="lead" style="margin-top:16px">This is our estimate of the VAT that companies and professionals cannot recover on work expenses that end with a till receipt: coffees, lunches, parking, taxis, small purchases. The law lets them recover it, but only with an invoice.</p>
       </div>
       <div class="bignums">
-        <div><b>€1.79 billion</b><span>VAT that cannot be recovered</span></div>
-        <div><b>€1.96 billion</b><span>tax on the non-deducted cost</span></div>
-        <div class="tot"><b>€3.75 billion</b><span>every year · <strong>over €10 million a day</strong></span></div>
+        <div><b>€10 billion</b><span>work spending paid without an invoice</span></div>
+        <div><b>€1.5 billion</b><span>VAT that cannot be recovered</span></div>
+        <div class="tot"><b>€4 million</b><span>of VAT a day, <strong>every day</strong></span></div>
       </div>
       <details class="method">
         <summary>How we estimated it</summary>
-        <p>This is a Gatebill estimate, not an official figure. <b>Base:</b> the 4,146,944 VAT-registered businesses that filed a 2025 VAT return for tax year 2024 (<a href="https://www1.finanze.gov.it/finanze/analisi_stat/public/v_4_0_0/contenuti/sintesi_analisi_dati_2024_irpef_iva.pdf" rel="noopener" target="_blank">Italian Department of Finance</a>); the roughly 2 million flat-rate taxpayers are left out because they cannot recover VAT. <b>Assumptions:</b> €200 a month of work expenses without an invoice, less than €11 per working day, counting one person per VAT number; 22% VAT backed out, 24% income tax on the non-deducted cost, as in the calculator below. Employees who spend on the company's behalf are not counted: with them the figure rises. <b>For comparison:</b> Italian companies spend €21.5 billion a year on business travel (<a href="https://www.italiaoggi.it/economia-e-politica/economia-e-finanza/viaggi-daffari-in-calo-meno-trasferte-piu-valore-k85p0d0u" rel="noopener" target="_blank">Politecnico di Milano Business Travel Observatory, 2025</a>), and research commissioned by Soldo (Coleman Parkes, 2021) puts unrecovered VAT alone at €10 billion a year for Italian companies (<a href="https://www.today.it/partner/adnkronos/economia/lavoro/imprese-soldo-economia-perde-30-mld-l_anno-per-controlli-inadeguati-su-spese-aziendali.html" rel="noopener" target="_blank">Adnkronos</a>). <b>Limits:</b> rates and deductibility vary by expense type, and part of the cost can be deducted with a till receipt as well.</p>
+        <p>This is a Gatebill estimate, not an official figure. <b>Base:</b> the 4,146,944 VAT-registered businesses that filed a 2025 VAT return for tax year 2024 (<a href="https://www1.finanze.gov.it/finanze/analisi_stat/public/v_4_0_0/contenuti/sintesi_analisi_dati_2024_irpef_iva.pdf" rel="noopener" target="_blank">Italian Department of Finance</a>); the roughly 2 million flat-rate taxpayers are left out because they cannot recover VAT. <b>Assumption:</b> €200 a month of work expenses without an invoice, less than €11 per working day, counting one person per VAT number: about €10 billion a year. <b>VAT:</b> €1.8 billion if all of it were at 22%, €1.35 billion with half of it at 10% (bars and restaurants); hence “about 1.5”. <b>The cost is not counted:</b> with the receipt kept it is normally still deductible; it is lost only when the receipt is lost. <b>For comparison:</b> Italian companies spend €21.5 billion a year on business travel (<a href="https://www.italiaoggi.it/economia-e-politica/economia-e-finanza/viaggi-daffari-in-calo-meno-trasferte-piu-valore-k85p0d0u" rel="noopener" target="_blank">Politecnico di Milano Business Travel Observatory, 2025</a>), and research commissioned by Soldo (Coleman Parkes, 2021) puts unrecovered VAT at €10 billion a year for Italian companies (<a href="https://www.today.it/partner/adnkronos/economia/lavoro/imprese-soldo-economia-perde-30-mld-l_anno-per-controlli-inadeguati-su-spese-aziendali.html" rel="noopener" target="_blank">Adnkronos</a>).</p>
       </details>
     </div>
   </section>
@@ -200,7 +200,7 @@
       <div class="center">
         <p class="label">What changes</p>
         <h2>For a company, a receipt is not the right document. An invoice is.</h2>
-        <p class="lead" style="margin-top:16px">When a business purchase ends with a till receipt, VAT is not recovered and the cost is often not deductible. Gatebill has the invoice issued at payment and attaches to every transaction the document it deserves.</p>
+        <p class="lead" style="margin-top:16px">When a business purchase ends with a till receipt, VAT is not recovered, and if the receipt is lost the cost is not deductible either. Gatebill has the invoice issued at payment and attaches to every transaction the document it deserves.</p>
       </div>
 
       <div class="bento">
@@ -217,7 +217,7 @@
 
         <div class="card tall calc" id="calc">
           <h3>What your company loses without invoices</h3>
-          <p>Estimate for an Italian company under the ordinary regime: 22% VAT backed out of the gross, 24% corporate tax on the non-deducted cost.</p>
+          <p>Estimate for an Italian company under the ordinary regime. VAT (22%, backed out of the gross) cannot be recovered with a till receipt. The cost is still deductible if the receipt is kept: income tax (24%) is added only when it is lost.</p>
           <label for="persone">People with a company card or expense claims</label>
           <div class="in"><input id="persone" type="number" inputmode="numeric" min="1" step="1" value="10" aria-describedby="fine"></div>
           <input id="personeRange" type="range" min="1" max="5000" step="1" value="10" aria-label="People">
@@ -226,8 +226,8 @@
           <input id="spesaRange" type="range" min="20" max="2000" step="10" value="200" aria-label="Monthly spend per person">
           <div class="out">
             <div><span>VAT not recovered, per month</span><b id="iva">€361</b></div>
-            <div><span>Tax on the non-deducted cost, per month</span><b id="imp">€393</b></div>
-            <div class="big"><span>Left outside the company every year</span><b id="anno">€9,049</b></div>
+            <div><span>Extra tax if the receipt is lost, per month</span><b id="imp">€393</b></div>
+            <div class="big"><span>VAT lost in a year</span><b id="anno">€4,328</b></div>
           </div>
           <p class="fine" id="fine">An order of magnitude, not tax advice: VAT recovery and cost deductibility depend on the type of expense (meals, fuel and entertainment have their own limits) and on the company's regime. Your accountant has the exact figures.</p>
         </div>
@@ -252,15 +252,15 @@
     <div class="wrap">
       <div class="center">
         <p class="label">A company with 1,000 employees</p>
-        <h2>Over €900,000 a year leaving the company without an invoice.</h2>
-        <p class="lead" style="margin-top:16px">A thousand people, €200 each per month of card spend that ends with a till receipt: lunches, taxis, parking, fuel, small purchases, subscriptions. That is €200,000 a month on which VAT is not recovered and the cost is not deducted.</p>
+        <h2>Over €430,000 of VAT a year left with the State, for want of an invoice.</h2>
+        <p class="lead" style="margin-top:16px">A thousand people, €200 each per month of card spend that ends with a till receipt: lunches, taxis, parking, fuel, small purchases, subscriptions. That is €200,000 a month on which VAT is not recovered.</p>
       </div>
       <div class="bignums">
         <div><b>€432,787</b><span>VAT not recovered in a year</span></div>
-        <div><b>€472,131</b><span>tax on the non-deducted cost in a year</span></div>
-        <div class="tot"><b>€904,918</b><span>lost every year · <strong>over five years: €4.5 million</strong></span></div>
+        <div><b>€472,131</b><span>extra tax if the receipts are lost</span></div>
+        <div class="tot"><b>€2.16 million</b><span>VAT lost <strong>over five years</strong></span></div>
       </div>
-      <p class="fine center" style="max-width:62em;margin:22px auto 0">Assumptions: ordinary regime, 22% VAT backed out, 24% corporate tax. The share of spend that really happens without an invoice and the deductibility limits by expense type change the result: use the calculator above with your own numbers.</p>
+      <p class="fine center" style="max-width:62em;margin:22px auto 0">Assumptions: ordinary regime, 22% VAT backed out (for bars and restaurants, at 10%, it is less than half). With the receipt kept, the cost is normally still deductible: income tax (24%) is added only for receipts that are lost or never booked. Use the calculator above with your own numbers.</p>
       <div class="actions" style="justify-content:center"><a class="btn primary" href="https://app.gatebill.it/#/registrati">Register your company</a><a class="btn ghost" href="#calc" data-preset="1000">Run it with 1,000 people</a></div>
     </div>
   </section>
@@ -493,7 +493,7 @@
     const net = v / 1.22, vat = v - net, tax = net * 0.24;
     document.getElementById("iva").textContent = eur(vat);
     document.getElementById("imp").textContent = eur(tax);
-    document.getElementById("anno").textContent = eur((vat + tax) * 12);
+    document.getElementById("anno").textContent = eur(vat * 12);   // in a year only VAT is counted: with the receipt kept, the cost is still deductible
   }
   spesa.addEventListener("input", () => { range.value = Math.min(2000, Math.max(20, spesa.value || 0)); calc(); });
   range.addEventListener("input", () => { spesa.value = range.value; calc(); });
