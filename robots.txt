@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /app/
+Disallow: /anteprima-jxya/
+Disallow: /f.html
 Allow: /

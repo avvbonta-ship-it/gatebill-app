@@ -57,7 +57,7 @@ p { margin: 0 0 1em; text-wrap: pretty }
 .top .wrap { display: flex; align-items: center; gap: 18px; min-height: 64px }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 1.12rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none }
 .brand svg { width: 26px; height: 26px }
-.top nav { margin-left: auto; display: flex; gap: 2px; align-items: center; flex-wrap: wrap; justify-content: flex-end }
+.top nav { margin-left: auto; display: flex; gap: 2px; align-items: center; flex-wrap: nowrap; white-space: nowrap; justify-content: flex-end }
 .top nav a { color: var(--ink-2); text-decoration: none; padding: 8px 11px; border-radius: 8px; font-size: .94rem }
 .top nav a:hover { background: var(--surface-2); color: var(--ink) }
 .top nav a.go { background: var(--ink); color: #0a0c11; font-weight: 600; padding: 9px 14px; margin-left: 6px }
@@ -65,7 +65,8 @@ p { margin: 0 0 1em; text-wrap: pretty }
 .top nav .lang { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; margin-left: 8px }
 .top nav .lang a { padding: 6px 9px; border-radius: 0; font-size: .82rem; font-weight: 500 }
 .top nav .lang a[aria-current] { background: var(--surface-2); color: var(--ink) }
-@media (max-width: 760px) { .top nav a:not(.go):not(.lang a) { display: none } }
+@media (max-width: 1360px) { .top nav > a:nth-child(2), .top nav > a:nth-child(3), .top nav > a:nth-child(4), .top nav > a:nth-child(8) { display: none } }
+@media (max-width: 960px) { .top nav a:not(.go):not(.lang a) { display: none } }
 
 /* Bottoni */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid transparent; font-size: .98rem; line-height: 1.2; font-family: var(--sans); transition: background .15s, border-color .15s, transform .15s }
