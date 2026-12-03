@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartoncino Aderisci</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg">
+<!--
+  Cartoncino A6 "Aderisci a Gatebill" (3/12/2026): QR + spazio per un tag NFC.
+  QR  -> https://gatebill.it/aderisci/?da=qr   (aderisci/qr.svg, generato con app/tap.js)
+  NFC -> scrivere sul tag un record URL: https://gatebill.it/aderisci/?da=nfc
+         (qualsiasi tag NTAG213/215 adesivo; si scrive gratis con l'app NFC Tools da Android o iPhone).
+-->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#eceef1;color:#0a0c11;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.bar{max-width:720px;margin:0 auto;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar button{font:inherit;font-weight:600;color:#fff;background:#0a0c11;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.bar small{color:#5f6b7a;max-width:440px}
+.card{width:105mm;height:148mm;margin:0 auto 32px;background:#0a0c11;color:#f3f5f8;border-radius:6mm;padding:9mm 8mm;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4mm;background:linear-gradient(90deg,#5b8cff,#38e2d2)}
+.brand{display:flex;align-items:center;gap:2mm;margin-top:2mm;font-weight:700;font-size:14pt}
+.brand svg{width:8mm;height:8mm}
+h1{margin-top:5mm;font-size:21pt;line-height:1.05;letter-spacing:-.02em}
+.g{background:linear-gradient(92deg,#5b8cff,#38e2d2);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qr{margin-top:6mm;width:44mm;height:44mm;background:#fff;border-radius:3mm;padding:2mm}
+.qr img{display:block;width:100%;height:100%}
+.nfc{margin-top:5mm;width:30mm;height:30mm;border-radius:50%;border:.6mm dashed rgba(255,255,255,.45);display:grid;place-items:center;font-size:8pt;color:#aab3c0}
+.nfc b{display:block;font-size:11pt;color:#f3f5f8}
+.how{margin-top:auto;font-size:9pt;color:#aab3c0}
+.how b{color:#38e2d2}
+@media print{.bar{display:none}html,body{background:#fff}.card{box-shadow:none;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A6;margin:0}}
+</style></head>
+<body>
+<div class="bar"><small>Stampa in A6. Il tag NFC adesivo va nel cerchio: scrivici il link <code>https://gatebill.it/aderisci/?da=nfc</code> con l'app gratuita NFC Tools.</small><button onclick="print()">Stampa</button></div>
+<div class="card">
+  <div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#060a11"/><path d="M6 11V7h4M26 11V7h-4M6 21v4h4M26 21v4h-4" stroke="#3fd8ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 13a5 5 0 0 1 0 6M17 10.5a8.5 8.5 0 0 1 0 11M20 8a12 12 0 0 1 0 16" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round"/><circle cx="11.5" cy="16" r="1.6" fill="#3fd8ff"/></svg>Gatebill</div>
+  <h1>Aderisci adesso.<br><span class="g">È gratis.</span></h1>
+  <div class="qr"><img src="qr.svg" alt="QR per aderire a Gatebill"></div>
+  <div class="nfc"><span><b>📱 Tap</b>appoggia qui<br>il telefono</span></div>
+  <p class="how"><b>Inquadra</b> il QR o <b>appoggia</b> il telefono.<br>Pilota gratuito fino al 30 giugno 2027 · gatebill.it/aderisci</p>
+</div>
+</body></html>

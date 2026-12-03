@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aderisci a Gatebill</title>
+<meta name="description" content="Aderisci a Gatebill gratis: imprese, negozi e locali, privati. Pilota gratuito fino al 30 giugno 2027.">
+<link rel="canonical" href="https://gatebill.it/aderisci/">
+<meta property="og:title" content="Aderisci a Gatebill, gratis">
+<meta property="og:description" content="La fattura nasce al pagamento. Pilota gratuito fino al 30 giugno 2027.">
+<meta property="og:image" content="https://gatebill.it/social/img/11.png">
+<meta property="og:url" content="https://gatebill.it/aderisci/">
+<meta name="theme-color" content="#0a0c11">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<!--
+  Pagina di adesione rapida (3/12/2026). E' il link del QR e del tag NFC (stampa.html) e dei post social.
+  Porta dritta alle registrazioni che esistono gia' nell'app: #/registrati, #/esercente, #/registrati/privato.
+  Il parametro ?da= (qr, nfc, fb...) viene passato all'app come &da= per sapere da dove arrivano.
+-->
+<style>
+:root{--bg:#0a0c11;--ink:#f3f5f8;--ink-2:#aab3c0;--line:rgba(255,255,255,.12);--a:#5b8cff;--b:#38e2d2;--good:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:17px/1.5 Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(700px 420px at 90% -10%,rgba(91,140,255,.25),transparent 60%),radial-gradient(600px 400px at -10% 110%,rgba(56,226,210,.14),transparent 60%),var(--bg)}
+.w{max-width:560px;margin:0 auto;padding:28px 16px 48px}
+.top{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+.top svg{width:34px;height:34px}
+.k{display:inline-block;margin-top:34px;font:500 13px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--b);border:1px solid rgba(56,226,210,.35);background:rgba(56,226,210,.08);padding:7px 13px;border-radius:999px}
+h1{margin-top:18px;font-size:clamp(34px,9vw,46px);line-height:1.05;letter-spacing:-.03em}
+.g{background:linear-gradient(92deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:14px;color:var(--ink-2)}
+.ch{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.ch a{display:flex;align-items:center;gap:16px;padding:20px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.ch a:hover,.ch a:focus-visible{border-color:var(--a);transform:translateY(-1px)}
+.ch .i{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:rgba(91,140,255,.14)}
+.ch b{display:block;font-size:19px}.ch small{display:block;color:var(--ink-2);font-size:15px;margin-top:2px}
+.ch .go{margin-left:auto;font-size:22px;color:var(--a)}
+.ok{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;color:var(--ink-2);font-size:15px}
+.ok span::before{content:"✓ ";color:var(--good);font-weight:700}
+.foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-2);font-size:14px}
+.foot a{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<main class="w">
+  <a class="top" href="/"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#060a11"/><path d="M6 11V7h4M26 11V7h-4M6 21v4h4M26 21v4h-4" stroke="#3fd8ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 13a5 5 0 0 1 0 6M17 10.5a8.5 8.5 0 0 1 0 11M20 8a12 12 0 0 1 0 16" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round"/><circle cx="11.5" cy="16" r="1.6" fill="#3fd8ff"/></svg>Gatebill</a>
+
+  <span class="k">Gratis fino al 30 giugno 2027</span>
+  <h1>Aderisci a Gatebill.<br><span class="g">Adesso, gratis.</span></h1>
+  <p class="lead">La fattura nasce al pagamento. Scegli chi sei e registrati dal telefono.</p>
+
+  <nav class="ch" aria-label="Scegli come aderire">
+    <a data-r="#/registrati" href="https://app.gatebill.it/#/registrati"><span class="i">🏢</span><span><b>Ho un'impresa</b><small>Paghi spese di lavoro con carta e vuoi la fattura senza chiederla</small></span><span class="go">→</span></a>
+    <a data-r="#/esercente" href="https://app.gatebill.it/#/esercente"><span class="i">☕</span><span><b>Ho un negozio o un locale</b><small>Attiva il terminale: la fattura al cliente parte da sola</small></span><span class="go">→</span></a>
+    <a data-r="#/registrati/privato" href="https://app.gatebill.it/#/registrati/privato"><span class="i">📱</span><span><b>Sono un privato</b><small>Scontrini dei tuoi acquisti nell'app, gratis</small></span><span class="go">→</span></a>
+  </nav>
+
+  <div class="ok"><span>Nessun costo nel pilota</span><span>Il pagamento non cambia</span><span>Dati in Unione europea</span></div>
+
+  <p class="foot">Vuoi prima capire come funziona? <a href="/">Leggi tutto su gatebill.it</a> · <a href="/privacy.html">Privacy</a></p>
+</main>
+<script>
+// Passa all'app da dove arriva la visita (?da=qr, nfc, fb...), senza dati personali.
+(function () {
+  var da = new URLSearchParams(location.search).get("da");
+  if (!da || !/^[a-z0-9_-]{1,20}$/i.test(da)) return;
+  document.querySelectorAll("a[data-r]").forEach(function (a) {
+    a.href = "https://app.gatebill.it/?da=" + encodeURIComponent(da) + a.dataset.r;
+  });
+})();
+</script>
+</body>
+</html>
