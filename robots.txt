@@ -3,6 +3,7 @@ Disallow: /app/
 Disallow: /anteprima-jxya/
 Disallow: /f.html
 Disallow: /social/
+Allow: /social/img/
 Allow: /
 
 Sitemap: https://gatebill.it/sitemap.xml
