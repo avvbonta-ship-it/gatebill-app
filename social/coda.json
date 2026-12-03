@@ -1,57 +1,62 @@
 [
  {
-  "testo": "Caffè, pranzi, parcheggi, taxi: quando una spesa di lavoro si chiude con uno scontrino, l'IVA non si detrae. La legge permette di recuperarla, ma solo con la fattura.\n\nSecondo la nostra stima, in Italia restano così allo Stato circa 1,5 miliardi di IVA l'anno. Sul sito spieghiamo come l'abbiamo calcolata.",
+  "testo": "Paghi con la carta aziendale e la fattura elettronica intestata alla tua impresa parte da sola verso il Sistema di Interscambio. Niente da chiedere alla cassa, niente fatture da reclamare dopo.\n\nGatebill: la fattura nasce al pagamento. Pilota gratuito fino al 30 giugno 2027.",
   "link": "https://gatebill.it/",
   "quando": "2026-12-03T15:00:00Z"
  },
  {
-  "testo": "Scontrino, fattura, ricevuta di pagamento: tre documenti diversi.\n\nLo scontrino prova l'acquisto ma non dà all'impresa la detrazione dell'IVA. La fattura sì. La ricevuta della banca prova che hai pagato, ma non è un documento fiscale.\n\nGatebill li tiene separati e mette ciascuno al suo posto.",
+  "testo": "Caffè, pranzi, parcheggi, taxi: quando una spesa di lavoro si chiude con uno scontrino, l'IVA non si detrae. La legge permette di recuperarla, ma solo con la fattura.\n\nSecondo la nostra stima, in Italia restano così allo Stato circa 1,5 miliardi di IVA l'anno. Sul sito spieghiamo come l'abbiamo calcolata.",
   "link": "https://gatebill.it/",
   "quando": "2026-12-08T08:30:00Z"
  },
  {
-  "testo": "Per chi ha un bar, un ristorante o un negozio: un'app sul tuo SmartPOS emette la fattura elettronica per tuo conto al momento del pagamento con carta, la trasmette al SdI e manda la copia al cliente.\n\nGratis, senza toccare la tua numerazione né il tuo acquirer.",
+  "testo": "Scontrino, fattura, ricevuta di pagamento: tre documenti diversi.\n\nLo scontrino prova l'acquisto ma non dà all'impresa la detrazione dell'IVA. La fattura sì. La ricevuta della banca prova che hai pagato, ma non è un documento fiscale.\n\nGatebill li tiene separati e mette ciascuno al suo posto.",
   "link": "https://gatebill.it/",
   "quando": "2026-12-10T08:30:00Z"
  },
  {
-  "testo": "Come funziona Gatebill, in tre momenti.\n\n1. Il cliente paga come sempre: il pagamento non cambia e non passa da Gatebill.\n2. Se la carta è registrata da un'azienda Gatebill, si sa subito a chi intestare la fattura.\n3. La fattura elettronica parte verso il Sistema di Interscambio e la copia arriva subito.\n\nNessuno di questi passaggi è a carico di chi sta alla cassa.",
+  "testo": "Per chi ha un bar, un ristorante o un negozio: un'app sul tuo SmartPOS emette la fattura elettronica per tuo conto al momento del pagamento con carta, la trasmette al SdI e manda la copia al cliente.\n\nGratis, senza toccare la tua numerazione né il tuo acquirer.",
   "link": "https://gatebill.it/",
   "quando": "2026-12-15T08:30:00Z"
  },
  {
-  "testo": "Commercialisti: i clienti vi consegnano estratti conto pieni di righe senza pezza d'appoggio.\n\nGatebill aggancia a ogni movimento la fattura, lo scontrino o l'autofattura, e chiede quello che manca. Negli esercenti aderenti la fattura nasce direttamente al pagamento.",
+  "testo": "Come funziona Gatebill, in tre momenti.\n\n1. Il cliente paga come sempre: il pagamento non cambia e non passa da Gatebill.\n2. Se la carta è registrata da un'azienda Gatebill, si sa subito a chi intestare la fattura.\n3. La fattura elettronica parte verso il Sistema di Interscambio e la copia arriva subito.\n\nNessuno di questi passaggi è a carico di chi sta alla cassa.",
   "link": "https://gatebill.it/",
   "quando": "2026-12-17T08:30:00Z"
  },
  {
-  "testo": "Se la carta non è registrata, nessuno detta la partita IVA al banco: chi paga conferma la richiesta di fattura dal proprio telefono.\n\nE la fattura non va chiesta dopo.",
+  "testo": "Commercialisti: i clienti vi consegnano estratti conto pieni di righe senza pezza d'appoggio.\n\nGatebill aggancia a ogni movimento la fattura, lo scontrino o l'autofattura, e chiede quello che manca. Negli esercenti aderenti la fattura nasce direttamente al pagamento.",
   "link": "https://gatebill.it/",
   "quando": "2026-12-22T08:30:00Z"
  },
  {
-  "testo": "Uno scontrino perso, per un'impresa, costa due volte: l'IVA non si detrae e il costo non si deduce.\n\nCon Gatebill ogni movimento della carta aziendale mostra se il documento fiscale c'è, non è dovuto o manca.",
+  "testo": "Se la carta non è registrata, nessuno detta la partita IVA al banco: chi paga conferma la richiesta di fattura dal proprio telefono.\n\nE la fattura non va chiesta dopo.",
   "link": "https://gatebill.it/",
   "quando": "2026-12-24T08:30:00Z"
  },
  {
-  "testo": "Per i privati: paghi con la tua carta e il documento del tuo acquisto è nell'app Gatebill nel momento in cui paghi.\n\nNiente carta termica che sbiadisce, niente foto da fare: garanzie, resi, spese da detrarre e conti di casa in un posto solo, gratis.",
+  "testo": "Uno scontrino perso, per un'impresa, costa due volte: l'IVA non si detrae e il costo non si deduce.\n\nCon Gatebill ogni movimento della carta aziendale mostra se il documento fiscale c'è, non è dovuto o manca.",
   "link": "https://gatebill.it/",
   "quando": "2026-12-29T08:30:00Z"
  },
  {
-  "testo": "Sicurezza: il numero della carta non viene mai conservato e i dati restano in Unione europea.\n\nAll'esercente arrivano importo, ora, ultime quattro cifre e codice di autorizzazione. Il pagamento non passa da Gatebill.",
+  "testo": "Per i privati: paghi con la tua carta e il documento del tuo acquisto è nell'app Gatebill nel momento in cui paghi.\n\nNiente carta termica che sbiadisce, niente foto da fare: garanzie, resi, spese da detrarre e conti di casa in un posto solo, gratis.",
   "link": "https://gatebill.it/",
   "quando": "2026-12-31T08:30:00Z"
  },
  {
-  "testo": "Le fatture emesse con Gatebill hanno un sezionale dedicato, «GB»: la numerazione dell'esercente resta com'è.\n\nIl negozio continua a lavorare come prima, e per quella vendita la fattura prende il posto dello scontrino.",
+  "testo": "Sicurezza: il numero della carta non viene mai conservato e i dati restano in Unione europea.\n\nAll'esercente arrivano importo, ora, ultime quattro cifre e codice di autorizzazione. Il pagamento non passa da Gatebill.",
   "link": "https://gatebill.it/",
   "quando": "2027-01-05T08:30:00Z"
  },
  {
-  "testo": "Il pilota di Gatebill è gratuito fino al 30 giugno 2027, per aziende, negozi e locali.\n\nSe la tua impresa paga spese di lavoro con carta e vuole la fattura senza chiederla, trovi come aderire sul sito.",
+  "testo": "Le fatture emesse con Gatebill hanno un sezionale dedicato, «GB»: la numerazione dell'esercente resta com'è.\n\nIl negozio continua a lavorare come prima, e per quella vendita la fattura prende il posto dello scontrino.",
   "link": "https://gatebill.it/",
   "quando": "2027-01-07T08:30:00Z"
+ },
+ {
+  "testo": "Il pilota di Gatebill è gratuito fino al 30 giugno 2027, per aziende, negozi e locali.\n\nSe la tua impresa paga spese di lavoro con carta e vuole la fattura senza chiederla, trovi come aderire sul sito.",
+  "link": "https://gatebill.it/",
+  "quando": "2027-01-12T08:30:00Z"
  }
 ]
