@@ -19,7 +19,6 @@ header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px 
 .bar select{max-width:46vw;min-height:36px;font:inherit}
 @media (max-width:600px){.bar #who{display:none}.bar select{order:5;flex:1 0 100%;max-width:none}}
 .bar .spacer{flex:1}
-.bar #acct{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;color:var(--ink);text-decoration:none}
 nav{display:flex;gap:2px;overflow-x:auto;max-width:1100px;margin:0 auto;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{padding:10px 12px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;font-weight:500}
@@ -92,14 +91,12 @@ td.date{white-space:nowrap;color:var(--muted)}
     <div class="brand">Gatebill <span class="hint" id="who"></span></div>
     <select id="tenantSel" hidden></select>
     <div class="spacer"></div>
-    <a href="#/account" id="acct" hidden>Account</a>
     <button id="logout" hidden>Esci</button>
   </div>
   <nav id="nav" hidden>
     <a href="#/mese" data-co>Mese</a>
     <a href="#/cartelle" data-co>Progetti e trasferte</a>
     <a href="#/eccezioni" data-co>Eccezioni<span class="n" id="excN"></span></a>
-    <a href="#/spese" data-pe hidden>Spese</a>
     <a href="#/documenti">Documenti</a>
     <a href="#/tocchi" data-it>Tocchi</a>
     <a href="#/importa" data-co>Importa</a>
@@ -119,11 +116,8 @@ const KEY = "sb_publishable_bl0nCFHXdm-EJoTlRHTTeA_Gpe03hIV";
 const FN = `${SUPABASE_URL}/functions/v1/gatebill`;
 const FN_POS = `${SUPABASE_URL}/functions/v1/gatebill-pos`;   // «Fattura al tap»: funzione separata
 const FN_DOCS = `${SUPABASE_URL}/functions/v1/gatebill-docs`; // documenti: import e fattura leggibile
-const FN_BANCA = `${SUPABASE_URL}/functions/v1/gatebill-banca`; // collega la banca (open banking, Enable Banking)
 const FN_REVOLUT = `${SUPABASE_URL}/functions/v1/gatebill-revolut`; // carta Revolut Business: la fattura senza gesti
-const FN_ACCOUNT = `${SUPABASE_URL}/functions/v1/gatebill-account`; // registrazione aziende, operazioni, notifiche SdI, eliminazione account
-// Informativa e condizioni: sempre raggiungibili (accesso, impostazioni, account), come chiede Apple.
-const legalLinks = () => `<a href="https://gatebill.it/privacy.html" target="_blank" rel="noopener">Informativa privacy</a> · <a href="https://gatebill.it/condizioni.html" target="_blank" rel="noopener">Condizioni</a>`;
+const FN_ACCOUNT = `${SUPABASE_URL}/functions/v1/gatebill-account`; // registrazione aziende, operazioni, notifiche SdI
 const sb = createClient(SUPABASE_URL, KEY);
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -157,16 +151,6 @@ let session = null, tenants = [], tenant = null, role = null, isOps = null;
 function toast(t, ms = 3500) { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), ms); }
 function monthRange(ym) { const [y, m] = ym.split("-").map(Number); const from = `${ym}-01`; const to = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); return { from, to }; }
 function thisMonth() { return new Date().toISOString().slice(0, 7); }
-// Con più carte sulla stessa banca: quale carta ha pagato. Revolut la dice (autorizzazione); le banche via open banking
-// la mettono di solito nella causale, mascherata («****1234», «XXXX XXXX XXXX 1234»): si legge da lì.
-function cardOf(t, auth4) {
-  const l4 = auth4 || t.c4 || (() => {
-    const s = [Array.isArray(t.rem) ? t.rem.join(" ") : "", t.raw_description ?? ""].join(" ");
-    const m = /(?:[*xX•]{3,}[\s-]?|\bcarta\b\D{0,8}[*•]\s?|\b\d{4,6}[*xX•]{2,}[\s-]?)(\d{4})\b/i.exec(s);
-    return m ? m[1] : null;
-  })();
-  return l4 ? `carta •••• ${l4}` : "";
-}
 
 async function api(route, body, opts = {}) {
   const get = opts.method === "GET";
@@ -223,7 +207,6 @@ async function loadTenants() {
   };
   $("#who").textContent = session.user.email;
   $("#logout").hidden = false;
-  $("#acct").hidden = false;
   $("#nav").hidden = !tenant || role === "partner";
   $("#logout").onclick = async () => { await sb.auth.signOut(); location.hash = "#/accesso"; location.reload(); };
 }
@@ -236,7 +219,6 @@ function viewLogin(msg, next) {
     <div class="row" style="margin-top:12px"><button class="primary" id="go">Entra</button></div>
     <p class="hint" style="margin-top:14px">La tua azienda non è ancora su Gatebill? <a href="#/registrati">Registrala in due minuti</a>.${LANG === "it" ? ` Sei un privato? <a href="#/registrati/privato">Registrati gratis</a>.` : ""} Vuoi solo provare? <a href="#/registrati/prova">Crea un'azienda di prova</a>. Sei un dipendente? Chiedi un invito all'amministratore.</p>
     ${LANG === "it" ? `<p class="hint">Sei un esercente e vuoi la fattura al tap? <a href="#/esercente">Registra la tua attività</a>.</p>` : ""}
-    <p class="hint">${legalLinks()}</p>
     <p class="hint">${LANG === "sv" ? `<a href="#" id="langIt">Italiano</a> · <b>Svenska</b>` : `<b>Italiano</b> · <a href="#" id="langSv">Svenska</a>`}</p>
     <p class="hint" id="installHint" hidden>Sul telefono Gatebill si installa come app: <span id="installHow"></span></p></div>`;
   installHint();
@@ -270,8 +252,27 @@ const ATTRIB = (() => {
     return saved;
   } catch { return null; }
 })();
+// Percorso anonimo (funnel_events): stesso identificativo del sito se arriva nel link (gb_sid), altrimenti uno nuovo.
+const SID = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get("gb_sid");
+    if (q && /^[a-z0-9]{8,32}$/.test(q)) { localStorage.setItem("gb.sid", q); return q; }
+    let s = localStorage.getItem("gb.sid");
+    if (!s) { s = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("gb.sid", s); }
+    return s;
+  } catch { return null; }
+})();
+function track(event, page, detail) {
+  if (!SID) return;
+  try {
+    fetch(`${SUPABASE_URL}/rest/v1/funnel_events`, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", apikey: KEY, Prefer: "return=minimal" },
+      body: JSON.stringify({ sid: SID, event, page: ("app" + (LANG === "sv" ? "/sv" : "") + " " + page).slice(0, 80), detail: detail ? String(detail).slice(0, 160) : null,
+        source: ATTRIB?.utm_source ?? ATTRIB?.ref ?? null, campaign: ATTRIB?.utm_campaign ?? null, mobile: /Mobi|Android|iPhone/i.test(navigator.userAgent) }) }).catch(() => {});
+  } catch { /* niente */ }
+}
 function viewSignup(msg) {
   $("#nav").hidden = true;
+  track(msg ? "error" : "form", "registrati/" + signupKind, msg);
   if (LANG === "sv") return viewSignupSE(msg);
   const person = signupKind === "person", trial = signupKind === "test";
   main.innerHTML = `<div class="card login" style="max-width:520px"><h1>${person ? "Registrati come privato" : trial ? "Prova Gatebill" : "Registra la tua azienda"}</h1>
@@ -289,7 +290,7 @@ function viewSignup(msg) {
     <label>${person ? "Email" : "Email di lavoro"}</label><input id="u_email" type="email" autocomplete="username">
     <label>Password (almeno 8 caratteri)</label><input id="u_pw" type="password" autocomplete="new-password">
     <input id="u_web" style="display:none" tabindex="-1" autocomplete="off">
-    <p class="hint">Registrandoti accetti le <a href="https://gatebill.it/condizioni.html" target="_blank" rel="noopener">condizioni del servizio</a> e l'<a href="https://gatebill.it/privacy.html" target="_blank" rel="noopener">informativa privacy</a>. ${person ? "I tuoi dati restano tuoi; Gatebill li conserva in Europa e non li vende a nessuno." : "L'azienda resta titolare dei suoi dati; Gatebill li tratta per conto suo e li conserva in Europa."}</p>
+    <p class="hint">Registrandoti accetti le <a href="https://gatebill.it/condizioni.html" target="_blank" rel="noopener">condizioni del servizio</a> e l'<a href="https://gatebill.it/privacy.html" target="_blank" rel="noopener">informativa privacy</a>. ${person ? "I tuoi dati restano tuoi; Gatebill li tratta in Europa e non li vende a nessuno." : "L'azienda resta titolare dei suoi dati; Gatebill li tratta per conto suo, in Europa."}</p>
     <div class="row" style="margin-top:12px"><button class="primary" id="go">${person ? "Crea il mio account" : trial ? "Crea l'azienda di prova" : "Crea l'azienda"}</button><a href="#/accesso" style="margin-left:12px">Ho già un account</a></div></div>`;
   main.querySelectorAll("button[data-kind]").forEach((b) => { b.onclick = () => { signupKind = b.dataset.kind; viewSignup(); }; });
   $("#go").onclick = async () => {
@@ -308,6 +309,7 @@ function viewSignup(msg) {
     }
     const body = { source: ATTRIB, company, user: { email, password, display_name: person ? `${company.first_name} ${company.last_name}` : $("#u_name").value }, website: $("#u_web").value };
     $("#go").disabled = true; $("#go").textContent = "Un attimo…";
+    track("submit", "registrati/" + signupKind);
     const r = await fetch(`${FN_ACCOUNT}/signup`, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(body) }).then((x) => x.json()).catch(() => ({ error: "Rete non raggiungibile" }));
     if (r.error) {
       viewSignup(r.error);
@@ -315,6 +317,7 @@ function viewSignup(msg) {
       for (const [k, v] of [...fields, ["c_addr", company.address], ["c_cap", company.cap], ["c_city", company.city], ["c_prov", company.province], ["u_email", email]]) { const el = $("#" + k); if (el) el.value = v ?? ""; }
       return;
     }
+    track("done", "registrati/" + signupKind);
     const { error } = await sb.auth.signInWithPassword({ email, password });
     if (error) return viewLogin(person || trial ? "Account creato: entra con email e password" : "Azienda creata: entra con email e password");
     tenants = []; store.set("gb.tenant", r.tenant_id); location.hash = "#/mese"; route();
@@ -324,6 +327,7 @@ function viewSignup(msg) {
 // Registrering för företag i Sverige: organisationsnummer i stället för partita IVA, inga SdI/PEC, SEK.
 function orgnrOk(n) { if (!/^\d{10}$/.test(n)) return false; let t = 0; for (let i = 0; i < 9; i++) { let d = +n[i] * (i % 2 === 0 ? 2 : 1); if (d > 9) d -= 9; t += d; } return (10 - t % 10) % 10 === +n[9]; }
 function viewSignupSE(msg) {
+  track(msg ? "error" : "form", "registrati/" + signupKind, msg);
   const trial = signupKind === "test";
   main.innerHTML = `<div class="card login" style="max-width:520px"><h1>${trial ? "Prova Gatebill" : "Registrera ditt företag"}</h1>
     <div class="row" style="gap:8px;margin:4px 0 10px;flex-wrap:wrap"><button class="${!trial ? "primary" : ""}" data-kind="company" style="flex:1">Företag</button><button class="${trial ? "primary" : ""}" data-kind="test" style="flex:1">Testföretag</button></div>
@@ -338,7 +342,7 @@ function viewSignupSE(msg) {
     <label>Jobbmejl</label><input id="u_email" type="email" autocomplete="username">
     <label>Lösenord (minst 8 tecken)</label><input id="u_pw" type="password" autocomplete="new-password">
     <input id="u_web" style="display:none" tabindex="-1" autocomplete="off">
-    <p class="hint">Genom att registrera dig godkänner du <a href="https://gatebill.it/condizioni.html" target="_blank" rel="noopener">villkoren</a> och <a href="https://gatebill.it/privacy.html" target="_blank" rel="noopener">integritetspolicyn</a>. Företaget äger sina uppgifter; Gatebill behandlar dem för företagets räkning och lagrar dem inom EU.</p>
+    <p class="hint">Genom att registrera dig godkänner du <a href="https://gatebill.it/condizioni.html" target="_blank" rel="noopener">villkoren</a> och <a href="https://gatebill.it/privacy.html" target="_blank" rel="noopener">integritetspolicyn</a>. Företaget äger sina uppgifter; Gatebill behandlar dem för företagets räkning, inom EU.</p>
     <div class="row" style="margin-top:12px"><button class="primary" id="go">${trial ? "Skapa testföretaget" : "Skapa företaget"}</button><a href="#/accesso" style="margin-left:12px">Jag har redan ett konto</a></div></div>`;
   main.querySelectorAll("button[data-kind]").forEach((b) => { b.onclick = () => { signupKind = b.dataset.kind; viewSignup(); }; });
   $("#go").onclick = async () => {
@@ -350,6 +354,7 @@ function viewSignupSE(msg) {
     if (!trial && !orgnrOk(org)) return viewSignupSE("Ogiltigt organisationsnummer: kontrollera de 10 siffrorna");
     const company = trial ? { kind: "test", country: "SE", name: $("#c_name").value } : { country: "SE", name: $("#c_name").value, org_number: org, address: $("#c_addr").value, cap: $("#c_cap").value, city: $("#c_city").value };
     const body = { source: ATTRIB, country: "SE", company, user: { email, password, display_name: $("#u_name").value }, website: $("#u_web").value };
+    track("submit", "registrati/" + signupKind);
     $("#go").disabled = true; $("#go").textContent = "Ett ögonblick…";
     const r = await fetch(`${FN_ACCOUNT}/signup`, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(body) }).then((x) => x.json()).catch(() => ({ error: "Nätverket svarar inte" }));
     if (r.error) {
@@ -357,6 +362,7 @@ function viewSignupSE(msg) {
       for (const [k, v] of [["c_name", company.name], ["c_org", company.org_number], ["c_addr", company.address], ["c_cap", company.cap], ["c_city", company.city], ["u_name", body.user.display_name], ["u_email", email]]) { const el = $("#" + k); if (el) el.value = v ?? ""; }
       return;
     }
+    track("done", "registrati/" + signupKind);
     const { error } = await sb.auth.signInWithPassword({ email, password });
     if (error) return viewLogin("Företaget är skapat: logga in med e-post och lösenord");
     tenants = []; store.set("gb.tenant", r.tenant_id); location.hash = "#/mese"; route();
@@ -365,6 +371,7 @@ function viewSignupSE(msg) {
 
 // ------------------------------------------------------------------ esercente: registrazione dal web (senza terminale)
 function viewMerchantSignup(msg) {
+  track(msg ? "error" : "form", "esercente", msg);
   $("#nav").hidden = true;
   main.innerHTML = `<div class="card login" style="max-width:560px"><h1>Fattura al tap per la tua attività</h1>
     <p class="hint">Il cliente aziendale paga con la carta e la fattura intestata alla sua azienda nasce da sola: emessa per tuo conto, trasmessa a SdI, conservata, con una copia nel tuo gestionale. Tu non scrivi più una fattura. Gratis per l'esercente.</p>
@@ -379,7 +386,6 @@ function viewMerchantSignup(msg) {
     <label>Chi accetta il mandato (nome e cognome del titolare o legale rappresentante)</label><input id="m_by">
     <div class="card" style="background:var(--neutral);font-size:13px;line-height:1.5"><b>Mandato di fatturazione</b> (versione 2026-12). L'esercente incarica Gatebill (risarcimento.net S.r.l., P.IVA 04080050927) di emettere per suo conto, ai sensi dell'art. 21, comma 1, DPR 633/1972, le fatture elettroniche relative ai pagamenti con carta dei clienti che ne fanno richiesta attraverso Gatebill, con numerazione in sezionale dedicato (serie GB), e di trasmetterle al Sistema di Interscambio. L'esercente resta responsabile dei dati fiscali comunicati e dell'annotazione nei propri registri; Gatebill gli consegna copia di ogni fattura e ogni mese manda a chi gli tiene la contabilità l'elenco delle fatture, con gli importi da scorporare dai corrispettivi già pronti. Il mandato è gratuito e revocabile in ogni momento. <a href="https://gatebill.it/mandato.html" target="_blank" rel="noopener">Testo completo</a>.</div>
     <label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="m_ok" style="width:auto;margin-top:4px"> <span>Accetto il mandato e dichiaro di poter impegnare l'attività.</span></label>
-    <p class="hint">${legalLinks()}</p>
     <div class="row" style="margin-top:12px"><button class="primary" id="go">Registra l'attività</button></div></div>`;
   $("#go").onclick = async () => {
     const piva = $("#m_piva").value.replace(/\D/g, "");
@@ -388,8 +394,10 @@ function viewMerchantSignup(msg) {
     const body = { platform: "web", piva, cf: $("#m_cf").value || null, name: $("#m_name").value, address: $("#m_addr").value, cap: $("#m_cap").value, city: $("#m_city").value, province: $("#m_prov").value,
       regime_fiscale: $("#m_regime").value, vat_rate_default: Number($("#m_vat").value), email: $("#m_email").value, phone: $("#m_phone").value, pec: $("#m_pec").value, accept: true, accepted_by: $("#m_by").value.trim(), label: "registrazione web" };
     $("#go").disabled = true;
+    track("submit", "esercente");
     const r = await fetch(`${FN_POS}/register`, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(body) }).then((x) => x.json()).catch(() => ({ error: "Rete non raggiungibile" }));
-    if (r.error) { $("#go").disabled = false; return toast(r.error); }
+    if (r.error) { track("error", "esercente", r.error); $("#go").disabled = false; return toast(r.error); }
+    track("done", "esercente");
     main.innerHTML = `<div class="card login" style="max-width:560px"><h1>Grazie, ${esc(body.name)}</h1>
       <div class="msg ok">${r.status === "active" ? "La tua attività è attiva: le fatture al tap partono subito." : "Attività registrata. Gatebill verifica i dati e ti attiva, di solito entro un giorno lavorativo: ti scriviamo a " + esc(body.email || "l'indirizzo indicato") + "."}</div>
       <p>Poi: se hai un Nexi SmartPOS, installa <b>Gatebill Cassa</b> dal marketplace del terminale e accedi con la stessa partita IVA. Negli altri casi ti contattiamo noi.</p>
@@ -424,13 +432,12 @@ async function viewMonth() {
   const { from, to } = monthRange(ym);
   main.innerHTML = `<h1>${esc(tenant.name)}</h1>
     <div class="row" style="margin-bottom:12px"><input type="month" id="month" value="${ym}"><button id="export">Esporta CSV</button>${SE() ? `<button id="sie">Exportera SIE (Fortnox)</button>` : ""}<button id="run">Aggiorna abbinamenti</button></div>
-    <div id="pending"></div><div class="tiles" id="tiles"></div><div id="table"><div class="empty">Caricamento…</div></div>`;
-  if (!SE() && PENDING_ON) loadPending(from, to);
+    <div class="tiles" id="tiles"></div><div id="table"><div class="empty">Caricamento…</div></div>`;
   $("#month").onchange = (e) => { session_.set("gb.month", e.target.value); viewMonth(); };
   $("#run").onclick = async () => { $("#run").disabled = true; try { const r = await api("pipeline-run", {}); toast(`Pipeline: ${r.matched_auto + r.matched_periodic} abbinati, ${r.exceptions_opened} eccezioni aperte`); viewMonth(); } catch (e) { toast(e.message); $("#run").disabled = false; } };
 
   const [{ data: rows, error }, { data: met }, folders] = await Promise.all([
-    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, card_holder, folder_id, status, kind, in_network, tipo:raw->>type, c4:raw->>card_last4, rem:raw->remittance_information, account:accounts(label), merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(id, kind, number, doc_date, supplier_name, gross_amount, vat_amount))")
+    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, card_holder, folder_id, status, kind, in_network, tipo:raw->>type, merchant:merchants(canonical_name, category), matches(status, score, method, document:documents(id, kind, number, doc_date, supplier_name, gross_amount, vat_amount))")
       .eq("tenant_id", tenant.id).gte("booking_date", from).lte("booking_date", to).in("matches.status", ["auto", "confirmed", "proposed"]).order("booking_date", { ascending: false }).limit(2000),
     sb.from("metrics_monthly").select("*").eq("tenant_id", tenant.id).eq("month", from).maybeSingle(),
     loadFolders(),
@@ -461,7 +468,7 @@ async function viewMonth() {
     const doc = d ? `<a href="#/doc/${d.id}" title="Apri il documento">${d.kind === "receipt" ? "Scontrino" : d.kind === "self_invoice" ? "Autofattura " + esc(d.number ?? "") : "Fattura " + esc(d.number ?? "")}</a> <span class="sub">${esc(d.supplier_name ?? "")} · ${dmy(d.doc_date)}${mt.status === "proposed" ? " · da confermare" : ""}</span>`
       : `<a href="#/pag/${t.id}" title="Quello che la banca sa di questo pagamento" class="sub">${t.tipo === "transfer" ? "Contabile bonifico" : t.tipo && t.tipo.startsWith("card_") ? "Ricevuta di pagamento" : "Movimento"}</a>${t.kind || t.in_network || t.amount > 0 ? "" : ` <span class="sub">· manca il documento fiscale</span>`}`;
     const chip = t.in_network ? `<span class="chip rete">In rete · documentata alla fonte</span>` : t.kind ? `<span class="chip closed">${KIND[t.kind] ?? t.kind}</span>` : `<span class="chip ${t.status}">${STATUS[t.status] ?? t.status}</span>`;
-    return `<tr><td class="date">${dmy(t.booking_date)}</td><td>${esc(t.raw_description)}<span class="sub">${esc([t.account?.label, cardOf(t)].filter(Boolean).join(" · "))}</span></td><td>${esc(t.merchant?.canonical_name ?? t.counterparty_name ?? "")}${t.merchant ? "" : `<span class="sub">non identificato</span>`}</td><td class="num">${eur(t.amount, t.currency)}</td><td>${doc}</td><td>${chip}</td><td class="fcell" data-t="${t.id}" data-f="${t.folder_id ?? ""}">${folderChip(folders, t.folder_id)}</td></tr>`;
+    return `<tr><td class="date">${dmy(t.booking_date)}</td><td>${esc(t.raw_description)}</td><td>${esc(t.merchant?.canonical_name ?? t.counterparty_name ?? "")}${t.merchant ? "" : `<span class="sub">non identificato</span>`}</td><td class="num">${eur(t.amount, t.currency)}</td><td>${doc}</td><td>${chip}</td><td class="fcell" data-t="${t.id}" data-f="${t.folder_id ?? ""}">${folderChip(folders, t.folder_id)}</td></tr>`;
   }).join("")}</tbody></table></div>`;
   wireFolderCells($("#table"), folders, () => viewMonth());
 
@@ -526,8 +533,7 @@ function sieExport(rows, ym, folders = []) {
 // Per chi è già entrato: niente nuovo utente né password. L'azienda di prova non chiede P.IVA né SdI
 // e le sue fatture non partono mai: serve a provare import, cartelle, simulatore con dati propri.
 function viewNewCompany() {
-  if (LANG === "it" && location.hash.includes("privato")) return viewNewPerson();
-  main.innerHTML = `<div class="card login" style="max-width:560px"><h1>Nuova azienda</h1>${LANG === "it" ? `<p class="hint">Vuoi usare Gatebill anche per le spese personali? <a href="#/nuova-azienda/privato">Aggiungi un profilo privato, per te o per un familiare</a>.</p>` : ""}
+  main.innerHTML = `<div class="card login" style="max-width:560px"><h1>Nuova azienda</h1>
     <p class="lead">La aggiungi al tuo account (${esc(session.user.email)}): ne sarai l'amministratore e la scegli dal menu in alto.</p>
     <label>Nome dell'azienda</label><input type="text" id="n_name" style="width:100%" placeholder="es. Bianchi Trasporti S.r.l.">
     <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-weight:400"><input type="checkbox" id="n_test" checked style="margin-top:3px"> <span><b>Azienda di prova</b><br><span class="hint">${LANG === "sv" ? "Utan organisationsnummer: bara för att prova appen." : "Senza partita IVA e senza codice SdI. Nessuna fattura viene trasmessa all'Agenzia delle Entrate."}</span></span></label>
@@ -552,30 +558,6 @@ function viewNewCompany() {
     tenants = []; await loadTenants();
     toast(`${r.name}: creata`);
     location.hash = "#/importa";
-  };
-}
-
-// Il profilo privato sullo stesso account: lo stesso utente passa dall'azienda a sé stesso dal menu in alto.
-function viewNewPerson() {
-  main.innerHTML = `<div class="card login" style="max-width:560px"><h1>Profilo privato</h1>
-    <p class="lead">Per te o per un familiare: lo aggiungi al tuo account (${esc(session.user.email)}) e lo scegli dal menu in alto, come un'azienda. Le fatture delle spese personali arrivano intestate al codice fiscale della persona. Gratis.</p>
-    <div class="row"><div><label>Nome</label><input type="text" id="p_first" autocomplete="given-name"></div><div><label>Cognome</label><input type="text" id="p_last" autocomplete="family-name"></div></div>
-    <label>Codice fiscale</label><input type="text" id="p_cf" maxlength="16" style="text-transform:uppercase;width:100%">
-    <label>Indirizzo di residenza</label><input type="text" id="p_addr" style="width:100%" autocomplete="street-address">
-    <div class="row"><div><label>CAP</label><input type="text" id="p_cap" maxlength="5" inputmode="numeric" style="width:90px"></div><div><label>Comune</label><input type="text" id="p_city"></div><div><label>Provincia</label><input type="text" id="p_prov" maxlength="2" style="width:60px;text-transform:uppercase"></div></div>
-    <p class="hint">L'indirizzo serve al negozio per intestare la fattura. Un profilo per ogni persona: la banca la collega chi ne è titolare.</p>
-    <div class="row" style="margin-top:14px"><button class="primary" id="p_go">Crea il profilo</button><button id="p_back">Annulla</button></div></div>`;
-  $("#p_back").onclick = () => history.back();
-  $("#p_go").onclick = async () => {
-    const cf = $("#p_cf").value.toUpperCase().replace(/\s/g, "");
-    if (!cfOk(cf)) return toast("Codice fiscale non valido: controlla i 16 caratteri");
-    $("#p_go").disabled = true;
-    const r = await api("tenant-new", { kind: "person", first_name: $("#p_first").value.trim(), last_name: $("#p_last").value.trim(), cf, address: $("#p_addr").value.trim(), cap: $("#p_cap").value.trim(), city: $("#p_city").value.trim(), province: $("#p_prov").value.trim() }, { fn: FN_ACCOUNT, quiet: true });
-    if (r.error) { $("#p_go").disabled = false; return toast(r.error); }
-    store.set("gb.tenant", r.tenant_id);
-    tenants = []; await loadTenants();
-    toast("Profilo privato creato");
-    location.hash = "#/impostazioni";
   };
 }
 
@@ -882,14 +864,13 @@ async function viewSettings() {
     sb.from("matching_settings").select("*").eq("tenant_id", tenant.id).maybeSingle(),
   ]);
   const admin = role === "admin";
-  main.innerHTML = `<h1>Impostazioni</h1><p class="hint" style="margin:-6px 0 12px">Versione della app: ${esc(BUILD)} · <a href="#/nuova-azienda">+ Aggiungi un'azienda</a>${LANG === "it" ? ` · <a href="#/nuova-azienda/privato">+ Profilo privato (tu o un familiare)</a>` : ""}</p>
+  main.innerHTML = `<h1>Impostazioni</h1><p class="hint" style="margin:-6px 0 12px">Versione della app: ${esc(BUILD)} · <a href="#/nuova-azienda">+ Aggiungi un'azienda</a></p>
     <div class="card"><h2 style="margin-top:0">Conti e carte</h2>
       ${(accounts ?? []).map((a) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(a.label)}</b><span class="hint">${a.source === "statement" ? "estratto" : a.source}${a.provider ? ` · ${esc(a.provider)}` : ""}</span></div>`).join("") || `<div class="hint">Nessun conto.</div>`}
       ${admin ? `<label>Nuovo conto o carta</label><div class="row"><input type="text" id="al" placeholder="es. Carta TBusiness"><select id="ap"><option value="generic">Banca / carta generica</option>${LANG === "it" ? `<option value="tbusiness">Telepass TBusiness</option>` : ""}<option value="revolut">Revolut Business</option></select><button id="aadd">Aggiungi</button></div>` : ""}</div>
-    ${admin && !SE() ? `<div class="card" id="bkCard"><h2 style="margin-top:0">Collega la banca</h2><p class="hint">Un attimo…</p></div>` : ""}
     ${admin ? `<div class="card" id="rvCard"><h2 style="margin-top:0">Carta Revolut Business: fattura senza gesti</h2><p class="hint">Un attimo…</p></div>` : ""}
     <div class="card"><h2 style="margin-top:0">Persone</h2>
-      ${(members ?? []).map((m) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(m.display_name ?? m.email ?? m.user_id)}</b><span class="hint">${esc(m.email ?? "")} · ${admin && m.user_id !== session.user.id ? `<select data-role="${esc(m.user_id)}">${Object.entries(ROLE).map(([k, v]) => `<option value="${k}" ${k === m.role ? "selected" : ""}>${v}</option>`).join("")}</select>` : ROLE[m.role] ?? m.role}</span></div>`).join("")}
+      ${(members ?? []).map((m) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(m.display_name ?? m.email ?? m.user_id)}</b><span class="hint">${esc(m.email ?? "")} · ${ROLE[m.role] ?? m.role}</span></div>`).join("")}
       ${(invites ?? []).map((i) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(i.display_name ?? i.email)}</b><span class="hint">${esc(i.email)} · ${ROLE[i.role] ?? i.role} · invitato, non ancora entrato</span></div>`).join("")}
       ${admin ? `<label>Invita</label><div class="row"><input type="text" id="in" placeholder="Nome"><input type="email" id="ie" placeholder="email"><select id="ir"><option value="employee">dipendente</option><option value="ops">amministrazione</option><option value="admin">amministratore</option></select><button id="iadd">Invita</button></div><p class="hint">Chi è invitato entra con email e password; il dipendente riceve le richieste alla sua email.</p>` : ""}</div>
     ${admin ? `<div class="card"><h2 style="margin-top:0">Motore</h2>
@@ -897,73 +878,19 @@ async function viewSettings() {
       <label>Giorni di attesa del documento prima di aprire un'eccezione</label><input type="number" id="grace" value="${settings?.document_grace_days ?? 7}" min="0" max="60">
       <label><input type="checkbox" id="auto" ${settings?.auto_send_requests ? "checked" : ""}> Invia da solo le richieste agli esercenti (senza, restano in coda e le mandi tu)</label>
       <div class="row" style="margin-top:10px"><button class="primary" id="ssave">Salva</button></div></div>` : ""}
-    <div class="card"><h2 style="margin-top:0">La tua password</h2><div class="row"><input type="password" id="np" placeholder="Nuova password (min 8)"><button id="pw">Cambia</button></div></div>
-    <div class="card"><h2 style="margin-top:0">Il tuo account</h2><p class="hint" style="margin:0">${legalLinks()} · <a href="#/account" style="color:var(--bad)">Elimina account</a></p></div>`;
+    <div class="card"><h2 style="margin-top:0">La tua password</h2><div class="row"><input type="password" id="np" placeholder="Nuova password (min 8)"><button id="pw">Cambia</button></div></div>`;
   if (admin) {
     $("#aadd").onclick = async () => { const { error } = await sb.from("accounts").insert({ tenant_id: tenant.id, label: $("#al").value.trim(), source: "statement", provider: $("#ap").value }); if (error) return toast(error.message); viewSettings(); };
-    // Cambio di ruolo (serve anche a nominare un altro amministratore prima di eliminare il proprio account).
-    document.querySelectorAll("select[data-role]").forEach((sel) => { sel.onchange = async () => { const { error } = await sb.from("tenant_members").update({ role: sel.value }).eq("tenant_id", tenant.id).eq("user_id", sel.dataset.role); if (error) return toast(error.message); toast("Ruolo aggiornato"); viewSettings(); }; });
     $("#iadd").onclick = async () => { const { error } = await sb.from("tenant_invites").insert({ tenant_id: tenant.id, email: $("#ie").value.trim().toLowerCase(), role: $("#ir").value, display_name: $("#in").value.trim() || null, invited_by: session.user.id }); if (error) return toast(error.message); toast("Invito registrato"); viewSettings(); };
     $("#ssave").onclick = async () => { const { error } = await sb.from("matching_settings").upsert({ tenant_id: tenant.id, auto_threshold: Number($("#thr").value), document_grace_days: Number($("#grace").value), auto_send_requests: $("#auto").checked }); toast(error ? error.message : "Salvato"); };
   }
   $("#pw").onclick = async () => { const { error } = await sb.auth.updateUser({ password: $("#np").value }); toast(error ? error.message : "Password cambiata"); };
   if (admin) revolutCard();
-  if (admin && !SE()) bankCard();
 }
 
 // ------------------------------------------------------------------ carta Revolut Business
 // Revolut avvisa Gatebill a ogni pagamento con la carta; se il negozio è in rete la fattura nasce da sola.
 // Collegamento una volta: certificato di Gatebill e indirizzo di ritorno in Revolut, poi il Client ID qui.
-// ------------------------------------------------------------------ collega la banca (open banking)
-// Il cliente sceglie la banca, approva la sola lettura sulla pagina della banca e torna qui (banca.html → #/banca).
-// Gatebill legge i movimenti qualche volta al giorno e, per i pagamenti con carta fuori rete, chiede subito la fattura.
-const BANK_TRUST = `<div class="msg" style="background:#f4f6f9;border:1px solid #dde2ea;line-height:1.5"><b>Cosa vede Gatebill:</b> i movimenti del conto e delle carte collegate (data, importo, descrizione, beneficiario) e il saldo.<br><b>Cosa non può fare:</b> pagare, spostare soldi, vedere le tue credenziali. Il permesso che approvi sulla pagina della tua banca è di sola lettura, tramite Enable Banking, istituto autorizzato (FIN-FSA).<br><b>Come si revoca:</b> da qui con «Scollega», oppure dalla tua banca, in qualsiasi momento. Il permesso scade comunque dopo 180 giorni.</div>`;
-async function bankCard() {
-  const box = $("#bkCard"); if (!box) return;
-  const head = `<h2 style="margin-top:0">Collega la banca</h2>`;
-  const st = await api("status", { tenant_id: tenant.id }, { fn: FN_BANCA, method: "GET", quiet: true });
-  const conns = (st.connections ?? []).filter((c) => c.status !== "error" || c.last_sync_at);
-  const day = (x) => x ? new Date(x).toLocaleDateString(LOC) : "";
-  const label = { active: "collegata", expired: "permesso scaduto", disconnected: "scollegata", error: "errore" };
-  const list = conns.map((c) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row" style="align-items:center"><b>${esc(c.aspsp_name)}</b>
-      <span class="chip ${c.status === "active" ? "closed" : "exception"}">${esc(label[c.status] ?? c.status)}</span>
-      ${c.status === "active" ? `<button data-bksync="${c.id}" type="button">Aggiorna ora</button><button data-bkoff="${c.id}" type="button">Scollega</button>` : ""}</div>
-      <div class="hint">${(c.accounts ?? []).map((a) => esc((a.iban ? "IBAN …" + a.iban.slice(-4) : a.name ?? "conto") + (a.currency && a.currency !== "EUR" ? " " + a.currency : ""))).join(" · ")}
-      ${c.valid_until ? ` · permesso fino al ${day(c.valid_until)}` : ""}${c.last_sync_at ? ` · ultima lettura ${new Date(c.last_sync_at).toLocaleString(LOC)}` : ""}${c.last_error && c.status === "active" ? ` · <span style="color:var(--bad)">${esc(c.last_error)}</span>` : ""}</div></div>`).join("");
-  box.innerHTML = `${head}
-    <p class="hint">Scegli la tua banca e approva la sola lettura sulla sua pagina: un minuto, senza codici da copiare. Gatebill legge i movimenti qualche volta al giorno e, per i pagamenti con carta nei negozi fuori rete, chiede subito la fattura.</p>
-    ${list}
-    ${BANK_TRUST}
-    <label>Banca</label><div class="row"><select id="bkBank"><option value="">Carico l'elenco…</option></select>
-    <select id="bkType"><option value="business" ${tenant.kind === "person" ? "" : "selected"}>Conto aziendale</option><option value="personal" ${tenant.kind === "person" ? "selected" : ""}>Conto personale</option></select>
-    <button class="primary" id="bkGo">Collega</button></div>
-    <p class="hint">Le carte di credito con un conto carta separato (per esempio di UniCredit o Crédit Agricole) non sempre sono leggibili dalla banca: per quelle resta il caricamento dell'estratto.</p>${tenant.kind === "person" ? `<p class="hint"><b>Per te è gratis</b>, e lo scollegi quando vuoi.</p>` : ""}`;
-  box.querySelectorAll("[data-bkoff]").forEach((b) => b.onclick = async () => { if (!confirm("Scollego la banca? Gatebill smette di leggere i movimenti.")) return; const r = await api("disconnect", { tenant_id: tenant.id, id: b.dataset.bkoff }, { fn: FN_BANCA, quiet: true }); toast(r.error ?? "Banca scollegata"); bankCard(); });
-  box.querySelectorAll("[data-bksync]").forEach((b) => b.onclick = async () => { b.disabled = true; b.textContent = "Leggo…"; const r = await api("sync", { tenant_id: tenant.id, id: b.dataset.bksync }, { fn: FN_BANCA, quiet: true }); const x = (r.results ?? [])[0]; toast(r.error ?? x?.error ?? `${x?.imported ?? 0} movimenti nuovi`); bankCard(); });
-  $("#bkGo").onclick = async () => {
-    const bank = $("#bkBank").value; if (!bank) return toast("Scegli la banca");
-    $("#bkGo").disabled = true;
-    const r = await api("start", { tenant_id: tenant.id, bank, country: "IT", psu_type: $("#bkType").value }, { fn: FN_BANCA, quiet: true });
-    if (r.error || !r.url) { toast(r.error ?? "La banca non risponde"); $("#bkGo").disabled = false; return; }
-    location.href = r.url;
-  };
-  const bl = await api("banks", { country: "IT" }, { fn: FN_BANCA, method: "GET", quiet: true });
-  const sel = $("#bkBank"); if (!sel) return;
-  sel.innerHTML = `<option value="">Scegli la banca…</option>` + (bl.banks ?? []).map((x) => `<option>${esc(x.name)}</option>`).join("");
-}
-
-// Ritorno dalla banca (banca.html → #/banca?code=…&state=…): il codice vale pochi minuti, si apre subito la sessione.
-async function viewBankReturn() {
-  const q = new URLSearchParams(location.hash.split("?")[1] ?? "");
-  history.replaceState(null, "", location.pathname + "#/banca");
-  main.innerHTML = `<div class="card login"><h1>Banca</h1><p class="lead">Collego la banca e leggo i movimenti…</p></div>`;
-  if (q.get("error") || !q.get("code")) { main.innerHTML = `<div class="card login"><h1>Banca</h1><div class="msg err">La banca non ha confermato il collegamento${q.get("error") ? ": " + esc(q.get("error_description") || q.get("error")) : ""}.</div><p><a href="#/impostazioni">Torna alle impostazioni</a></p></div>`; return; }
-  const r = await api("callback", { state: q.get("state"), code: q.get("code") }, { fn: FN_BANCA, quiet: true });
-  main.innerHTML = r.error
-    ? `<div class="card login"><h1>Banca</h1><div class="msg err">${esc(r.error)}</div><p><a href="#/impostazioni">Torna alle impostazioni e riprova</a></p></div>`
-    : `<div class="card login"><h1>${esc(r.bank ?? "Banca")} collegata</h1><div class="msg ok">${r.accounts ?? 0} ${r.accounts === 1 ? "conto collegato" : "conti collegati"}${r.sync ? `, ${r.sync.imported} movimenti letti` : ""}. Da adesso Gatebill legge i movimenti da sola qualche volta al giorno; per i pagamenti con carta nei negozi fuori rete chiede subito la fattura.</div><p><a href="${tenant?.kind === "person" ? "#/spese" : "#/mese"}"><button class="primary">${tenant?.kind === "person" ? "Vedi le spese" : "Vai al mese"}</button></a></p></div>`;
-}
-
 async function revolutCard() {
   const box = $("#rvCard"); if (!box) return;
   const st = await api("status", { tenant_id: tenant.id }, { fn: FN_REVOLUT, method: "GET", quiet: true });
@@ -979,7 +906,6 @@ async function revolutCard() {
   const cert = await fetch(`${FN_REVOLUT}/cert`, { headers: { apikey: KEY } }).then((x) => x.json()).catch(() => ({}));
   box.innerHTML = `${head}
     <p class="hint">Paghi con la carta Revolut Business e basta: niente QR, niente adesivo. Gatebill riceve il pagamento e, se il negozio è in rete, la fattura nasce da sola. Si collega una volta, dal computer, in tre passi.</p>
-    <div class="msg" style="background:#f4f6f9;border:1px solid #dde2ea;line-height:1.5"><b>Cosa vede Gatebill:</b> per ogni pagamento con la carta, importo, negozio, data e ora e le ultime 4 cifre della carta.<br><b>Cosa non può fare:</b> pagare, spostare soldi, vedere il numero completo della carta o la tua password. Il permesso che approvi su Revolut è di sola lettura.<br><b>Come si revoca:</b> da qui con «Scollega», oppure da Revolut Business → Impostazioni → API, in qualsiasi momento. Revocato il permesso, Gatebill non riceve più niente.</div>
     ${c?.status === "error" ? `<div class="msg err">L'ultimo collegamento non è riuscito: ${esc(c.last_error ?? "")}</div>` : ""}
     <ol style="padding-left:18px;line-height:1.5">
       <li>Apri <a href="https://business.revolut.com/settings/apis?tab=business-api" target="_blank" rel="noopener">Revolut Business → Impostazioni → API</a> e aggiungi un certificato API.</li>
@@ -1009,7 +935,7 @@ async function viewRevolutReturn() {
   const r = await api("exchange", { tenant_id: tid, code: q.get("code") }, { fn: FN_REVOLUT, quiet: true });
   main.innerHTML = r.error
     ? `<div class="card login"><h1>Revolut</h1><div class="msg err">${esc(r.error)}</div><p><a href="#/impostazioni">Torna alle impostazioni e riprova</a></p></div>`
-    : `<div class="card login"><h1>Revolut collegata</h1><div class="msg ok">Da adesso ogni pagamento con la carta arriva in Gatebill da solo. Nei negozi in rete la fattura nasce da sola; negli altri Gatebill chiede subito la fattura al negozio, con la fattura già pronta da inviare.</div><p><a href="#/mese"><button class="primary">Vai al mese</button></a></p></div>`;
+    : `<div class="card login"><h1>Revolut collegata</h1><div class="msg ok">Da adesso ogni pagamento con la carta arriva in Gatebill da solo. Nei negozi in rete la fattura nasce senza gesti; negli altri il pagamento aspetta il suo documento come sempre.</div><p><a href="#/mese"><button class="primary">Vai al mese</button></a></p></div>`;
 }
 
 // ------------------------------------------------------------------ dipendente
@@ -1145,55 +1071,6 @@ async function viewTap(code) {
   };
 }
 // ------------------------------------------------------------------ documenti (#/documenti): fatture e scontrini ricevuti, i più recenti in alto
-// ------------------------------------------------------------------ privato: le mie spese
-// Con la banca collegata ogni pagamento arriva qui da solo, con il suo documento: dal negozio Gatebill
-// subito, dagli altri negozi quando rispondono alla richiesta di fattura che Gatebill manda per conto del privato.
-async function viewSpese() {
-  const ym = session_.get("gb.month") || thisMonth();
-  const { from, to } = monthRange(ym);
-  main.innerHTML = `<div class="card"><h1>Le mie spese</h1><div class="row" style="margin-bottom:8px"><input type="month" id="month" value="${ym}"></div><div id="sp"><p class="hint">Carico…</p></div></div>`;
-  $("#month").onchange = (e) => { session_.set("gb.month", e.target.value); viewSpese(); };
-  const [{ data: rows, error }, { data: conns }] = await Promise.all([
-    sb.from("transactions").select("id, booking_date, amount, currency, raw_description, counterparty_name, kind, in_network, c4:raw->>card_last4, rem:raw->remittance_information, account:accounts(label), merchant:merchants(canonical_name), matches(status, document:documents(id, kind, number, supplier_name))")
-      .eq("tenant_id", tenant.id).lt("amount", 0).gte("booking_date", from).lte("booking_date", to).in("matches.status", ["auto", "confirmed", "proposed"]).order("booking_date", { ascending: false }).limit(1000),
-    sb.from("bank_connections").select("id").eq("tenant_id", tenant.id).eq("status", "active").limit(1),
-  ]);
-  if (error) { $("#sp").innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
-  const noBank = !conns?.length;
-  if (!rows?.length) {
-    if (!session_.get("gb.month")) {
-      const { data: last } = await sb.from("transactions").select("booking_date").eq("tenant_id", tenant.id).lt("amount", 0).order("booking_date", { ascending: false }).limit(1).maybeSingle();
-      if (last && last.booking_date.slice(0, 7) !== ym) { session_.set("gb.month", last.booking_date.slice(0, 7)); return viewSpese(); }
-    }
-    $("#sp").innerHTML = noBank
-      ? `<p class="lead">Collega la tua banca: ogni pagamento con la carta arriva qui da solo, e per ognuno Gatebill chiede al negozio la fattura a tuo nome.</p><div class="row"><a href="#/impostazioni"><button class="primary">Collega la banca</button></a></div><p class="hint">Sola lettura, autorizzata da te sulla pagina della tua banca. Gratis.</p>`
-      : `<p class="hint">Nessuna spesa in questo mese.</p>`;
-    return;
-  }
-  const ids = rows.map((r) => r.id);
-  const { data: auths } = await sb.from("card_authorizations").select("id, transaction_id, card_last4").eq("tenant_id", tenant.id).in("transaction_id", ids);
-  const authOf = new Map((auths ?? []).map((a) => [a.transaction_id, a.id]));
-  const last4Of = new Map((auths ?? []).filter((a) => a.card_last4).map((a) => [a.transaction_id, a.card_last4]));
-  const { data: reqs } = auths?.length ? await sb.from("card_invoice_requests").select("authorization_id, status").in("authorization_id", auths.map((a) => a.id)) : { data: [] };
-  const reqOf = new Map((reqs ?? []).map((r) => [r.authorization_id, r.status]));
-  const accounts = new Set(rows.map((r) => r.account?.label).filter(Boolean)).size;
-  const total = rows.reduce((a, r) => a + Math.abs(Number(r.amount)), 0);
-  const withDoc = rows.filter((r) => (r.matches ?? []).some((m) => m.document)).length;
-  const items = rows.map((r) => {
-    const d = (r.matches ?? []).find((m) => m.document)?.document;
-    const who = r.merchant?.canonical_name ?? d?.supplier_name ?? r.counterparty_name ?? r.raw_description ?? "";
-    const st = reqOf.get(authOf.get(r.id));
-    const state = d ? `<a href="#/doc/${d.id}">${d.kind === "receipt" ? "Scontrino" : "Fattura"}${d.number ? " n. " + esc(d.number) : ""}</a>`
-      : r.kind ? `<span class="hint">non serve un documento</span>`
-      : st ? `<span class="hint">${esc((REQ_STATE[st] ?? ["", "In attesa"])[1])}</span>`
-      : `<a href="#/pag/${r.id}" class="hint">Ricevuta di pagamento</a>`;
-    return `<li style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)"><span style="flex:1"><b>${esc(who)}</b><br><span class="hint">${dmy(r.booking_date)}${(() => { const w = [cardOf(r, last4Of.get(r.id)), accounts > 1 ? r.account?.label : ""].filter(Boolean).join(" · "); return w ? " · " + esc(w) : ""; })()}</span> · ${state}</span><span style="text-align:right;white-space:nowrap"><b>${eur(Math.abs(Number(r.amount)), r.currency || "EUR")}</b></span></li>`;
-  }).join("");
-  $("#sp").innerHTML = `<div class="tiles"><div class="tile"><b>${eur(total)}</b><small>Speso nel mese</small></div><div class="tile good"><b>${withDoc}/${rows.length}</b><small>Con documento</small></div></div>
-    <ul style="list-style:none;padding:0;margin:12px 0 0">${items}</ul>
-    ${noBank ? `<p class="hint" style="margin-top:12px">La banca non è collegata: <a href="#/impostazioni">collegala</a> per ricevere le spese da sola.</p>` : ""}`;
-}
-
 async function viewDocs() {
   main.innerHTML = `<div class="card"><h1>I miei documenti</h1><p class="hint">Carico…</p></div>`;
   const { data, error } = await sb.from("documents").select("id, kind, number, doc_date, supplier_name, gross_amount, currency, raw").eq("tenant_id", tenant.id).order("doc_date", { ascending: false }).order("created_at", { ascending: false }).limit(200);
@@ -1211,7 +1088,7 @@ async function viewTaps() {
     const st = { waiting: "In attesa della banca", matched: "Pagamento trovato", issued: "Fattura emessa", delivered: "Scontrino nell'app", expired: "Scaduto senza pagamento", cancelled: "Annullato" }[t.status] ?? t.status;
     return `<li style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span><b>${esc(t.pos_merchants?.name ?? "")}</b><br><span class="hint">${new Date(t.tapped_at).toLocaleString(LOC)} · ${st}${t.note ? " · " + esc(t.note) : ""}</span></span><span style="text-align:right">${t.issued_invoices ? `${esc(t.issued_invoices.number)}<br>${eur(t.issued_invoices.gross_amount, "EUR")}${t.invoice_url ? `<br><a href="${esc(t.invoice_url)}" target="_blank" rel="noopener">apri</a>` : ""}` : t.amount_hint ? eur(t.amount_hint, "EUR") : ""}</span></li>`;
   }).join("");
-  main.innerHTML = `<div class="card"><h1>I miei tocchi</h1>${rows ? `<ul style="list-style:none;padding:0;margin:0">${rows}</ul>` : `<p class="hint">Nessun tocco ancora. Nei negozi con l'adesivo Gatebill: paghi come sempre, poi appoggi il telefono sull'adesivo.</p>`}<div class="row" style="margin-top:12px"><a href="${tenant?.kind === "person" ? "#/spese" : "#/mese"}"><button>${tenant?.kind === "person" ? "Le mie spese" : "Vai al mese"}</button></a></div></div>`;
+  main.innerHTML = `<div class="card"><h1>I miei tocchi</h1>${rows ? `<ul style="list-style:none;padding:0;margin:0">${rows}</ul>` : `<p class="hint">Nessun tocco ancora. Nei negozi con l'adesivo Gatebill: paghi come sempre, poi appoggi il telefono sull'adesivo.</p>`}<div class="row" style="margin-top:12px"><a href="#/mese"><button>Vai al mese</button></a></div></div>`;
 }
 
 // ------------------------------------------------------------------ documento
@@ -1221,101 +1098,6 @@ async function viewTaps() {
 // riquadro: il dominio supabase.co non lo servirebbe come pagina.
 // La riga senza documento apre la ricevuta di pagamento (`#/pag/<id>`): i dati della
 // banca e, in chiaro, se il documento fiscale c'è, manca o non è dovuto.
-// ------------------------------------------------------------------ pagamenti con carta in attesa di fattura
-// L'avviso della banca (oggi Revolut) arriva subito, il movimento contabilizzato e la fattura dopo. Nel frattempo
-// il pagamento si vede qui, con lo stato della richiesta al negozio, e si apre un riepilogo da salvare in PDF.
-// Il riepilogo NON è una fattura: niente numero, niente IVA scorporata, e lo dice in testa.
-const PENDING_ON = false; // il riepilogo in attesa di fattura si accende con l'ok dell'avvocato
-const REQ_STATE = {
-  queued: ["wait", "Richiesta in partenza"], sent: ["wait", "Fattura richiesta"], no_contact: ["bad", "Richiesta non inviata"],
-  failed: ["bad", "Invio non riuscito"], issued: ["ok", "Fattura emessa"], already_issued: ["ok", "Fattura già emessa"], declined: ["bad", "Il negozio non la emette"],
-};
-async function loadPending(from, to) {
-  const box = $("#pending"); if (!box) return;
-  const { data: auths } = await sb.from("card_authorizations").select("id, authorized_at, amount, currency, merchant_name, merchant_city, card_last4")
-    .eq("tenant_id", tenant.id).is("transaction_id", null).gte("authorized_at", from).lte("authorized_at", to + "T23:59:59").order("authorized_at", { ascending: false }).limit(50);
-  if (!auths?.length || !$("#pending")) return;
-  const { data: reqs } = await sb.from("card_invoice_requests").select("authorization_id, status").in("authorization_id", auths.map((a) => a.id));
-  const st = new Map((reqs ?? []).map((r) => [r.authorization_id, r.status]));
-  box.innerHTML = `<div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">Pagamenti con carta in attesa di fattura</h2>
-    <p class="hint">La banca li ha appena comunicati: il movimento arriva con l'estratto, la fattura dal negozio. Intanto puoi aprire e salvare il riepilogo del pagamento.</p>
-    <div class="scroller"><table><thead><tr><th>Data e ora</th><th>Esercente</th><th class="num">Importo</th><th>Fattura</th><th></th></tr></thead><tbody>${auths.map((a) => {
-      const [tone, label] = REQ_STATE[st.get(a.id)] ?? ["", "In attesa"];
-      return `<tr><td class="date">${esc(new Date(a.authorized_at).toLocaleString(LOC, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }))}</td><td>${esc(a.merchant_name ?? "")}${a.merchant_city ? `<span class="sub">${esc(a.merchant_city)}</span>` : ""}</td><td class="num">${eur(Math.abs(a.amount), a.currency || "EUR")}</td><td><span class="chip ${tone === "ok" ? "closed" : tone === "bad" ? "bad" : "exception"}">${esc(label)}</span></td><td><a href="#/attesa/${a.id}">Riepilogo</a></td></tr>`;
-    }).join("")}</tbody></table></div></div>`;
-}
-
-async function viewPending(id) {
-  main.innerHTML = `<div class="docbar"><a href="#/mese"><button>← Mese</button></a><span class="sub" id="docTitle">Apro il riepilogo…</span><span id="docOpen"></span></div><div class="docframe" id="docFrame"></div>`;
-  const [{ data: a }, { data: r }, { data: t }] = await Promise.all([
-    sb.from("card_authorizations").select("id, authorized_at, amount, currency, merchant_name, merchant_city, card_last4, card_holder, auth_code").eq("id", id).eq("tenant_id", tenant.id).maybeSingle(),
-    sb.from("card_invoice_requests").select("status, channel, recipient, sent_at, answered_at, answer, merchant_name, issued_invoice_id").eq("authorization_id", id).maybeSingle(),
-    sb.from("tenants").select("name, kind, piva, cf, address, cap, city, province, sdi_code, pec").eq("id", tenant.id).maybeSingle(),
-  ]);
-  if (!a) { $("#docTitle").textContent = "Pagamento non trovato"; return; }
-  const html = pendingHtml(a, r, t ?? tenant);
-  $("#docTitle").textContent = "Riepilogo del pagamento · non è una fattura";
-  const frame = document.createElement("iframe"); frame.title = "Riepilogo del pagamento"; frame.srcdoc = html;
-  $("#docFrame").appendChild(frame);
-  const b = document.createElement("button"); b.className = "primary"; b.textContent = "Salva PDF / Stampa";
-  b.onclick = () => { try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch { const w = window.open("", "_blank"); if (w) { w.document.write(html); w.document.close(); w.print(); } } };
-  $("#docOpen").appendChild(b);
-}
-
-function pendingHtml(a, r, t) {
-  const cur = a.currency || "EUR";
-  const at = new Date(a.authorized_at).toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
-  const who = r?.merchant_name ?? a.merchant_name ?? "Esercente";
-  const day = (x) => x ? new Date(x).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Rome" }) : "";
-  const via = r?.channel === "pec" ? "PEC" : "email";
-  const ans = r?.answer ?? {};
-  const state = {
-    queued: ["wait", "Richiesta in partenza", "La richiesta di fattura al negozio è pronta e parte appena possibile."],
-    sent: ["wait", "Fattura richiesta", `Richiesta inviata il ${day(r?.sent_at)} per ${via}${r?.recipient ? " a " + r.recipient : ""}, con la fattura già compilata da confermare. Quando il negozio la emette arriva qui e nel cassetto fiscale.`],
-    no_contact: ["bad", "Richiesta non inviata", "Il negozio non ha un indirizzo verificato, quindi la richiesta non è partita in automatico. Puoi chiedere la fattura alla cassa o caricarla quando arriva."],
-    failed: ["bad", "Invio non riuscito", "La richiesta al negozio non è partita: Gatebill riprova da sola."],
-    issued: ["ok", "Fattura emessa", `Il negozio ha emesso la fattura tramite Gatebill il ${day(r?.answered_at)}. Arriva nel cassetto fiscale dal Sistema di Interscambio e sostituisce questo riepilogo.`],
-    already_issued: ["ok", "Fattura già emessa", `Il negozio dichiara di averla già emessa${ans.number ? ": n. " + ans.number : ""}${ans.date ? " del " + day(ans.date) : ""}. Arriva nel cassetto fiscale.`],
-    declined: ["bad", "Il negozio non la emette", `Risposta del negozio${ans.reason ? ": " + ans.reason : ""}.`],
-  }[r?.status] ?? ["wait", "In attesa", "Per questo pagamento non è partita una richiesta automatica: la fattura si aggancia da sola quando arriva."];
-  const buyer = [
-    t?.kind === "person" ? (t?.cf ? "Codice fiscale " + t.cf : "") : (t?.piva ? "P.IVA " + t.piva : ""),
-    t?.kind !== "person" && t?.cf && t.cf !== t.piva ? "C.F. " + t.cf : "",
-    [t?.address, [t?.cap, t?.city].filter(Boolean).join(" ") + (t?.province ? " (" + t.province + ")" : "")].filter(Boolean).join(", "),
-    t?.sdi_code ? "Codice destinatario " + t.sdi_code : t?.pec ? "PEC " + t.pec : "",
-  ].filter(Boolean);
-  const color = { ok: "#1f7a4d", wait: "#9a6700", bad: "#b42318" }[state[0]];
-  const row = (k, v) => v ? `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>` : "";
-  return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pagamento con carta · ${esc(who)} · ${esc(eur(Math.abs(a.amount), cur))}</title>
-<style>
-@page{size:A4;margin:16mm}*{box-sizing:border-box}body{margin:0;background:#eef0f3;font:14px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#15181d}
-.sheet{max-width:780px;margin:20px auto;background:#fff;border-radius:10px;padding:32px 36px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.warn{border:2px solid #b42318;color:#b42318;border-radius:8px;padding:10px 14px;font-weight:700;text-align:center;margin-bottom:24px}
-h1{font-size:22px;margin:0 0 4px}.muted{color:#5d6572}.amount{font-size:30px;font-weight:700;margin:14px 0 2px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.box{border:1px solid #dde2ea;border-radius:8px;padding:14px 16px}
-.lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5d6572;margin-bottom:6px}.nm{font-weight:700}.box p{margin:2px 0}
-.state{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:700;font-size:12.5px;color:#fff;background:${color};margin-bottom:6px}
-table{width:100%;border-collapse:collapse;margin-top:22px}td{padding:8px 10px;border-top:1px solid #eef0f3;vertical-align:top}td:first-child{color:#5d6572;width:40%}
-.foot{margin-top:24px;font-size:12px;color:#5d6572}
-@media (max-width:600px){.sheet{padding:22px 18px;margin:0;border-radius:0}.grid{grid-template-columns:1fr}}
-@media print{body{background:#fff}.sheet{box-shadow:none;margin:0;max-width:none;padding:0}}
-</style></head><body><article class="sheet">
-<div class="warn">Documento informativo di Gatebill. Non è una fattura e non vale ai fini IVA.</div>
-<div class="muted">Pagamento con carta · fattura richiesta al negozio</div>
-<h1>${esc(who)}</h1>${a.merchant_city ? `<div class="muted">${esc(a.merchant_city)}</div>` : ""}
-<div class="amount">${esc(eur(Math.abs(a.amount), cur))}</div><div class="muted">pagati il ${esc(at)}</div>
-<div class="grid">
-  <div class="box"><div class="lbl">La fattura va intestata a</div><div class="nm">${esc(t?.name ?? "")}</div>${buyer.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
-  <div class="box"><div class="lbl">Stato della fattura</div><span class="state">${esc(state[1])}</span><p>${esc(state[2])}</p></div>
-</div>
-<table><tbody>
-${row("Data e ora", at)}${row("Importo pagato", eur(Math.abs(a.amount), cur))}${row("Esercente", who)}${row("Luogo", a.merchant_city)}
-${row("Carta", a.card_last4 ? "•••• " + a.card_last4 + (a.card_holder ? " · " + a.card_holder : "") : "")}${row("Codice di autorizzazione", a.auth_code)}
-</tbody></table>
-<p class="foot">Questo riepilogo prova il pagamento comunicato dalla banca e dice a che punto è la fattura. Non sostituisce la fattura: l'IVA si detrae solo con la fattura elettronica emessa dal negozio e arrivata dal Sistema di Interscambio. Quando arriva, in Gatebill prende il posto di questo riepilogo.</p>
-</article></body></html>`;
-}
-
 async function viewDoc(id, what = "document") {
   if (SE()) return viewDocSE(id, what);
   main.innerHTML = `<div class="docbar"><a href="#/mese"><button>← Mese</button></a><span class="sub" id="docTitle">${what === "payment" ? "Apro la ricevuta…" : "Apro il documento…"}</span><span id="docOpen"></span></div><div class="docframe" id="docFrame"></div>`;
@@ -1406,77 +1188,6 @@ async function viewDocSE(id, what) {
   $("#docSE").innerHTML = docHtml + payHtml;
 }
 
-// ------------------------------------------------------------------ account: informativa, condizioni, eliminazione (Apple 5.1.1(v))
-// Prima chiede alla funzione il piano (per ogni azienda cosa succede), poi elimina con la parola ELIMINA
-// e, se l'accesso non è recente, con la password. Le regole stanno in public.account_delete.
-const DEL_ERR = {
-  confirm: "Per confermare scrivi ELIMINA.",
-  reauth: "Scrivi la tua password. Se entri con il link via email, esci, rientra ed elimina entro 15 minuti.",
-  password: "Password sbagliata.",
-  handover: "Prima nomina un altro amministratore in Impostazioni → Persone.",
-  plan_changed: "Qualcosa è cambiato nelle tue aziende: ricarica la pagina e riprova.",
-  revolut: "Non riesco a scollegare Revolut: riprova tra poco.",
-  retry: "I dati sono stati tolti ma il login no: riprova tra poco.",
-};
-async function viewAccount() {
-  document.querySelectorAll("nav a").forEach((a) => a.classList.remove("on"));
-  main.innerHTML = `<h1>Il tuo account</h1>
-    <div class="card"><p style="margin-top:0">Entri con <b>${esc(session.user.email ?? "")}</b>.</p><p class="hint" style="margin-bottom:0">${legalLinks()}</p></div>
-    <div class="card"><h2 style="margin-top:0">Elimina account</h2>
-      <p>Si cancellano il tuo accesso e il tuo profilo, e le aziende a cui appartieni non ti vedono più. Il tuo nome può restare nei movimenti e nei documenti delle aziende, che li conservano per i loro obblighi fiscali.</p>
-      <div id="delPlan" class="hint">Controllo le tue aziende…</div>
-      <div id="delForm" hidden>
-        <p id="delKeep" class="hint" hidden>I dati di un'azienda che si chiude (fatture, file XML, scontrini e movimenti abbinati) restano 60 giorni, il tempo per chiederne una copia a segreteria@risarcimento.net; poi si cancellano. Conservare le fatture per legge resta compito dell'azienda: scaricale prima di chiudere.</p>
-        <div id="delPw" hidden><label>La tua password</label><input type="password" id="delPass" autocomplete="current-password"><p class="hint">Se entri con il link via email, esci, rientra ed elimina entro 15 minuti.</p></div>
-        <label>Per confermare scrivi ELIMINA</label><input type="text" id="delWord" autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <div class="row" style="margin-top:10px"><button class="danger" id="delGo" disabled>Elimina il mio account</button></div>
-      </div></div>`;
-  const r = await api("account-delete", {}, { fn: FN_ACCOUNT, method: "GET", quiet: true });
-  if (r.error) {
-    $("#delPlan").innerHTML = `<div class="msg err">Non riesco a leggere le tue aziende.</div><div class="row" style="margin-top:8px"><button id="delRetry">Riprova</button></div>`;
-    $("#delRetry").onclick = () => viewAccount();
-    return;
-  }
-  const plan = r.plan ?? [];
-  const line = (p) => {
-    const n = `<b>${esc(p.name)}</b>: `;
-    if (p.action === "leave") return n + (p.demo ? "esci tu, l'azienda dimostrativa resta per gli altri." : "esci tu, l'azienda e i suoi documenti restano a chi ci lavora.");
-    if (p.action === "leave_orphan") return n + "esci tu; nell'azienda non resta nessuno e avvisiamo Gatebill.";
-    if (p.action === "handover") return n + `sei l'unico amministratore e ci lavorano altre persone (${p.others}): prima nomina un altro amministratore in Impostazioni → Persone.`;
-    if (p.action === "purge") return n + (p.kind === "person" ? "il tuo profilo di privato si cancella, con i suoi documenti e movimenti; restano solo le fatture e gli scontrini che l'esercente deve conservare." : "l'azienda di prova si cancella con tutti i suoi dati.");
-    return n + "sei l'unica persona: l'azienda si chiude e i suoi documenti fiscali restano a sua disposizione.";
-  };
-  $("#delPlan").innerHTML = plan.length ? `<ul style="padding-left:18px;margin:6px 0">${plan.map((p) => `<li>${line(p)}</li>`).join("")}</ul>` : "Non appartieni a nessuna azienda.";
-  const blocked = plan.some((p) => p.action === "handover");
-  $("#delForm").hidden = blocked;
-  if (blocked) return;
-  $("#delKeep").hidden = !plan.some((p) => p.action === "close");
-  $("#delPw").hidden = !!r.recent;
-  const word = $("#delWord"), go = $("#delGo");
-  word.oninput = () => { go.disabled = word.value.trim().toUpperCase() !== "ELIMINA"; };
-  go.onclick = async () => {
-    go.disabled = true;
-    const d = await api("account-delete", { confirm: word.value.trim().toUpperCase(), password: $("#delPass").value || undefined, expected: plan.map((p) => ({ tenant_id: p.tenant_id, action: p.action })) }, { fn: FN_ACCOUNT, quiet: true });
-    if (d.error) {
-      go.disabled = false;
-      if (d.code === "reauth" || d.code === "password") $("#delPw").hidden = false;
-      return toast(DEL_ERR[d.code] ?? d.error);
-    }
-    try { await sb.auth.signOut({ scope: "local" }); } catch { /* l'utente non esiste più: basta pulire la sessione locale */ }
-    session = null; tenants = []; tenant = null; role = null;
-    try { localStorage.removeItem("gb.tenant"); } catch { /* storage non disponibile */ }
-    $("#nav").hidden = true; $("#logout").hidden = true; $("#acct").hidden = true; $("#tenantSel").hidden = true; $("#who").textContent = "";
-    history.replaceState(null, "", location.pathname + location.search + "#/accesso");
-    main.innerHTML = `<div class="card login"><h1>Account eliminato</h1>
-      <div class="msg ok">Il tuo accesso e il tuo profilo sono stati cancellati.</div>
-      ${d.closed?.length ? `<p class="hint">I dati delle aziende chiuse restano 60 giorni, poi si cancellano. Per una copia entro quella data: segreteria@risarcimento.net.</p>` : ""}
-      ${d.left?.length ? `<p class="hint">I documenti delle aziende in cui lavoravi restano a loro.</p>` : ""}
-      <p class="hint">${legalLinks()}</p>
-      <div class="row" style="margin-top:12px"><button id="delBack">Torna all'accesso</button></div></div>`;
-    $("#delBack").onclick = () => viewLogin();
-  };
-}
-
 // ------------------------------------------------------------------ router
 async function route() {
   const h = location.hash || "#/mese";
@@ -1489,29 +1200,23 @@ async function route() {
   if (!session) { $("#nav").hidden = true; return viewLogin(claim || tapCode ? "Accedi per intestare la fattura a te o alla tua azienda" : undefined, claim || tapCode ? h : undefined); }
   if (!tenants.length) {
     try { await loadTenants(); } catch (e) { return viewLogin(e.message); }
-    if (h.startsWith("#/account")) return viewAccount();
-    if (!tenant && !h.startsWith("#/nuova-azienda")) { main.innerHTML = `<div class="empty">Il tuo account non è ancora collegato a nessuna azienda. Chiedi un invito all'amministratore, oppure <a href="#/nuova-azienda">crea un'azienda</a>.<br><a href="#/account">Il tuo account</a></div>`; return; }
+    if (!tenant && !h.startsWith("#/nuova-azienda")) { main.innerHTML = `<div class="empty">Il tuo account non è ancora collegato a nessuna azienda. Chiedi un invito all'amministratore, oppure <a href="#/nuova-azienda">crea un'azienda</a>.</div>`; return; }
   }
   if (h.startsWith("#/nuova-azienda")) return viewNewCompany();
-  if (h.startsWith("#/account")) return viewAccount();
   if (claim) return viewClaim(claim[1]);
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", (h.startsWith("#/cartella/") ? "#/cartelle" : h).startsWith(a.getAttribute("href"))));
   document.querySelectorAll("nav a[data-co]").forEach((a) => { a.hidden = tenant?.kind === "person"; });
-  document.querySelectorAll("nav a[data-pe]").forEach((a) => { a.hidden = tenant?.kind !== "person"; });
   document.querySelectorAll("nav a[data-it]").forEach((a) => { a.hidden = LANG !== "it"; });   // il tocco sull'adesivo, per ora, solo in Italia   // un privato non ha mese, eccezioni, import
   if (tapCode) return viewTap(tapCode[1].toUpperCase());
   if (h.startsWith("#/tocchi")) return viewTaps();
   if (h.startsWith("#/documenti")) return viewDocs();
-  // Un privato non ha mese, eccezioni e import: la sua casa sono le spese (con la banca collegata) e i documenti.
-  if (tenant?.kind === "person" && h.startsWith("#/spese")) return viewSpese();
-  if (tenant?.kind === "person" && !/^#\/(doc|pag|impostazioni|banca)/.test(h)) return viewSpese();
+  // Un privato non ha un conto collegato: la sua casa sono i documenti, non il mese.
+  if (tenant?.kind === "person" && !/^#\/(doc|pag|impostazioni)/.test(h)) return viewDocs();
   if (isOps === null) { isOps = false; api("ops/me", {}, { fn: FN_ACCOUNT, method: "GET", quiet: true }).then((r) => { isOps = !!r.ops; $("#navOps").hidden = !isOps; }).catch(() => {}); }
   if (h.startsWith("#/operazioni")) return viewOps();
   if (role === "partner") return viewMetrics();
   const doc = /^#\/doc\/([0-9a-f-]{36})$/.exec(h);
   if (doc) return viewDoc(doc[1]);
-  const att = /^#\/attesa\/([0-9a-f-]{36})$/.exec(h);
-  if (att) return viewPending(att[1]);
   const pag = /^#\/pag\/([0-9a-f-]{36})$/.exec(h);
   if (pag) return viewDoc(pag[1], "payment");
   if (h.startsWith("#/eccezioni")) return viewExceptions();
@@ -1522,7 +1227,6 @@ async function route() {
   if (h.startsWith("#/metriche")) return viewMetrics();
   if (h.startsWith("#/impostazioni")) return viewSettings();
   if (h.startsWith("#/revolut")) return viewRevolutReturn();
-  if (h.startsWith("#/banca")) return viewBankReturn();
   return viewMonth();
 }
 window.addEventListener("hashchange", route);
@@ -1534,8 +1238,7 @@ window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); inst
 function installHint() {
   const p = document.getElementById("installHint"), how = document.getElementById("installHow");
   if (!p || !how) return;
-  // Già installata: PWA, app Android (TWA, standalone) o app iPhone (WKWebView, user agent «GatebillApp-iOS»).
-  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || /GatebillApp/.test(navigator.userAgent);
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   if (standalone) { p.hidden = true; return; }
   const ua = navigator.userAgent;
   if (installPrompt) { how.innerHTML = '<a href="#" id="installNow">aggiungila alla schermata Home</a>.'; p.hidden = false;
@@ -1546,7 +1249,7 @@ function installHint() {
 }
 // Aggiornamenti: la app installata sul telefono resta aperta a lungo. Quando torna in primo piano
 // controlla la versione pubblicata e, se ce n'è una nuova, si ricarica da sola.
-const BUILD = "202612051733-31b1a8";
+const BUILD = "202612061109-69be4b";
 async function checkUpdate() {
   if (BUILD.startsWith("__")) return;
   try {
