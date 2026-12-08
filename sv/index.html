@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gatebill — Fakturan föds vid betalningen</title>
-<meta name="description" content="Betala med företagskortet så ställs en e-faktura i ditt företags namn ut på plats och levereras till den italienska skattemyndighetens utväxlingssystem. För företag: varje transaktion med sitt underlag. För handlare: inga fakturor att skriva i efterhand, kostnadsfritt.">
-<meta property="og:title" content="Gatebill — Fakturan föds vid betalningen">
-<meta property="og:description" content="E-faktura utställd vid kortbetalningen, för handlarens räkning. Avstämning av företagets transaktioner mot underlagen. Kostnadsfri pilot.">
+<title>Gatebill — Varje kortköp med sitt underlag</title>
+<meta name="description" content="Gatebill läser företagets kort- och kontotransaktioner, kopplar kvitto eller faktura till varje rad och lämnar verifikationerna klara för Fortnox. Det som saknas begärs in direkt, inte vid månadsslutet. Kostnadsfri pilot.">
+<meta property="og:title" content="Gatebill — Varje kortköp med sitt underlag">
+<meta property="og:description" content="Kvitton och fakturor kopplade till varje korttransaktion, klara för bokföringen i Fortnox. Kostnadsfri pilot.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gatebill.it/sv/">
 <meta property="og:locale" content="sv_SE">
@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gatebill.it/en/">
 <meta property="og:site_name" content="Gatebill">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Gatebill — Fakturan föds vid betalningen">
+<meta name="twitter:title" content="Gatebill — Varje kortköp med sitt underlag">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gatebill.it/#org","name":"Gatebill","url":"https://gatebill.it/"},{"@type":"WebSite","@id":"https://gatebill.it/#site","name":"Gatebill","url":"https://gatebill.it/","inLanguage":"sv","publisher":{"@id":"https://gatebill.it/#org"}}]}</script>
 <meta name="theme-color" content="#0a0c11">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -43,15 +43,14 @@
     <nav aria-label="Avsnitt">
       <a href="#how">Så fungerar det</a>
       <a href="#documents">Kvitto eller faktura</a>
-      <a href="#what-changes">Vad som ändras</a>
-      <a href="#thousand">1 000 anställda</a>
+      <a href="#what-changes">Saknade kvitton</a>
       <a href="#companies">Företag</a>
       <a href="#merchants">Handlare</a>
       <a href="#individuals">Privatpersoner</a>
       <a href="#security">Säkerhet</a>
       <a href="#faq">Frågor</a>
       <span class="lang" aria-label="Språk"><a href="../" hreflang="it">IT</a><a href="../en/" hreflang="en">EN</a><a href="./" aria-current="page" hreflang="sv">SV</a></span>
-      <a class="go" href="https://app.gatebill.it/">Logga in</a>
+      <a class="go" href="https://app.gatebill.it/sv/">Logga in</a>
     </nav>
   </div>
 </header>
@@ -62,92 +61,92 @@
       <div class="who" role="group" aria-label="Vem är du">
         <button type="button" data-pick="azienda" aria-pressed="true">Företag</button>
         <button type="button" data-pick="esercente" aria-pressed="false">Butik eller restaurang</button>
-        <button type="button" data-pick="studio" aria-pressed="false">Redovisningskonsult</button>
+        <button type="button" data-pick="studio" aria-pressed="false">Redovisningsbyrå</button>
         <button type="button" data-pick="privato" aria-pressed="false">Privatperson</button>
       </div>
 
       <div data-who="azienda" class="on">
-        <h1>Fakturan föds <span class="grad">vid betalningen.</span></h1>
-        <p class="lead">Betala med företagskortet så ställs en e-faktura i ditt företags namn ut på plats och levereras till det italienska utväxlingssystemet (SdI). Inget att be om i kassan, inga fakturor att jaga i efterhand, ingen moms som går förlorad.</p>
+        <h1>Varje kortköp <span class="grad">med sitt underlag.</span></h1>
+        <p class="lead">Gatebill läser företagets kort- och kontotransaktioner, kopplar kvittot eller fakturan till varje rad och lämnar verifikationerna klara för Fortnox. Det som saknas begärs in direkt efter köpet, inte vid månadsslutet.</p>
       </div>
       <div data-who="esercente">
-        <h1>Kunden betalar. <span class="grad">Fakturan är klar.</span></h1>
-        <p class="lead">En app i din Android-kortterminal ställer ut e-fakturan för din räkning i samma ögonblick som kortet blippas, skickar den till skattemyndigheten och mejlar kopian till kunden. Kostnadsfritt, utan att röra din nummerserie eller din inlösare.</p>
+        <h1>Kunden betalar. <span class="grad">Kvittot hittar rätt företag.</span></h1>
+        <p class="lead">En app i din Android-kortterminal skickar kvittot digitalt till kundföretagets bokföring, med företagets namn, och vid köp över 4 000 kr en fullständig faktura i ditt namn. Kassaregister, inlösare och nummerserie förblir som de är. Vi söker nu pilothandlare i Sverige.</p>
       </div>
       <div data-who="studio">
-        <h1>Varje transaktion <span class="grad">med sitt underlag.</span></h1>
-        <p class="lead">Kunderna lämnar kontoutdrag fulla av rader utan verifikation. Gatebill kopplar fakturan, kvittot eller självfaktureringen till varje transaktion, begär det som saknas och låter fakturan ställas ut vid betalningen hos anslutna handlare.</p>
+        <h1>Varje transaktion <span class="grad">med sin verifikation.</span></h1>
+        <p class="lead">Kunderna lämnar kontoutdrag fulla av rader utan underlag. Gatebill kopplar kvitto eller faktura till varje transaktion, begär det som saknas och lämnar en SIE-fil med BAS-konton, moms och projekt som går rakt in i Fortnox.</p>
       </div>
       <div data-who="privato">
         <h1>Kvittot hamnar <span class="grad">i appen. Av sig självt.</span></h1>
-        <p class="lead">Betala med ditt kort så finns underlaget för ditt köp, kvitto eller faktura, i Gatebill-appen i samma stund som du betalar. Inget termopapper som bleknar, inga foton att ta: garantier, returer, avdragsgilla utgifter och hushållsekonomi, allt på ett ställe och gratis.</p>
+        <p class="lead">Hos anslutna handlare kommer kassakvittot digitalt till Gatebill-appen när du betalar med kortet. Inget termopapper som bleknar: garantier, reklamationer, ROT och RUT och förbättringsutgifter på bostaden, allt på ett ställe och gratis. Hos övriga handlare fotar du kvittot.</p>
       </div>
 
       <div class="actions on" data-who="azienda">
-        <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registrera ditt företag</a>
-        <a class="btn ghost" href="#what-changes">Vad du förlorar utan faktura</a>
-        <a class="btn ghost" href="https://app.gatebill.it/">Hämta appen</a>
+        <a class="btn primary" href="https://app.gatebill.it/sv/#/registrati">Registrera ditt företag</a>
+        <a class="btn ghost" href="#what-changes">Vad ett saknat kvitto kostar</a>
+        <a class="btn ghost" href="https://app.gatebill.it/sv/">Hämta appen</a>
       </div>
       <div class="actions" data-who="esercente">
-        <a class="btn primary" href="https://app.gatebill.it/#/esercente">Aktivera din terminal</a>
+        <a class="btn primary" href="mailto:info@gatebill.it?subject=Pilothandlare%20i%20Sverige">Bli pilothandlare</a>
         <a class="btn ghost" href="#merchants">Vad som ändras i kassan</a>
       </div>
       <div class="actions" data-who="studio">
-        <a class="btn primary" href="https://app.gatebill.it/#/registrati">Prova med en kund</a>
+        <a class="btn primary" href="https://app.gatebill.it/sv/#/registrati">Prova med en kund</a>
         <a class="btn ghost" href="#accountants">Vad du får vid månadsslut</a>
       </div>
       <div class="actions" data-who="privato">
-        <a class="btn primary" href="https://app.gatebill.it/">Hämta appen</a>
+        <a class="btn primary" href="https://app.gatebill.it/sv/">Hämta appen</a>
         <a class="btn ghost" href="#individuals">Så fungerar det för dig</a>
       </div>
 
       <div class="facts-row">
         <span><i aria-hidden="true"></i> Kostnadsfri pilot till 30 juni 2027</span>
         <span><i aria-hidden="true"></i> Data lagras inom EU</span>
-        <span><i aria-hidden="true"></i> Kortnumret sparas aldrig</span>
+        <span><i aria-hidden="true"></i> Export till Fortnox (SIE 4)</span>
       </div>
 
-      <div class="scene" aria-label="Exempel: från betalning till faktura">
+      <div class="scene" aria-label="Exempel: från kortbetalning till verifikation">
         <div class="slip">
-          <div class="hd"><span><b>Betalning</b> · Bar Centrale</span><span class="pill"><i aria-hidden="true"></i> Godkänd</span></div>
-          <div class="amt">48,00 €</div>
+          <div class="hd"><span><b>Kortbetalning</b> · Kafé Linnéa</span><span class="pill"><i aria-hidden="true"></i> Godkänd</span></div>
+          <div class="amt">117,00 kr</div>
           <div class="kv">
             <span>Kort</span><b>Visa •••• 4421</b>
-            <span>Auktorisation</span><b>0C8A1</b>
-            <span>Terminal</span><b>SmartPOS · Cagliari</b>
-            <span>Tid</span><b>14:02</b>
+            <span>Kortinnehavare</span><b>Anna Nordlund</b>
+            <span>Plats</span><b>Stockholm</b>
+            <span>Tid</span><b>12:14</b>
           </div>
         </div>
         <div class="beam" aria-hidden="true"></div>
         <div class="slip inv">
-          <div class="hd"><span><b>Faktura</b> · GB/2026/000127</span><span class="pill"><i aria-hidden="true"></i> Levererad till SdI</span></div>
-          <div class="amt">48,00 €</div>
+          <div class="hd"><span><b>Kassakvitto</b> · digitalt</span><span class="pill"><i aria-hidden="true"></i> Kopplat</span></div>
+          <div class="amt">117,00 kr</div>
           <div class="kv">
-            <span>Utställd till</span><b>Studio Rossi S.r.l.</b>
-            <span>Netto</span><b>39,34</b>
-            <span>Moms 22 %</span><b>8,66</b>
-            <span class="tot">Totalt</span><b>48,00</b>
+            <span>Företag</span><b>Nordlund Bygg AB</b>
+            <span>Netto</span><b>104,46</b>
+            <span>Moms 12 %</span><b>12,54</b>
+            <span class="tot">Konto</span><b>6071 · Projekt P-104</b>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="italia" class="band">
+  <section id="sverige" class="band">
     <div class="wrap">
       <div class="center">
-        <p class="label">I Italien, varje år</p>
-        <h2>Cirka 1,5 miljarder euro i moms stannar hos staten bara för att en faktura saknas.</h2>
-        <p class="lead" style="margin-top:16px">Det är vår uppskattning av den moms som företag och yrkesverksamma inte kan dra av på arbetsutgifter som slutar med ett kassakvitto: kaffe, luncher, parkering, taxi, småinköp. Lagen låter dem få tillbaka den, men bara med faktura.</p>
+        <p class="label">Så fungerar det i Sverige</p>
+        <h2>Underlaget finns nästan alltid. Problemet är att det inte når bokföringen.</h2>
+        <p class="lead" style="margin-top:16px">I Sverige räcker kassakvittot som underlag för de flesta mindre köp, och sedan juli 2024 räcker en digital kopia. Det som kostar tid och moms är kvittot som blir kvar i en ficka, ett mejl eller en bil, och fakturan som aldrig begärdes.</p>
       </div>
       <div class="bignums">
-        <div><b>10 miljarder €</b><span>arbetsutgifter betalda utan faktura</span></div>
-        <div><b>1,5 miljarder €</b><span>moms som inte kan dras av</span></div>
-        <div class="tot"><b>4 miljoner €</b><span>i moms om dagen, <strong>varje dag</strong></span></div>
+        <div><b>4 000 kr</b><span>upp till detta belopp inklusive moms räcker kvittot som förenklad faktura</span></div>
+        <div><b>1 juli 2024</b><span>sedan dess får pappersunderlag slängas när de har digitaliserats</span></div>
+        <div class="tot"><b>30 nov 2027</b><span>då ska den statliga utredningen om <strong>obligatorisk e-faktura</strong> lämna förslag</span></div>
       </div>
       <details class="method">
-        <summary>Så har vi räknat</summary>
-        <p>Det här är Gatebills uppskattning, inte en officiell siffra. <b>Underlag:</b> de 4 146 944 momsregistrerade som lämnade momsdeklaration 2025 för beskattningsåret 2024 (<a href="https://www1.finanze.gov.it/finanze/analisi_stat/public/v_4_0_0/contenuti/sintesi_analisi_dati_2024_irpef_iva.pdf" rel="noopener" target="_blank">Italiens finansdepartement</a>); de cirka 2 miljoner i schablonsystemet räknas inte med, eftersom de inte drar av moms. <b>Antagande:</b> 200 € i månaden i arbetsutgifter utan faktura, mindre än 11 € per arbetsdag, räknat på en person per momsregistrering: cirka 10 miljarder euro om året. <b>Moms:</b> 1,8 miljarder om allt låg på 22 %, 1,35 miljarder med hälften på 10 % (barer och restauranger); därav ”cirka 1,5”. <b>Kostnaden räknas inte med:</b> med sparat kvitto är den normalt ändå avdragsgill; den går förlorad först när kvittot tappas bort. <b>Som jämförelse:</b> italienska företag lägger 21,5 miljarder euro om året på tjänsteresor (<a href="https://www.italiaoggi.it/economia-e-politica/economia-e-finanza/viaggi-daffari-in-calo-meno-trasferte-piu-valore-k85p0d0u" rel="noopener" target="_blank">Politecnico di Milanos observatorium för affärsresor, 2025</a>), och en undersökning beställd av Soldo (Coleman Parkes, 2021) uppskattar den ej återvunna momsen till 10 miljarder euro om året för italienska företag (<a href="https://www.today.it/partner/adnkronos/economia/lavoro/imprese-soldo-economia-perde-30-mld-l_anno-per-controlli-inadeguati-su-spese-aziendali.html" rel="noopener" target="_blank">Adnkronos</a>).</p>
+        <summary>Källor</summary>
+        <p><b>Förenklad faktura:</b> en faktura utan köparens namn och adress godtas bland annat om totalbeloppet inte överstiger 4 000 kronor inklusive moms (<a href="https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/momslagensregleromfakturering" rel="noopener" target="_blank">Skatteverket, momslagens regler om fakturering</a>). <b>Kortkvitto:</b> ett kvitto på enbart kortbetalningen visar bara att en transaktion har ägt rum och är inte ett kassakvitto (<a href="https://www.skatteverket.se/kvitto" rel="noopener" target="_blank">Skatteverket, Be om kvitto</a>). <b>Digitala underlag:</b> ändringen i bokföringslagen (SFS 2024:342) trädde i kraft den 1 juli 2024. <b>E-faktura:</b> i dag är e-faktura via Peppol obligatorisk mot offentlig sektor men inte mellan företag; regeringen tillsatte i februari 2026 en utredning (Dir. 2026:9) om EU:s ViDA-regler och om inhemsk e-fakturering, med slutdatum 30 november 2027.</p>
       </details>
     </div>
   </section>
@@ -156,23 +155,23 @@
     <div class="wrap">
       <div class="center">
         <p class="label">Så fungerar det</p>
-        <h2>Tre ögonblick. Inget av dem faller på personen i kassan.</h2>
+        <h2>Tre steg. Inget av dem väntar till månadsslutet.</h2>
       </div>
       <div class="steps">
         <div class="card step">
           <span class="n" aria-hidden="true"></span>
-          <h3>Du betalar som vanligt</h3>
-          <p>Kortet blippas mot handlarens terminal. Appen Gatebill Cassa, installerad i terminalen, tar emot belopp, tid, de fyra sista siffrorna och auktorisationskoden. Själva betalningen ändras inte och går aldrig via Gatebill.</p>
+          <h3>Koppla kort och konto</h3>
+          <p>Företaget ger Gatebill läsbehörighet till kontot och företagskorten via öppen bankkoppling (PSD2), med bankens vanliga inloggning. Transaktionerna kommer in av sig själva några gånger om dagen. Gatebill kan inte flytta pengar.</p>
         </div>
         <div class="card step">
           <span class="n" aria-hidden="true"></span>
-          <h3>Kortet säger vem du är</h3>
-          <p>Är kortet registrerat av ett Gatebill-företag är köparen känd direkt. Är det inte det bekräftar betalaren begäran från sin telefon: inga uppgifter att diktera i kassan, ingen faktura att jaga efteråt.</p>
+          <h3>Underlaget hittar raden</h3>
+          <p>Kvitton som kommer med mejl, foton från appen, digitala kvitton från anslutna handlare och PDF-fakturor kopplas till rätt transaktion på belopp, datum och handlare. Saknas något får den som betalade en påminnelse direkt i telefonen.</p>
         </div>
         <div class="card step">
           <span class="n" aria-hidden="true"></span>
-          <h3>Iväg till skattemyndigheten</h3>
-          <p>Gatebill upprättar e-fakturan (FatturaPA) för handlarens räkning, numrerar den i en egen serie och skickar den till utväxlingssystemet. Kopian kommer direkt; i appen har transaktionen redan sitt underlag.</p>
+          <h3>Klart för bokföringen</h3>
+          <p>Varje utgift blir en verifikation med BAS-konto, moms per skattesats och projekt eller resa. I dag levereras den som SIE 4-fil till Fortnox; direktkoppling till Fortnox med underlaget som bilaga är under utveckling.</p>
         </div>
       </div>
     </div>
@@ -181,25 +180,25 @@
   <section id="documents">
     <div class="wrap">
       <div class="center">
-        <p class="label">Kvitto, faktura, betalningsunderlag</p>
-        <h2>Tre olika dokument. Gatebill håller isär dem.</h2>
-        <p class="lead" style="margin-top:16px">Varje köp lämnar ett bevis på betalningen och, beroende på vem som köper, ett skattemässigt underlag. Gatebill håller de tre åtskilda och lägger vart och ett på sin plats.</p>
+        <p class="label">Kassakvitto, faktura, kortkvitto</p>
+        <h2>Tre olika papper. Bara två av dem är underlag.</h2>
+        <p class="lead" style="margin-top:16px">Varje kortköp lämnar ett bevis på betalningen och, beroende på belopp, ett kvitto eller en faktura. Gatebill håller isär dem och säger för varje rad vilket som finns och vilket som saknas.</p>
       </div>
       <div class="grid3" style="margin-top:40px">
         <div class="card pane">
-          <h3>Kvittot</h3>
-          <p class="muted">Kassakvittot (documento commerciale) som kassan lämnar till vem som helst. Det bevisar köpet och tjänar konsumenten vid garanti och byte. Det är inte utställt till någon och ger ett företag ingen momsavdragsrätt.</p>
-          <p class="muted"><b style="color:var(--ink)">För:</b> privatkunder.<br><b style="color:var(--ink)">Med Gatebill:</b> oförändrat. Laddar ett företag upp ett kvitto för ett mindre utlägg kopplas det till transaktionen. För konsumenter är ett kvitto som levereras i appen i stället för på papper nästa steg.</p>
+          <h3>Kassakvittot</h3>
+          <p class="muted">Kvittot från handlarens kassaregister, på papper eller digitalt. Upp till 4 000 kr inklusive moms gäller det som förenklad faktura: det räcker som verifikation och för avdrag för ingående moms, även utan företagets namn.</p>
+          <p class="muted"><b style="color:var(--ink)">För:</b> de flesta vardagsköp, som luncher, parkering, taxi och drivmedel.<br><b style="color:var(--ink)">Med Gatebill:</b> mejlas, fotas eller kommer digitalt från anslutna handlare och kopplas till raden.</p>
         </div>
         <div class="card pane lit">
           <h3>Fakturan</h3>
-          <p class="muted">E-fakturan, utställd till ett företag eller en näringsidkare och levererad via det nationella utväxlingssystemet. Den ger momsavdrag och avdragsgill kostnad. Det är det dokument som tillhör den som köper i tjänsten.</p>
-          <p class="muted"><b style="color:var(--ink)">För:</b> företag och näringsidkare.<br><b style="color:var(--ink)">Med Gatebill:</b> den föds vid betalningen, utställd av handlaren genom Gatebill, och ersätter kvittot för den försäljningen.</p>
+          <p class="muted">Över 4 000 kr inklusive moms behövs normalt en fullständig faktura med köparens namn och adress, löpnummer och moms per skattesats. Ett kassakvitto utan företagets uppgifter räcker då inte för momsavdraget.</p>
+          <p class="muted"><b style="color:var(--ink)">För:</b> större köp, som hotell, utrustning och programvara.<br><b style="color:var(--ink)">Med Gatebill:</b> raden markeras när bara ett kvitto finns, och fakturan begärs med företagets uppgifter redan ifyllda.</p>
         </div>
         <div class="card pane">
-          <h3>Betalningsunderlaget</h3>
-          <p class="muted">Det banken eller kortnätverket vet: datum och tid, handlare, belopp, kort, auktorisationskod. Det bevisar att du betalat men är inget skattemässigt underlag: det ersätter varken kvittot eller fakturan.</p>
-          <p class="muted"><b style="color:var(--ink)">För:</b> den som sköter bokföringen.<br><b style="color:var(--ink)">Med Gatebill:</b> det finns på varje transaktion och säger om underlaget finns, inte behövs eller saknas.</p>
+          <h3>Kortkvittot</h3>
+          <p class="muted">Det terminalen eller banken visar: datum, tid, handlare, belopp, kort. Enligt Skatteverket bevisar det bara att en transaktion har ägt rum och är inte ett kassakvitto: det ersätter varken kvittot eller fakturan.</p>
+          <p class="muted"><b style="color:var(--ink)">För:</b> den som stämmer av kontot.<br><b style="color:var(--ink)">Med Gatebill:</b> finns på varje rad och visar om underlaget finns, inte behövs eller saknas.</p>
         </div>
       </div>
     </div>
@@ -208,70 +207,56 @@
   <section id="what-changes">
     <div class="wrap">
       <div class="center">
-        <p class="label">Vad som ändras</p>
-        <h2>För ett företag är kvittot fel dokument. Fakturan är rätt.</h2>
-        <p class="lead" style="margin-top:16px">När ett företagsköp slutar med ett kassakvitto dras momsen inte av, och om kvittot tappas bort är inte heller kostnaden avdragsgill. Gatebill låter fakturan ställas ut vid betalningen och kopplar rätt underlag till varje transaktion.</p>
+        <p class="label">Saknade kvitton</p>
+        <h2>Ett kvitto som aldrig når bokföringen kostar mer än papperet.</h2>
+        <p class="lead" style="margin-top:16px">Utan verifikation kan momsen inte dras av, och kostnaden riskerar att inte godtas som avdrag. Gatebill ser till att underlaget kommer in medan köpet fortfarande är färskt i minnet.</p>
       </div>
 
       <div class="bento">
         <div class="card wide">
           <h3>Före och efter, i din app</h3>
-          <p>Varje transaktion visar betalningsunderlaget och, när det saknas, det skattemässiga underlag som borde finnas. Hos Gatebill-handlare finns underlaget redan vid betalningen.</p>
+          <p>Varje transaktion visar kortkvittot och, när det saknas, det underlag som borde finnas. Hos anslutna handlare finns underlaget redan vid betalningen.</p>
           <div class="rowdemo" aria-label="Exempel på en rad före och efter">
             <div class="r"><span>Datum</span><span>Transaktion</span><span>Belopp</span></div>
-            <div class="r"><span class="d">3 nov</span><span class="m">Bar Centrale S.n.c. · Cagliari<small>Betalningsunderlag · <span class="chip miss">skattemässigt underlag saknas</span></small></span><span class="amt">−48,00</span></div>
-            <div class="arrowdown">med Gatebill Cassa i kassan</div>
-            <div class="r"><span class="d">3 nov</span><span class="m">Bar Centrale S.n.c. · Cagliari<small class="ok">Faktura GB/2026/000127 · <span class="chip ok">levererad till SdI</span></small></span><span class="amt">−48,00</span></div>
+            <div class="r"><span class="d">3 nov</span><span class="m">Kafé Linnéa · Stockholm<small>Kortkvitto · <span class="chip miss">kvitto saknas</span></small></span><span class="amt">−117,00</span></div>
+            <div class="arrowdown">kvittot mejlas till Gatebill eller kommer från kassan</div>
+            <div class="r"><span class="d">3 nov</span><span class="m">Kafé Linnéa · Stockholm<small class="ok">Kassakvitto · <span class="chip ok">kopplat, konto 6071</span></small></span><span class="amt">−117,00</span></div>
           </div>
         </div>
 
         <div class="card tall calc" id="calc">
-          <h3>Vad ditt företag förlorar utan faktura</h3>
-          <p>Uppskattning för ett italienskt företag under ordinarie regler. Momsen (22 %, räknad ut ur bruttobeloppet) kan inte dras av med ett kassakvitto. Kostnaden är ändå avdragsgill om kvittot sparas: inkomstskatten (24 %) tillkommer bara om det tappas bort.</p>
-          <label for="persone">Personer med företagskort eller utläggsredovisning</label>
+          <h3>Vad saknade kvitton kostar</h3>
+          <p>Uppskattning för ett aktiebolag. Utan underlag dras momsen inte av (räknat med 25 %, ur bruttobeloppet), och om kostnaden inte godtas tillkommer bolagsskatt på 20,6 %.</p>
+          <label for="persone">Personer med företagskort eller utlägg</label>
           <div class="in"><input id="persone" type="number" inputmode="numeric" min="1" step="1" value="10" aria-describedby="fine"></div>
-          <input id="personeRange" type="range" min="1" max="5000" step="1" value="10" aria-label="Personer">
-          <label for="spesa">Kortköp utan faktura, per person och månad</label>
-          <div class="in"><span>€</span><input id="spesa" type="number" inputmode="numeric" min="0" step="10" value="200" aria-describedby="fine"></div>
-          <input id="spesaRange" type="range" min="20" max="2000" step="10" value="200" aria-label="Månadsbelopp per person">
+          <input id="personeRange" type="range" min="1" max="2000" step="1" value="10" aria-label="Personer">
+          <label for="spesa">Kortköp per person och månad</label>
+          <div class="in"><span>kr</span><input id="spesa" type="number" inputmode="numeric" min="0" step="100" value="3000" aria-describedby="fine"></div>
+          <input id="spesaRange" type="range" min="500" max="30000" step="100" value="3000" aria-label="Månadsbelopp per person">
+          <label for="quota">Andel köp där underlaget aldrig kommer in</label>
+          <div class="in"><span>%</span><input id="quota" type="number" inputmode="numeric" min="0" max="100" step="1" value="10" aria-describedby="fine"></div>
+          <input id="quotaRange" type="range" min="0" max="50" step="1" value="10" aria-label="Andel utan underlag">
           <div class="out">
-            <div><span>Moms som inte dras av, per månad</span><b id="iva">361 €</b></div>
-            <div><span>Extra skatt om kvittot tappas bort, per månad</span><b id="imp">393 €</b></div>
-            <div class="big"><span>Förlorad moms på ett år</span><b id="anno">4 328 €</b></div>
+            <div><span>Moms som inte dras av, per månad</span><b id="iva">600 kr</b></div>
+            <div><span>Bolagsskatt om kostnaden inte godtas, per månad</span><b id="imp">494 kr</b></div>
+            <div class="big"><span>På ett år</span><b id="anno">13 133 kr</b></div>
           </div>
-          <p class="fine" id="fine">En storleksordning, inte skatterådgivning: momsavdrag och avdragsrätt beror på utgiftstyp (måltider, drivmedel och representation har egna gränser) och på företagets skattesituation. Din redovisningskonsult har de exakta siffrorna.</p>
+          <p class="fine" id="fine">En storleksordning, inte skatterådgivning: restaurang, livsmedel och persontransporter har lägre momssatser, och representation har egna gränser för avdrag. Er redovisningskonsult har de exakta siffrorna.</p>
         </div>
 
         <div class="card">
-          <h3>Begäran med ett tryck</h3>
-          <p>När ett underlag saknas går begäran till handlaren eller den anställde direkt från appen, med belopp, datum och betalningsreferens redan ifyllda.</p>
+          <h3>Påminnelse direkt efter köpet</h3>
+          <p>När ett kvitto saknas får den som betalade en påminnelse i telefonen med belopp, tid och handlare redan ifyllda. Ett foto eller ett vidarebefordrat mejl räcker.</p>
         </div>
         <div class="card">
           <h3>E-postkanal</h3>
-          <p>Vidarebefordra mejl med kvitton och bilagor till Gatebill. Det läser dem, hittar rätt transaktion och kopplar underlaget, även när underlaget är själva mejlet.</p>
+          <p>Vidarebefordra mejl med kvitton, orderbekräftelser och fakturor till Gatebill. Det läser dem, hittar rätt transaktion och kopplar underlaget, även när underlaget är själva mejlet.</p>
         </div>
         <div class="card">
-          <h3>Självfakturering och utländska leverantörer</h3>
-          <p>Självfaktureringar från ekonomisystemet (TD17 och liknande) täcker utländska debiteringar: raden räknas som dokumenterad och ingen behöver rekonstruera den.</p>
+          <h3>Utländska tjänster</h3>
+          <p>Prenumerationer och programvara från utlandet dyker upp som kortdragningar utan svensk moms. Gatebill hämtar fakturan från mejlen och markerar raden, så att den hamnar rätt i bokföringen och momsdeklarationen.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="thousand" class="band">
-    <div class="wrap">
-      <div class="center">
-        <p class="label">Ett företag med 1 000 anställda</p>
-        <h2>Över 430 000 € i moms om året lämnas kvar hos staten, i brist på faktura.</h2>
-        <p class="lead" style="margin-top:16px">Tusen personer, 200 € var per månad i kortköp som slutar med ett kassakvitto: luncher, taxi, parkering, drivmedel, småinköp, prenumerationer. Det är 200 000 € i månaden där momsen inte dras av.</p>
-      </div>
-      <div class="bignums">
-        <div><b>432 787 €</b><span>moms som inte dras av på ett år</span></div>
-        <div><b>472 131 €</b><span>extra skatt om kvittona tappas bort</span></div>
-        <div class="tot"><b>2,16 miljoner €</b><span>förlorad moms <strong>på fem år</strong></span></div>
-      </div>
-      <p class="fine center" style="max-width:62em;margin:22px auto 0">Antaganden: ordinarie regler, 22 % moms räknad ut ur bruttobeloppet (för barer och restauranger, med 10 %, är det mindre än hälften). Med sparat kvitto är kostnaden normalt ändå avdragsgill: inkomstskatten (24 %) tillkommer bara för kvitton som tappats bort eller aldrig bokförts. Använd räknaren ovan med era egna siffror.</p>
-      <div class="actions" style="justify-content:center"><a class="btn primary" href="https://app.gatebill.it/#/registrati">Registrera ditt företag</a><a class="btn ghost" href="#calc" data-preset="1000">Räkna med 1 000 personer</a></div>
     </div>
   </section>
 
@@ -280,36 +265,36 @@
       <div class="card pane">
         <p class="label">För företag</p>
         <h2>Varje transaktion med sitt underlag.</h2>
-        <p class="muted">Gatebill samlar transaktionerna från företagets konton och kort och kopplar rätt underlag till var och en: e-faktura, självfakturering eller, för mindre utlägg, det uppladdade kvittot. Det som saknas hämtar det in. Hos den första pilotkunden gick andelen automatiskt dokumenterade utgifter från 4 % till 79 % på en månad.</p>
+        <p class="muted">Gatebill samlar transaktionerna från företagets konton och kort och kopplar rätt underlag till var och en: kassakvitto, faktura eller orderbekräftelse. Det som saknas hämtar det in. Hos den första pilotkunden, i Italien, gick andelen automatiskt dokumenterade utgifter från 4 % till 79 % på en månad.</p>
         <ul>
-          <li><b>Faktura vid betalningen</b> hos Gatebill-handlare: utställd till ditt företag, utan att be om den.</li>
-          <li><b>Automatisk avstämning</b> mot e-fakturorna från ekonomisystemet eller skattebrevlådan, med poäng och bekräftelse med ett tryck.</li>
-          <li><b>Betalningsunderlag</b> för varje rad, och begäran om det saknade underlaget direkt från appen.</li>
-          <li><b>E-postkanal</b> för kvitton som kommer med mejl.</li>
+          <li><b>Öppen bankkoppling</b> till kontot och företagskorten, med endast läsbehörighet. Kontoutdrag som fil fungerar också.</li>
+          <li><b>Automatisk avstämning</b> av kvitton och fakturor mot transaktionerna, med poäng och bekräftelse med ett tryck.</li>
+          <li><b>Projekt och resor</b>: utgifterna samlas per projekt och per tjänsteresa och följer med till bokföringen.</li>
+          <li><b>Export till Fortnox</b> som SIE 4-fil: en verifikation per utgift med BAS-konto och moms. Direktkoppling är under utveckling.</li>
           <li><b>App i telefonen</b> för dig och dina anställda, på iPhone och Android: varje betalning med företagskortet visas med sitt underlag, och ett kvitto läggs till med ett foto.</li>
         </ul>
-        <p class="price">Kostnadsfri pilot till 30 juni 2027 <small>för företag registrerade senast 31 mars 2027. Därefter en månadsavgift per aktiv användare, meddelad 60 dagar i förväg; ingen kostnad per faktura. Säg upp när som helst.</small></p>
+        <p class="price">Kostnadsfri pilot till 30 juni 2027 <small>för företag registrerade senast 31 mars 2027. Därefter en månadsavgift per aktiv användare, meddelad 60 dagar i förväg. Säg upp när som helst.</small></p>
         <div class="actions">
-          <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registrera ditt företag</a>
-          <a class="btn ghost" href="https://app.gatebill.it/">Hämta appen</a>
-          <a class="btn ghost" href="https://app.gatebill.it/">Redan registrerad? Logga in</a>
+          <a class="btn primary" href="https://app.gatebill.it/sv/#/registrati">Registrera ditt företag</a>
+          <a class="btn ghost" href="https://app.gatebill.it/sv/">Hämta appen</a>
+          <a class="btn ghost" href="https://app.gatebill.it/sv/">Redan registrerad? Logga in</a>
         </div>
       </div>
 
       <div class="card pane lit" id="merchants">
         <p class="label">För handlare</p>
-        <h2>Inga fler fakturor att skriva i efterhand.</h2>
-        <p class="muted">Företagskunden betalar och fakturan är klar: utställd för din räkning, levererad till skattemyndigheten, kopia till kunden och till dig. För den försäljningen ersätter fakturan kvittot; privatkunderna får sitt kvitto som vanligt.</p>
+        <h2>Företagskunden får rätt underlag utan att be om det.</h2>
+        <p class="muted">Kunden betalar med ett företagskort som är registrerat i Gatebill, och kvittot går digitalt till kundföretagets bokföring med företagets namn. Vid köp över 4 000 kr ställs en fullständig faktura ut i ditt namn. Privatkunderna märker ingen skillnad.</p>
         <ul>
-          <li><b>En app i din Android-terminal</b> (Nexi SmartPOS): Gatebill Cassa installeras från terminalens marknadsplats. Ingen ny hårdvara.</li>
-          <li><b>Ett kostnadsfritt, återkalleligt uppdrag</b>: Gatebill ställer ut för din räkning i en egen serie (GB), så din egen nummerserie rörs inte.</li>
-          <li><b>Noll kostnad</b> för appen, utställandet och överföringen. Din terminal och din inlösare förblir som de är.</li>
-          <li><b>Månadssammanställning</b> till din redovisningskonsult: nummer, datum, kund, netto, moms, SdI-status; XML och kvittenser nedladdningsbara.</li>
-          <li><b>Fler företagskunder</b>: den som betalar med företagskort vet att ingen tid går förlorad hos dig.</li>
+          <li><b>En app i din Android-terminal</b> (SmartPOS). Ingen ny hårdvara, och betalningen går som vanligt genom din inlösare.</li>
+          <li><b>Kassaregistret rörs inte</b>: försäljningen registreras som vanligt och kunden erbjuds kassakvitto, på papper eller digitalt.</li>
+          <li><b>Faktura i ditt namn</b> för större köp, utställd av Gatebill för din räkning i en egen nummerserie (GB) enligt ett uppdrag som du kan återkalla.</li>
+          <li><b>Noll kostnad</b> för appen och för utskicken.</li>
+          <li><b>Månadssammanställning</b> till din redovisningskonsult över fakturorna som ställts ut för din räkning.</li>
         </ul>
-        <p class="price">Kostnadsfritt för handlaren. <small>Under piloten aktiveras handlarna en i taget, med direkt stöd.</small></p>
+        <p class="price">Kostnadsfritt för handlaren. <small>I Sverige startar vi med ett fåtal pilothandlare som vi kopplar in en i taget, med direkt stöd.</small></p>
         <div class="actions">
-          <a class="btn primary" href="https://app.gatebill.it/#/esercente">Aktivera din terminal</a>
+          <a class="btn primary" href="mailto:info@gatebill.it?subject=Pilothandlare%20i%20Sverige">Bli pilothandlare</a>
         </div>
       </div>
     </div>
@@ -320,18 +305,17 @@
       <div>
         <p class="label">För dig som betalar ur egen ficka</p>
         <h2>Kvitton som inte försvinner. Eller bleknar.</h2>
-        <p class="lead" style="margin-top:16px">Samma mekanism som skapar fakturan för företag levererar ditt underlag till dig: du betalar med kort, Gatebill-handlaren ställer ut det, appen tar emot det. Inga foton, inget att be om i kassan, inget papper.</p>
+        <p class="lead" style="margin-top:16px">Samma teknik som skickar kvittot till företagen levererar ditt kvitto till dig: du betalar med kort hos en ansluten handlare, och kassakvittot kommer till appen. Hos övriga handlare tar du ett foto.</p>
         <ul class="plain">
-          <li><b>Garantier och returer</b>: kvittot för kylskåpet, telefonen, skorna finns i appen den dag det behövs, två år senare.</li>
-          <li><b>Avdragsgilla utgifter</b>: apotek, veterinär, skola, barnens idrott. Vid årets slut en lista, inte ett kuvert med papper.</li>
-          <li><b>Renovering av bostaden</b>: säljer du inom fem år i Italien beskattas vinsten med 26 %, och renoveringskostnaderna minskar den bara om du kan styrka dem. Varje 10 000 € i arbeten utan underlag betyder upp till 2 600 € mer i skatt: i appen ligger fakturor och kvitton kvar tillsammans med huset, även efter flera år.</li>
-          <li><b>Faktura när du behöver</b>: för köp du vill ha i ditt namn eller på ditt momsnummer skapas fakturan vid betalningen, precis som för företag.</li>
+          <li><b>Garantier och reklamationer</b>: kvittot för kylskåpet, telefonen eller skorna finns i appen den dag du behöver det, flera år senare.</li>
+          <li><b>ROT och RUT</b>: fakturorna för hantverkare och hushållsnära tjänster samlade på ett ställe.</li>
+          <li><b>Bostaden</b>: förbättringsutgifter kan minska vinsten när du säljer, men bara om du kan visa dem. Kvittona ligger kvar i appen tillsammans med bostaden, även efter många år.</li>
           <li><b>Hushållsekonomi</b>: varje utgift med sitt underlag, per butik och per månad.</li>
-          <li><b>Noll papper</b>: färre utskrivna kvitton, mindre termopapper (som inte kan återvinnas) hemma.</li>
+          <li><b>Noll papper</b>: färre utskrivna kvitton och mindre termopapper hemma.</li>
         </ul>
-        <p class="price">Gratis för privatpersoner, för alltid. <small>Fungerar hos Gatebill-handlare: leta efter dekalen vid kassan. Ju fler som ansluter, desto fler kvitton kommer av sig själva; hos övriga går det alltid att fota kvittot i appen.</small></p>
+        <p class="price">Gratis för privatpersoner. <small>Digitala kvitton i kassan kommer i takt med att handlare ansluter sig. Registrering för privatpersoner i Sverige öppnar under piloten.</small></p>
         <div class="actions">
-          <a class="btn primary" href="https://app.gatebill.it/">Hämta appen</a>
+          <a class="btn primary" href="https://app.gatebill.it/sv/">Hämta appen</a>
         </div>
       </div>
       <div class="facts" style="margin-top:0">
@@ -347,37 +331,37 @@
     <div class="wrap">
       <div class="center">
         <p class="label">Säkerhet</p>
-        <h2>Kortnumret reser aldrig.</h2>
-        <p class="lead" style="margin-top:16px">Gatebill är byggt som ett system som hanterar skatte- och betalningsdata: varje uppgift kommer in en gång, på avsedd plats, och lämnar ett spår.</p>
+        <h2>Läsbehörighet, inget mer.</h2>
+        <p class="lead" style="margin-top:16px">Gatebill är byggt som ett system som hanterar bokförings- och betalningsdata: varje uppgift kommer in en gång, på avsedd plats, och lämnar ett spår.</p>
       </div>
 
       <div class="net" aria-label="Datavägen">
         <div class="card node">
-          <span class="where">Handlarens terminal</span>
-          <h3>Nexi SmartPOS</h3>
-          <p>Appen får från terminalen bara det som behövs för att ställa ut fakturan. Betalningen är redan godkänd av kortnätverket.</p>
+          <span class="where">Din bank</span>
+          <h3>Öppen bankkoppling</h3>
+          <p>Du godkänner kopplingen hos banken med dess vanliga inloggning. Samtycket gäller läsning av konton och transaktioner och kan återkallas när som helst.</p>
         </div>
-        <div class="wire"><span>belopp · tid · 4 sista siffror · auktorisationskod · kortets fingeravtryck</span></div>
+        <div class="wire"><span>konton · transaktioner · endast läsning</span></div>
         <div class="card node">
           <span class="where">Gatebill · EU, Frankfurt</span>
-          <h3>Utställande och arkiv</h3>
-          <p>Upprättar FatturaPA-filen, numrerar den i GB-serien, sparar den med kvittenserna och kopplar den till företagets transaktion.</p>
+          <h3>Avstämning och arkiv</h3>
+          <p>Kopplar kvitton och fakturor till transaktionerna, sparar underlagen och bygger verifikationerna med konto, moms och projekt.</p>
         </div>
-        <div class="wire"><span>FatturaPA-XML · SdI-kvittenser</span></div>
+        <div class="wire"><span>verifikationer · SIE 4</span></div>
         <div class="card node">
-          <span class="where">Italienska skattemyndigheten</span>
-          <h3>Utväxlingssystemet (SdI)</h3>
-          <p>Tar emot fakturan från en ackrediterad förmedlare och returnerar leveranskvittensen, som Gatebill visar för båda parter.</p>
+          <span class="where">Ditt ekonomisystem</span>
+          <h3>Fortnox</h3>
+          <p>Tar emot verifikationerna via SIE-import. Andra system som läser SIE 4 fungerar på samma sätt.</p>
         </div>
       </div>
 
       <div class="facts">
-        <div><b>Inget PAN</b><p>Terminalen delar belopp, tid, kortnätverk, fyra sista siffror, auktorisationskod och ett oåterkalleligt fingeravtryck av kortet. Hela numret passerar aldrig och sparas aldrig.</p></div>
+        <div><b>Endast läsbehörighet</b><p>Gatebill är ingen betaltjänst: det kan inte göra betalningar, flytta pengar eller ändra något i banken.</p></div>
         <div><b>Data inom EU</b><p>Databas, dokumentarkiv och applikationsfunktioner i Frankfurt, med TLS under överföring och kryptering i vila.</p></div>
         <div><b>Åtskillnad per kund</b><p>Åtkomstregler på radnivå i databasen: varje företag ser bara sina egna transaktioner, underlag och användare, oavsett väg in.</p></div>
-        <div><b>Nycklar aldrig i klartext</b><p>Integrationsnycklar lagras bara som kontrollsummor; meddelanden från leverantörer (e-post, SdI-kvittenser) signaturverifieras innan de läses.</p></div>
-        <div><b>Händelselogg</b><p>Varje utställande, matchning, begäran och godkännande lämnar en rad med datum, tid och upphovsman i en logg som bara kan växa.</p></div>
-        <div><b>Bevisat uppdrag</b><p>Handlarens godkännande sparar undertecknarens namn, datum och tid, IP-adress, enhet och textversion (<code>2026-11</code>).</p></div>
+        <div><b>Inget kortnummer</b><p>Från banken och terminalen kommer belopp, tid, handlare och de fyra sista siffrorna. Hela kortnumret passerar aldrig och sparas aldrig.</p></div>
+        <div><b>Nycklar aldrig i klartext</b><p>Integrationsnycklar lagras bara som kontrollsummor; inkommande meddelanden från leverantörer signaturverifieras innan de läses.</p></div>
+        <div><b>Händelselogg</b><p>Varje koppling, matchning, påminnelse och godkännande lämnar en rad med datum, tid och upphovsman i en logg som bara kan växa.</p></div>
       </div>
     </div>
   </section>
@@ -385,15 +369,15 @@
   <section id="accountants">
     <div class="wrap grid2">
       <div>
-        <p class="label">För redovisningskonsulter</p>
+        <p class="label">För redovisningsbyråer</p>
         <h2>Färre underlag att jaga vid månadsslut.</h2>
-        <p class="lead" style="margin-top:16px">För kundföretaget kommer varje transaktion med sitt underlag eller med skälet till att det saknas. För handlaren ligger fakturorna som ställts ut vid betalningen i en egen serie och exporteras i ett svep.</p>
-        <div class="actions"><a class="btn ghost" href="https://app.gatebill.it/#/registrati">Prova med en kund</a></div>
+        <p class="lead" style="margin-top:16px">För kundföretaget kommer varje transaktion med sitt underlag eller med skälet till att det saknas. Verifikationerna kommer konterade och klara för import.</p>
+        <div class="actions"><a class="btn ghost" href="https://app.gatebill.it/sv/#/registrati">Prova med en kund</a></div>
       </div>
       <div class="facts" style="margin-top:0">
-        <div><b>Månadssammanställning</b><p>Nummer, datum, kund, netto, moms och SdI-status för varje utställd faktura, nedladdningsbar och vidarebefordringsbar.</p></div>
-        <div><b>XML och kvittenser</b><p>FatturaPA-filen och SdI-meddelandena för varje faktura, alltid tillgängliga för bokföring och arkivering.</p></div>
-        <div><b>GB-serien</b><p>Egen löpande numrering, nollställd årligen, åtskild från handlarens övriga fakturor.</p></div>
+        <div><b>SIE 4 för Fortnox</b><p>En verifikation per utgift, BAS-konto per kategori, ingående moms på 2641 och projekt som objekt. Motkontot väljer ni själva.</p></div>
+        <div><b>Digitalt arkiv</b><p>Varje verifikation har sitt underlag som bild eller PDF. Sedan 1 juli 2024 behöver pappersoriginalet inte sparas när underlaget har digitaliserats.</p></div>
+        <div><b>Gränsen på 4 000 kr</b><p>Köp över gränsen som bara har ett kassakvitto markeras, så att den fullständiga fakturan kan begäras innan momsdeklarationen.</p></div>
         <div><b>Spårbarhet</b><p>Varje matchning behåller metod, poäng och vem som bekräftade den: den slutliga kontrollen ligger hos kunden och dennes rådgivare.</p></div>
       </div>
     </div>
@@ -407,44 +391,40 @@
       </div>
       <div class="faq">
         <details>
-          <summary>Vem ställer ut fakturan?</summary>
-          <p>Handlaren, genom Gatebill. Gatebill agerar som tredjepartsutställare (art. 21.1, italienskt presidentdekret 633/1972) enligt ett uppdrag som handlaren godkänner i terminalen eller på registreringssidan; filen anger Gatebill som utställande part (TZ). Skatteansvaret för fakturan ligger kvar hos handlaren, som för varje faktura som en tredje part ställer ut för dennes räkning.</p>
+          <summary>Behöver företaget en faktura för varje köp?</summary>
+          <p>Nej. Upp till 4 000 kr inklusive moms räcker ett kassakvitto som förenklad faktura, även utan företagets namn. Över den gränsen behövs normalt en fullständig faktura med köparens namn och adress för att momsen ska kunna dras av. Kortkvittot från terminalen räcker aldrig ensamt: det är inte ett kassakvitto.</p>
         </details>
         <details>
-          <summary>Vad skiljer detta från ett kvitto?</summary>
-          <p>Det är två olika dokument. Kassakvittot (documento commerciale) är det kassan lämnar till vem som helst: det bevisar köpet och tjänar konsumenten, men det är inte utställt till någon och ger företaget varken momsavdrag eller, som regel, avdragsrätt för kostnaden. E-fakturan är det dokument som tillhör ett företag eller en näringsidkare: utställd i deras namn, levererad via utväxlingssystemet, med avdragsgill moms och avdragsgill kostnad. Med Gatebill föds fakturan vid betalningen och ersätter kvittot för den försäljningen; har kassan redan skrivit ut ett kvitto räknar handlarens rådgivare bort det från dagens kassaredovisning.</p>
+          <summary>Får vi slänga papperskvittona?</summary>
+          <p>Ja, sedan bokföringslagen ändrades den 1 juli 2024 får pappersunderlag förstöras när de har överförts till digital form på ett betryggande sätt. Räkenskapsinformationen ska fortfarande bevaras i sju år. Gatebill sparar underlaget tillsammans med transaktionen.</p>
         </details>
         <details>
-          <summary>Digitala kvitton för privatkunder då?</summary>
-          <p>Det är Gatebills nästa steg, skilt från detta: samma igenkänning vid betalningen kommer att leverera kvittot i privatkundens app i stället för på termopapper, användbart vid garantier och returer. Dagens pilot handlar om företag och fakturor.</p>
+          <summary>Fungerar det med Fortnox?</summary>
+          <p>Ja. I dag exporterar Gatebill verifikationerna som SIE 4-fil, som läses in i Fortnox och i andra ekonomisystem som tar emot SIE. Direktkoppling till Fortnox, med underlaget som bilaga till varje verifikation, är under utveckling.</p>
         </details>
         <details>
-          <summary>Behöver jag en ny terminal?</summary>
-          <p>Nej. Du behöver en Android-terminal (SmartPOS) där appen Gatebill Cassa kan installeras. I dag arbetar vi med Nexis terminaler; fler Android-terminaler följer. Ditt inlösenavtal och dina avgifter ändras inte.</p>
+          <summary>Hur kommer transaktionerna in?</summary>
+          <p>Via öppen bankkoppling (PSD2): du godkänner läsbehörighet hos din bank, och transaktionerna hämtas några gånger om dagen. Samtycket kan återkallas när som helst, i Gatebill eller hos banken. Det går också att ladda upp kontoutdrag som fil.</p>
         </details>
         <details>
-          <summary>Vart tar kortuppgifterna vägen?</summary>
-          <p>Hela kortnumret passerar aldrig: Gatebill får bara de fyra sista siffrorna och ett oåterkalleligt fingeravtryck, som används för att känna igen samma kort nästa gång. Inga betalningsdata lämnas ut till kortnätverk, varumärken eller tredje part för marknadsföring.</p>
+          <summary>Vem ställer ut fakturan hos en ansluten handlare?</summary>
+          <p>Handlaren, genom Gatebill. Momslagen tillåter att en tredje person utfärdar fakturan i säljarens namn och för säljarens räkning om säljaren tillåter det. Gatebill gör det enligt ett uppdrag som handlaren godkänner, i en egen nummerserie. Ansvaret för fakturan ligger kvar hos handlaren.</p>
+        </details>
+        <details>
+          <summary>Påverkar det handlarens kassaregister?</summary>
+          <p>Nej. Försäljningen registreras i kassaregistret som vanligt och kunden erbjuds kassakvitto, på papper eller digitalt. Gatebill skickar dessutom underlaget digitalt till kundföretaget och ersätter inte kassaregistret.</p>
+        </details>
+        <details>
+          <summary>Är e-faktura obligatorisk i Sverige?</summary>
+          <p>Bara mot offentlig sektor, via Peppol. Mellan företag är e-faktura i dag frivillig. Regeringen utreder hur EU:s ViDA-regler ska införas och om inhemsk e-fakturering ska bli obligatorisk; förslagen ska lämnas senast 30 november 2027. Gatebill kommer från Italien, där alla fakturor mellan företag sedan 2019 går genom skatteverkets system, och är byggt för den världen.</p>
         </details>
         <details>
           <summary>Vad kostar det?</summary>
-          <p>Inget för handlaren: app, utställande och överföring är kostnadsfria. För företaget är tjänsten kostnadsfri till 30 juni 2027 vid registrering senast 31 mars 2027; därefter en månadsavgift per aktiv användare, meddelad 60 dagar i förväg, och ingen kostnad per faktura. Säg upp när som helst.</p>
-        </details>
-        <details>
-          <summary>Vad händer om nätet eller utväxlingssystemet ligger nere vid betalningen?</summary>
-          <p>Fakturan upprättas ändå och skickas så snart tjänsten är tillbaka, inom den lagstadgade fristen för omedelbara fakturor (12 dagar från transaktionen). Varken kunden eller handlaren behöver göra något; båda ser statusen i appen.</p>
-        </details>
-        <details>
-          <summary>Kan jag använda Gatebill om mina leverantörer inte har Gatebill-terminalen?</summary>
-          <p>Ja. Avstämningen av transaktioner mot fakturor, betalningsunderlaget för varje rad, begäran om saknade underlag och e-postkanalen fungerar från dag ett med dina kontotransaktioner. Fakturering vid betalningen läggs till i takt med att handlare ansluter sig.</p>
+          <p>Inget för handlaren. För företaget är tjänsten kostnadsfri till 30 juni 2027 vid registrering senast 31 mars 2027; därefter en månadsavgift per aktiv användare, meddelad 60 dagar i förväg. Säg upp när som helst.</p>
         </details>
         <details>
           <summary>Rör Gatebill pengar eller mitt bankkonto?</summary>
-          <p>Nej. Gatebill är ingen betaltjänst, håller inga medel och ändrar ingen betalning. Det läser transaktioner på det sätt du väljer (kontoutdrag, ekonomisystem, kontoåtkomst med ditt samtycke) och producerar underlag.</p>
-        </details>
-        <details>
-          <summary>Är Gatebill bara för Italien?</summary>
-          <p>I dag, ja: det ställer ut italienska e-fakturor (FatturaPA) via det nationella utväxlingssystemet, och piloten körs i Italien. Samma mekanism — att känna igen betalaren i terminalen och ställa ut rätt dokument för handlarens räkning — gäller för varje land som inför obligatorisk e-fakturering. Villkor och integritetsdokument finns för närvarande på italienska.</p>
+          <p>Nej. Gatebill är ingen betaltjänst, håller inga medel och ändrar ingen betalning. Det läser transaktioner på det sätt du väljer och producerar underlag.</p>
         </details>
       </div>
     </div>
@@ -453,11 +433,11 @@
   <section class="cta">
     <div class="wrap">
       <div class="card">
-        <h2>Din nästa kortbetalning kan redan ha sin faktura.</h2>
-        <p class="muted" style="margin:14px auto 0;max-width:44em">Registreringen tar två minuter med momsregistreringsnummer och SdI-mottagarkod. Pilothandlarna aktiverar vi själva, en i taget.</p>
+        <h2>Nästa kortköp kan redan ha sitt underlag.</h2>
+        <p class="muted" style="margin:14px auto 0;max-width:44em">Registreringen tar två minuter med organisationsnummer. Banken kopplar du när du vill, och pilothandlarna kopplar vi in själva, en i taget.</p>
         <div class="actions">
-          <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registrera ditt företag</a>
-          <a class="btn ghost" href="https://app.gatebill.it/#/esercente">Aktivera en terminal</a>
+          <a class="btn primary" href="https://app.gatebill.it/sv/#/registrati">Registrera ditt företag</a>
+          <a class="btn ghost" href="mailto:info@gatebill.it?subject=Pilothandlare%20i%20Sverige">Bli pilothandlare</a>
         </div>
       </div>
     </div>
@@ -467,23 +447,22 @@
 <footer>
   <div class="wrap">
     <div>
-      <p><b style="color:var(--ink)">Gatebill</b> är en tjänst från risarcimento.net S.r.l. · Via XX Settembre 25, Cagliari, Italien · Momsreg.nr IT04080050927 · Certifierad e-post <a href="mailto:risarcimento@pec-legal.it">risarcimento@pec-legal.it</a></p>
-      <p>Skriv till oss: <a href="mailto:segreteria@risarcimento.net">segreteria@risarcimento.net</a>. Gatebill är ingen betaltjänst, håller inga medel och ersätter inte din redovisningskonsult.</p>
+      <p><b style="color:var(--ink)">Gatebill</b> är en tjänst från risarcimento.net S.r.l. · Via XX Settembre 25, Cagliari, Italien · Momsreg.nr IT04080050927</p>
+      <p>Skriv till oss: <a href="mailto:info@gatebill.it">info@gatebill.it</a>. Gatebill är ingen betaltjänst, håller inga medel och ersätter inte din redovisningskonsult.</p>
     </div>
     <nav aria-label="Dokument">
       <a href="../condizioni.html">Villkor (IT)</a>
       <a href="../privacy.html">Integritet (IT)</a>
-      <a href="../mandato.html">Faktureringsuppdrag (IT)</a>
       <a href="../">Italiano</a>
       <a href="../en/">English</a>
-      <a href="https://app.gatebill.it/">Logga in</a>
+      <a href="https://app.gatebill.it/sv/">Logga in</a>
     </nav>
   </div>
 </footer>
 
 <div class="stick">
-  <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registrera företag</a>
-  <a class="btn ghost" href="https://app.gatebill.it/">Hämta appen</a>
+  <a class="btn primary" href="https://app.gatebill.it/sv/#/registrati">Registrera företag</a>
+  <a class="btn ghost" href="https://app.gatebill.it/sv/">Hämta appen</a>
 </div>
 
 <script>
@@ -497,21 +476,21 @@
   const h = location.hash.replace("#", "");
   if (["azienda", "esercente", "studio", "privato"].includes(h)) pick(h);
 
-  const spesa = document.getElementById("spesa"), range = document.getElementById("spesaRange");
-  const persone = document.getElementById("persone"), prange = document.getElementById("personeRange");
-  const eur = n => Math.round(n).toLocaleString("sv-SE") + " €";
+  const pairs = [["persone", "personeRange", 1, 2000], ["spesa", "spesaRange", 500, 30000], ["quota", "quotaRange", 0, 50]];
+  const kr = n => Math.round(n).toLocaleString("sv-SE") + " kr";
+  const val = id => Math.max(0, Number(document.getElementById(id).value) || 0);
   function calc() {
-    const n = Math.max(1, Number(persone.value) || 1), v = Math.max(0, Number(spesa.value) || 0) * n;
-    const net = v / 1.22, vat = v - net, tax = net * 0.24;
-    document.getElementById("iva").textContent = eur(vat);
-    document.getElementById("imp").textContent = eur(tax);
-    document.getElementById("anno").textContent = eur(vat * 12);   // in a year only VAT is counted: with the receipt kept, the cost is still deductible
+    const missing = Math.max(1, val("persone")) * val("spesa") * Math.min(100, val("quota")) / 100;
+    const net = missing / 1.25, vat = missing - net, tax = net * 0.206;   // 25 % moms ur bruttobeloppet; bolagsskatt 20,6 %
+    document.getElementById("iva").textContent = kr(vat);
+    document.getElementById("imp").textContent = kr(tax);
+    document.getElementById("anno").textContent = kr((vat + tax) * 12);
   }
-  spesa.addEventListener("input", () => { range.value = Math.min(2000, Math.max(20, spesa.value || 0)); calc(); });
-  range.addEventListener("input", () => { spesa.value = range.value; calc(); });
-  persone.addEventListener("input", () => { prange.value = Math.min(5000, Math.max(1, persone.value || 1)); calc(); });
-  prange.addEventListener("input", () => { persone.value = prange.value; calc(); });
-  document.querySelectorAll("[data-preset]").forEach(a => a.addEventListener("click", () => { persone.value = prange.value = a.dataset.preset; spesa.value = range.value = 200; calc(); }));
+  pairs.forEach(([num, rng, lo, hi]) => {
+    const a = document.getElementById(num), b = document.getElementById(rng);
+    a.addEventListener("input", () => { b.value = Math.min(hi, Math.max(lo, a.value || 0)); calc(); });
+    b.addEventListener("input", () => { a.value = b.value; calc(); });
+  });
   calc();
 })();
 </script>
