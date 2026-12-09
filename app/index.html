@@ -877,7 +877,7 @@ async function viewExceptions() {
     const cnd = cands.get(t.id);
     if (cnd) actions += `<button class="primary" data-a="candidato">È ${esc(cnd.nome)}</button> `;
     if (e.reason === "merchant_unknown" || !m) actions += cnd ? `<button data-a="identify">No, indico io chi è</button> ` : aiNo.has(t.id) ? `<button data-a="identify">Indica l'esercente</button> <button data-a="foto">Fotografa lo scontrino</button> ` : `<span class="hint">Sto cercando io chi è (nome e città nelle anagrafiche pubbliche): appena lo trovo chiedo la fattura.</span> <button data-a="identify">Indica l'esercente</button> `;
-    const portale = m?.portal_url ? `<a class="btn" href="${esc(m.portal_url)}" target="_blank" rel="noopener">${inAutofattura(m) ? "Ricevuta originale" : "Scarica la fattura"} da ${esc(m.canonical_name)}</a> ` : "";
+    const portale = m?.portal_url ? `<a class="btn" href="${esc(m.portal_url)}" target="_blank" rel="noopener">${inAutofattura(m) ? "Ricevuta originale" : m.category === "toll" ? "Chiedi la fattura (con la ricevuta del casello, entro il 31/12)" : "Scarica la fattura"} da ${esc(m.canonical_name)}</a> ` : "";
     if (e.reason !== "merchant_unknown" && inAutofattura(m)) actions += `<span class="hint">Fornitore estero: il documento è l'autofattura (TD17/TD19) di ${esc(meseDi(t.booking_date))}. Quando arriva si abbina da sola.</span> ${portale}`;
     else if (e.reason !== "merchant_unknown" && m?.invoice_channel === "portale") actions += portale;
     else if (LANG === "it" && e.reason !== "merchant_unknown" && m && m.issues_invoice !== false) actions += `<button data-a="askMerchant" data-to="${esc(m.pec || m.email || "")}">Chiedi fattura all'esercente</button> `;
@@ -1854,7 +1854,7 @@ function installHint() {
 }
 // Aggiornamenti: la app installata sul telefono resta aperta a lungo. Quando torna in primo piano
 // controlla la versione pubblicata e, se ce n'è una nuova, si ricarica da sola.
-const BUILD = "202612090724-2aea51";
+const BUILD = "202612090809-24043e";
 async function checkUpdate() {
   if (BUILD.startsWith("__")) return;
   try {
