@@ -260,6 +260,55 @@ async function boot() {
   if (guestError && !session) viewLogin(guestError);
 }
 
+// FATTURE D'ACQUISTO SENZA GESTI: il cliente registra una volta, sul portale dell'Agenzia, il codice
+// destinatario del canale SdI di Gatebill (Openapi, JKKZDGR). Da lì SdI consegna a Gatebill tutte le
+// fatture d'acquisto, qualunque codice abbia scritto il fornitore. Niente deleghe né intermediari:
+// è l'unico passo che l'Agenzia lascia fare solo al titolare della P.IVA con SPID/CIE/CNS.
+// settings.sdi_registered_at = il cliente dice di averlo fatto; settings.sdi_in_first_at = è arrivata la prima.
+const SDI_CODE = "JKKZDGR";
+const PORTALE_FC = "https://ivaservizi.agenziaentrate.gov.it/portale/";
+const sdiDaCollegare = () => !!tenant && tenant.kind !== "person" && !SE() && !tenant.settings?.test && !tenant.settings?.demo && !tenant.settings?.sdi_in_first_at;
+function sdiBanner() {
+  if (!sdiDaCollegare()) return "";
+  const fatto = tenant.settings?.sdi_registered_at;
+  return fatto
+    ? `<div class="msg info">Codice destinatario registrato il ${dmy(fatto)}: Gatebill aspetta la prima fattura d'acquisto da SdI. <a href="#/collega-sdi">Dettagli</a></div>`
+    : `<div class="msg" style="background:#fff8e6;border:1px solid #f0d58c"><b>Manca un passo di due minuti</b> perché le fatture d'acquisto arrivino da sole in Gatebill. <a href="#/collega-sdi">Fallo ora</a></div>`;
+}
+async function viewSdiSetup() {
+  const { data: t } = await sb.from("tenants").select("sdi_code, settings").eq("id", tenant.id).maybeSingle();
+  const st = t?.settings ?? tenant.settings ?? {};
+  const prev = (t?.sdi_code && t.sdi_code !== SDI_CODE && t.sdi_code !== "0000000") ? t.sdi_code : (st.sdi_prev_code ?? null);
+  const stato = st.sdi_in_first_at
+    ? `<div class="msg ok">Collegato: la prima fattura d'acquisto è arrivata il ${dmy(st.sdi_in_first_at)}. Da qui in poi arrivano tutte da sole.</div>`
+    : st.sdi_registered_at ? `<div class="msg info">Hai registrato il codice il ${dmy(st.sdi_registered_at)}. Appena SdI consegna la prima fattura d'acquisto, qui compare «Collegato».</div>` : "";
+  main.innerHTML = `<div class="card" style="max-width:620px"><h1>Fatture d'acquisto in automatico</h1>
+    <p class="hint">Una volta sola, circa due minuti. Poi ogni fattura che un fornitore italiano intesta all'azienda arriva in Gatebill da SdI, senza scaricare niente e senza inoltrare email. Gatebill riceve solo le fatture d'acquisto: non vede quelle che l'azienda emette.</p>
+    ${stato}
+    <ol style="line-height:1.7;padding-left:20px">
+      <li>Copia il codice destinatario di Gatebill:<br><span style="font:600 22px/1.4 ui-monospace,monospace;letter-spacing:2px">${SDI_CODE}</span> <button id="sdiCopy">Kopiera</button></li>
+      <li>Apri il <a href="${PORTALE_FC}" target="_blank" rel="noopener">portale Fatture e Corrispettivi</a> ed entra con SPID, CIE o CNS. Per una società entra il legale rappresentante e sceglie la partita IVA della società.</li>
+      <li>Vai su <b>Fatture elettroniche e altri servizi</b> › <b>Registrazione dell'indirizzo telematico</b>, scegli <b>Codice destinatario</b>, incolla <b>${SDI_CODE}</b> e conferma.</li>
+      <li>Torna qui e premi «Fatto».</li>
+    </ol>
+    ${prev ? `<div class="msg" style="background:#fff8e6;border:1px solid #f0d58c">Oggi le fatture dell'azienda arrivano al codice <b>${esc(prev)}</b>, di solito il gestionale o il commercialista. Dopo la registrazione le riceverà Gatebill al suo posto. Il commercialista continua a vederle tutte nel cassetto fiscale; avvisalo che d'ora in poi le trova anche in Gatebill.</div>` : ""}
+    <div class="row" style="margin-top:12px">${st.sdi_in_first_at ? "" : `<button class="primary" id="sdiDone">${st.sdi_registered_at ? "L'ho rifatto adesso" : "Fatto"}</button>`}<a href="#/mese" style="margin-left:12px">${st.sdi_registered_at || st.sdi_in_first_at ? "Torna al mese" : "Lo faccio dopo"}</a></div></div>`;
+  track("form", "collega-sdi");
+  $("#sdiCopy").onclick = async (e) => { try { await navigator.clipboard.writeText(SDI_CODE); e.target.textContent = "Copiato"; } catch { toast("Copia a mano: " + SDI_CODE); } };
+  const done = $("#sdiDone");
+  if (done) done.onclick = async () => {
+    if (role !== "admin") return toast("Può segnarlo solo un amministratore dell'azienda");
+    done.disabled = true;
+    const settings = { ...st, sdi_registered_at: new Date().toISOString(), ...(prev ? { sdi_prev_code: prev } : {}) };
+    const { error } = await sb.from("tenants").update({ sdi_code: SDI_CODE, settings }).eq("id", tenant.id);
+    if (error) { done.disabled = false; return toast(error.message); }
+    tenant.settings = settings;
+    track("done", "collega-sdi");
+    toast("Fatto: Gatebill aspetta la prima fattura da SdI");
+    viewSdiSetup();
+  };
+}
+
 async function loadTenants() {
   await sb.rpc("claim_memberships");
   // Solo le proprie appartenenze: chi è membro vede anche le righe dei colleghi, e senza filtro la stessa azienda comparirebbe più volte.
@@ -394,7 +443,7 @@ function viewSignup(msg) {
     track("done", "registrati/" + signupKind);
     const { error } = await sb.auth.signInWithPassword({ email, password });
     if (error) return viewLogin(person || trial ? "Account creato: entra con email e password" : "Azienda creata: entra con email e password");
-    tenants = []; store.set("gb.tenant", r.tenant_id); location.hash = "#/mese"; route();
+    tenants = []; store.set("gb.tenant", r.tenant_id); location.hash = person || trial ? "#/mese" : "#/collega-sdi"; route();
   };
 }
 
@@ -507,7 +556,7 @@ async function viewMonth() {
   const { from, to } = monthRange(ym);
   main.innerHTML = `<h1>${esc(tenant.name)}</h1>
     <div class="row" style="margin-bottom:12px"><input type="month" id="month" value="${ym}"><button id="export">Exportera CSV</button>${SE() ? `<button id="sie">Exportera SIE</button>` : ""}<button id="run">Uppdatera matchningar</button></div>
-    <div id="pending"></div><div class="tiles" id="tiles"></div><div id="table"><div class="empty">Laddar…</div></div>`;
+    ${sdiBanner()}<div id="pending"></div><div class="tiles" id="tiles"></div><div id="table"><div class="empty">Laddar…</div></div>`;
   if (!SE() && PENDING_ON) loadPending(from, to);
   $("#month").onchange = (e) => { session_.set("gb.mese", e.target.value); viewMonth(); };
   $("#run").onclick = async () => { $("#run").disabled = true; try { const r = await api("pipeline-run", {}); toast(`Klart: ${r.matched_auto + r.matched_periodic} matchade, ${r.exceptions_opened} nya avvikelser`); viewMonth(); } catch (e) { toast(e.message); $("#run").disabled = false; } };
@@ -1779,6 +1828,7 @@ async function route() {
   if (h.startsWith("#/importa")) return viewImport();
   if (h.startsWith("#/metriche")) return viewMetrics();
   if (h.startsWith("#/impostazioni")) return viewSettings();
+  if (h.startsWith("#/collega-sdi")) return viewSdiSetup();
   if (h.startsWith("#/revolut")) return viewRevolutReturn();
   if (h.startsWith("#/banca")) return viewBankReturn();
   return viewMonth();
@@ -1804,7 +1854,7 @@ function installHint() {
 }
 // Aggiornamenti: la app installata sul telefono resta aperta a lungo. Quando torna in primo piano
 // controlla la versione pubblicata e, se ce n'è una nuova, si ricarica da sola.
-const BUILD = "202612081114-39bab0";
+const BUILD = "202612090724-2aea51";
 async function checkUpdate() {
   if (BUILD.startsWith("__")) return;
   try {
