@@ -35,6 +35,7 @@
       if (!a) return;
       var u = new URL(a.href, location.href);
       if (u.hostname === "app.gatebill.it" || /^\/app\//.test(u.pathname)) track("click", (u.hash || u.pathname) + " · " + (a.innerText || "").trim().slice(0, 60));
+      else if (u.hostname === "apps.apple.com" || u.hostname === "play.google.com") track("click", "store · " + u.hostname);
     }, true);
     var decorate = function () {
       document.querySelectorAll("a[href]").forEach(function (el) {

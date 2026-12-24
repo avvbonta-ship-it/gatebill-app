@@ -86,7 +86,6 @@
       <div class="actions on" data-who="azienda">
         <a class="btn primary" href="https://app.gatebill.it/#/registrati">Register your company</a>
         <a class="btn ghost" href="#what-changes">What you lose without invoices</a>
-        <a class="btn ghost" href="https://app.gatebill.it/">Get the app</a>
       </div>
       <div class="actions" data-who="esercente">
         <a class="btn primary" href="https://app.gatebill.it/#/esercente">Activate your terminal</a>
@@ -97,8 +96,12 @@
         <a class="btn ghost" href="#accountants">What you get at month end</a>
       </div>
       <div class="actions" data-who="privato">
-        <a class="btn primary" href="https://app.gatebill.it/">Get the app</a>
+        <a class="btn primary" href="https://app.gatebill.it/#/registrati/privato">Sign up free</a>
         <a class="btn ghost" href="#individuals">How it works for you</a>
+      </div>
+      <div class="stores on" data-who="azienda privato">
+        <a href="https://apps.apple.com/app/gatebill/id6843134304"><img src="../assets/store/app-store-en.svg" alt="Download on the App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=it.gatebill.app&amp;hl=en"><img src="../assets/store/google-play-en.svg" alt="Get it on Google Play" width="163" height="48"></a>
       </div>
 
       <div class="facts-row">
@@ -291,7 +294,7 @@
         <p class="price">Free pilot until 30 June 2027 <small>for companies registered by 31 March 2027. Afterwards a monthly fee per active user, announced 60 days in advance; no per-invoice cost. Cancel at any time.</small></p>
         <div class="actions">
           <a class="btn primary" href="https://app.gatebill.it/#/registrati">Register your company</a>
-          <a class="btn ghost" href="https://app.gatebill.it/">Get the app</a>
+          <a class="btn ghost" href="#app" data-app>Get the app</a>
           <a class="btn ghost" href="https://app.gatebill.it/">Already registered? Sign in</a>
         </div>
       </div>
@@ -330,12 +333,13 @@
           <li><b>Zero paper</b>: fewer printed receipts, less thermal paper (which cannot be recycled) around the house.</li>
         </ul>
         <p class="price">Free for individuals, forever. <small>Works at Gatebill merchants: look for the sticker at the till. The more join, the more receipts arrive by themselves; for the others, a photo in the app is always possible.</small></p>
-        <div class="actions">
-          <a class="btn primary" href="https://app.gatebill.it/">Get the app</a>
+        <div class="stores">
+          <a href="https://apps.apple.com/app/gatebill/id6843134304"><img src="../assets/store/app-store-en.svg" alt="Download on the App Store" width="144" height="48"></a>
+          <a href="https://play.google.com/store/apps/details?id=it.gatebill.app&amp;hl=en"><img src="../assets/store/google-play-en.svg" alt="Get it on Google Play" width="163" height="48"></a>
         </div>
       </div>
       <div class="facts" style="margin-top:0">
-        <div><b>Installs in one tap</b><p>On iPhone and Android from the browser, “Add to Home Screen”: no store, no waiting. App Store and Google Play versions follow.</p></div>
+        <div><b>On the App Store and Google Play</b><p>Download the app free on iPhone and Android. If you would rather not install anything, Gatebill also works in the browser at <a href="https://app.gatebill.it/">app.gatebill.it</a>.</p></div>
         <div><b>Your card stays yours</b><p>Gatebill never sees or stores the card number: it recognises the payment from a fingerprint the terminal computes, which cannot be reversed.</p></div>
         <div><b>A QR code the first time</b><p>If the card is not linked yet, the terminal shows a QR code: scan it, confirm, and from then on your receipts arrive by themselves.</p></div>
         <div><b>No ads, no resale</b><p>Your purchases are for you. They are not sold, profiled or used to advertise to you.</p></div>
@@ -459,6 +463,11 @@
           <a class="btn primary" href="https://app.gatebill.it/#/registrati">Register your company</a>
           <a class="btn ghost" href="https://app.gatebill.it/#/esercente">Activate a terminal</a>
         </div>
+        <div class="stores" id="app">
+          <a href="https://apps.apple.com/app/gatebill/id6843134304"><img src="../assets/store/app-store-en.svg" alt="Download on the App Store" width="144" height="48"></a>
+          <a href="https://play.google.com/store/apps/details?id=it.gatebill.app&amp;hl=en"><img src="../assets/store/google-play-en.svg" alt="Get it on Google Play" width="163" height="48"></a>
+        </div>
+        <p class="stores-note">The app is in Italian. On Google Play it is available in Italy.</p>
       </div>
     </div>
   </section>
@@ -469,6 +478,7 @@
     <div>
       <p><b style="color:var(--ink)">Gatebill</b> is a service of risarcimento.net S.r.l. · Via XX Settembre 25, Cagliari, Italy · VAT IT04080050927 · Certified email <a href="mailto:risarcimento@pec-legal.it">risarcimento@pec-legal.it</a></p>
       <p>Write to us: <a href="mailto:segreteria@risarcimento.net">segreteria@risarcimento.net</a>. Gatebill is not a payment service, holds no funds and does not replace your accountant.</p>
+      <p class="marchi">Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
     </div>
     <nav aria-label="Documents">
       <a href="../condizioni.html">Terms (IT)</a>
@@ -483,15 +493,20 @@
 
 <div class="stick">
   <a class="btn primary" href="https://app.gatebill.it/#/registrati">Register company</a>
-  <a class="btn ghost" href="https://app.gatebill.it/">Get the app</a>
+  <a class="btn ghost" href="#app" data-app>Get the app</a>
 </div>
 
 <script>
 (() => {
+  // «Get the app»: dal telefono apre direttamente lo store giusto, dal computer scende ai badge.
+  const store = /iPhone|iPad|iPod/.test(navigator.userAgent) ? "apps.apple.com" : /Android/.test(navigator.userAgent) ? "play.google.com" : null;
+  const badge = store && document.querySelector(`.stores a[href*="${store}"]`);
+  if (badge) document.querySelectorAll("a[data-app]").forEach(a => { a.href = badge.href; });
+
   const picks = document.querySelectorAll(".who button");
   function pick(who) {
     picks.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === who)));
-    document.querySelectorAll(".hero [data-who]").forEach(el => el.classList.toggle("on", el.dataset.who === who));
+    document.querySelectorAll(".hero [data-who]").forEach(el => el.classList.toggle("on", el.dataset.who.split(" ").includes(who)));
   }
   picks.forEach(b => b.addEventListener("click", () => { pick(b.dataset.pick); history.replaceState(null, "", "#" + b.dataset.pick); }));
   const h = location.hash.replace("#", "");
