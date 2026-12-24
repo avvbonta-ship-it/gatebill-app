@@ -37,6 +37,8 @@ h1{margin-top:18px;font-size:clamp(34px,9vw,46px);line-height:1.05;letter-spacin
 .ch .i{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:rgba(91,140,255,.14)}
 .ch b{display:block;font-size:19px}.ch small{display:block;color:var(--ink-2);font-size:15px;margin-top:2px}
 .ch .go{margin-left:auto;font-size:22px;color:var(--a)}
+.st{margin-top:30px}.st p{color:var(--ink-2);font-size:15px}
+.stores{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}.stores a{display:block;line-height:0}.stores img{display:block;height:48px;width:auto}
 .ok{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;color:var(--ink-2);font-size:15px}
 .ok span::before{content:"✓ ";color:var(--good);font-weight:700}
 .foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-2);font-size:14px}
@@ -58,9 +60,17 @@ h1{margin-top:18px;font-size:clamp(34px,9vw,46px);line-height:1.05;letter-spacin
     <a data-r="#/registrati/privato" href="https://app.gatebill.it/#/registrati/privato"><span class="i">📱</span><span><b>Sono un privato</b><small>Scontrini dei tuoi acquisti nell'app, gratis</small></span><span class="go">→</span></a>
   </nav>
 
+  <div class="st"><p>Hai già un account? Scarica l'app.</p>
+    <div class="stores">
+      <a href="https://apps.apple.com/it/app/gatebill/id6843134304"><img src="../assets/store/app-store-it.svg" alt="Scarica su App Store" width="144" height="48"></a>
+      <a href="https://play.google.com/store/apps/details?id=it.gatebill.app&amp;hl=it"><img src="../assets/store/google-play-it.svg" alt="Disponibile su Google Play" width="163" height="48"></a>
+    </div>
+  </div>
+
   <div class="ok"><span>Nessun costo nel pilota</span><span>Il pagamento non cambia</span><span>Dati in Unione europea</span></div>
 
   <p class="foot">Vuoi prima capire come funziona? <a href="/">Leggi tutto su gatebill.it</a> · <a href="/privacy.html">Privacy</a></p>
+  <p class="foot" style="margin-top:14px;font-size:12px">Apple e il logo Apple sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. App Store è un marchio di servizio di Apple Inc. Google Play e il logo di Google Play sono marchi di Google LLC.</p>
 </main>
 <script>
 // Passa all'app da dove arriva la visita (?da=qr, nfc, fb...), senza dati personali.

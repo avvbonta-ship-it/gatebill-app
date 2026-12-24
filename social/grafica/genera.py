@@ -15,6 +15,10 @@ LOGO = """<svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="
 <path d="M14 13a5 5 0 0 1 0 6M17 10.5a8.5 8.5 0 0 1 0 11M20 8a12 12 0 0 1 0 16" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round"/>
 <circle cx="11.5" cy="16" r="1.6" fill="#3fd8ff"/></svg>"""
 
+# Badge ufficiali di Apple e Google (assets/store/, mai ritoccati), solo nei post con "store": true:
+# non in quelli per gli esercenti, perche' l'app degli store e' quella dei clienti.
+STORE = '<div class="st">' + "".join(f'<img src="{(QUI.parent.parent / "assets/store" / n).as_uri()}">' for n in ("app-store-it.svg", "google-play-it.svg")) + "</div>"
+
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;background:#0a0c11;color:#f3f5f8;font-family:Geist,Inter,-apple-system,Helvetica,Arial,sans-serif;overflow:hidden}
@@ -28,6 +32,7 @@ h1{position:relative;margin-top:44px;font-weight:700;font-size:86px;line-height:
 .f{position:relative;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);padding-top:34px}
 .brand{display:flex;align-items:center;gap:18px;font-weight:700;font-size:40px;letter-spacing:-.02em}.brand svg{width:62px;height:62px}
 .url{font:500 30px 'Geist Mono',monospace;color:#aab3c0}
+.st{position:absolute;left:84px;bottom:214px;display:flex;gap:20px}.st img{display:block;height:72px}
 .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:34px 38px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:36px}
 .mut{color:#aab3c0}.sm{font-size:28px}.mono{font-family:'Geist Mono',monospace}
@@ -97,7 +102,7 @@ def pagina(p):
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=block" rel="stylesheet">
 <style>{CSS}</style></head><body><div class="c"><div class="glow"></div><div class="grid"></div>
 <span class="k">{html.escape(p['etichetta'])}</span><h1>{p['titolo']}</h1>
-<div class="v">{visual(p['visual'])}</div>
+<div class="v">{visual(p['visual'])}</div>{STORE if p.get('store') else ''}
 <div class="f"><span class="brand">{LOGO}Gatebill</span><span class="url">gatebill.it</span></div></div></body></html>"""
 
 def main():

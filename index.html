@@ -92,7 +92,6 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
       <div class="actions on" data-who="azienda">
         <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registra la tua azienda</a>
         <a class="btn ghost" href="#cosa-cambia">Quanto perdi senza fattura</a>
-        <a class="btn ghost" href="https://app.gatebill.it/">Scarica l'app</a>
       </div>
       <div class="actions" data-who="esercente">
         <a class="btn primary" href="https://app.gatebill.it/#/esercente">Attiva il tuo terminale</a>
@@ -103,8 +102,12 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
         <a class="btn ghost" href="#commercialisti">Cosa ricevi a fine mese</a>
       </div>
       <div class="actions" data-who="privato">
-        <a class="btn primary" href="https://app.gatebill.it/">Scarica l'app</a>
+        <a class="btn primary" href="https://app.gatebill.it/#/registrati/privato">Registrati gratis</a>
         <a class="btn ghost" href="#privati">Come funziona per te</a>
+      </div>
+      <div class="stores on" data-who="azienda privato">
+        <a href="https://apps.apple.com/it/app/gatebill/id6843134304"><img src="assets/store/app-store-it.svg" alt="Scarica su App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=it.gatebill.app&amp;hl=it"><img src="assets/store/google-play-it.svg" alt="Disponibile su Google Play" width="163" height="48"></a>
       </div>
 
       <div class="facts-row">
@@ -297,7 +300,7 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
         <p class="price">Pilota gratuito fino al 30 giugno 2027 <small>per le aziende registrate entro il 31 marzo 2027. Poi un canone per utente attivo al mese, comunicato con 60 giorni di preavviso; nessun costo per fattura. Recesso in ogni momento.</small></p>
         <div class="actions">
           <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registra la tua azienda</a>
-          <a class="btn ghost" href="https://app.gatebill.it/">Scarica l'app</a>
+          <a class="btn ghost" href="#app" data-app>Scarica l'app</a>
           <a class="btn ghost" href="https://app.gatebill.it/">Hai già un account? Accedi</a>
           <a class="btn ghost" href="https://app.gatebill.it/#/registrati/prova">Prova con un'azienda finta</a>
         </div>
@@ -337,12 +340,13 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
           <li><b>Zero carta</b>: meno scontrini stampati, meno carta termica (che non si ricicla) in giro per casa.</li>
         </ul>
         <p class="price">Gratis per i privati, per sempre. <small>Nei negozi Gatebill il documento arriva al pagamento. Negli altri basta collegare la banca: gratis, in sola lettura.</small></p>
-        <div class="actions">
-          <a class="btn primary" href="https://app.gatebill.it/">Scarica l'app</a>
+        <div class="stores">
+          <a href="https://apps.apple.com/it/app/gatebill/id6843134304"><img src="assets/store/app-store-it.svg" alt="Scarica su App Store" width="144" height="48"></a>
+          <a href="https://play.google.com/store/apps/details?id=it.gatebill.app&amp;hl=it"><img src="assets/store/google-play-it.svg" alt="Disponibile su Google Play" width="163" height="48"></a>
         </div>
       </div>
       <div class="facts" style="margin-top:0">
-        <div><b>Si installa in un tocco</b><p>Su iPhone e Android dal browser, «Aggiungi alla schermata Home»: niente store, niente attese. Le versioni per App Store e Google Play seguono.</p></div>
+        <div><b>Su App Store e Google Play</b><p>Scarichi l'app gratis su iPhone e Android. Se preferisci non installare nulla, Gatebill funziona anche dal browser su <a href="https://app.gatebill.it/">app.gatebill.it</a>.</p></div>
         <div><b>La carta resta tua</b><p>Gatebill non vede né conserva il numero della carta: riconosce il pagamento da un'impronta che il terminale calcola e che non si può invertire.</p></div>
         <div><b>La prima volta, un QR</b><p>Se la carta non è ancora collegata, il terminale mostra un QR: lo inquadri, confermi, e da quel momento i tuoi scontrini arrivano da soli.</p></div>
         <div><b>Niente pubblicità, niente rivendita</b><p>I tuoi acquisti servono a te. Non vengono venduti, profilati né usati per farti pubblicità.</p></div>
@@ -462,6 +466,10 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
           <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registra la tua azienda</a>
           <a class="btn ghost" href="https://app.gatebill.it/#/esercente">Attiva il terminale</a>
         </div>
+        <div class="stores" id="app">
+          <a href="https://apps.apple.com/it/app/gatebill/id6843134304"><img src="assets/store/app-store-it.svg" alt="Scarica su App Store" width="144" height="48"></a>
+          <a href="https://play.google.com/store/apps/details?id=it.gatebill.app&amp;hl=it"><img src="assets/store/google-play-it.svg" alt="Disponibile su Google Play" width="163" height="48"></a>
+        </div>
       </div>
     </div>
   </section>
@@ -472,6 +480,7 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
     <div>
       <p><b style="color:var(--ink)">Gatebill</b> è un servizio di risarcimento.net S.r.l. · Via XX Settembre 25, Cagliari · P.IVA 04080050927 · PEC <a href="mailto:risarcimento@pec-legal.it">risarcimento@pec-legal.it</a></p>
       <p>Scrivici: <a href="mailto:segreteria@risarcimento.net">segreteria@risarcimento.net</a>. Gatebill non è un servizio di pagamento, non detiene fondi e non sostituisce il commercialista.</p>
+      <p class="marchi">Apple, il logo Apple e iPhone sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. App Store è un marchio di servizio di Apple Inc. Google Play e il logo di Google Play sono marchi di Google LLC.</p>
     </div>
     <nav aria-label="Documenti">
       <a href="condizioni.html">Condizioni</a>
@@ -486,16 +495,21 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
 
 <div class="stick">
   <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registra l'azienda</a>
-  <a class="btn ghost" href="https://app.gatebill.it/">Scarica l'app</a>
+  <a class="btn ghost" href="#app" data-app>Scarica l'app</a>
 </div>
 
 <script>
 (() => {
+  // «Scarica l'app»: dal telefono apre direttamente lo store giusto, dal computer scende ai badge.
+  const store = /iPhone|iPad|iPod/.test(navigator.userAgent) ? "apps.apple.com" : /Android/.test(navigator.userAgent) ? "play.google.com" : null;
+  const badge = store && document.querySelector(`.stores a[href*="${store}"]`);
+  if (badge) document.querySelectorAll("a[data-app]").forEach(a => { a.href = badge.href; });
+
   // Scelta del pubblico: cambia titolo, testo e bottoni; resta nel link (#azienda…) così si può condividere.
   const picks = document.querySelectorAll(".who button");
   function pick(who) {
     picks.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === who)));
-    document.querySelectorAll(".hero [data-who]").forEach(el => el.classList.toggle("on", el.dataset.who === who));
+    document.querySelectorAll(".hero [data-who]").forEach(el => el.classList.toggle("on", el.dataset.who.split(" ").includes(who)));
   }
   picks.forEach(b => b.addEventListener("click", () => { pick(b.dataset.pick); history.replaceState(null, "", "#" + b.dataset.pick); }));
   const h = location.hash.replace("#", "");
