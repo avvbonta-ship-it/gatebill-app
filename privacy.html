@@ -31,7 +31,7 @@
 
 <main class="wrap doc">
   <h1>Privacy</h1>
-  <p class="version">informativa e accordo sul trattamento · versione 2026-12 · ultimo aggiornamento 5 dicembre 2026 (prima versione: 28 novembre 2026) · per i clienti già attivi le modifiche all'accordo sul trattamento valgono dal 4 gennaio 2027</p>
+  <p class="version">informativa e accordo sul trattamento · versione 2026-12 · ultimo aggiornamento 25 dicembre 2026 (prima versione: 28 novembre 2026) · per i clienti già attivi le modifiche all'accordo sul trattamento valgono dal 4 gennaio 2027</p>
 
   <div class="card toc">
     <a href="#informativa">4.1 Informativa (artt. 13 e 14 GDPR)</a>
@@ -51,6 +51,7 @@
         <tr><td>Dipendenti e collaboratori che pagano con le carte dell'azienda</td><td>nome del titolare della carta, ultime quattro cifre, identificativo irreversibile della carta, movimenti (data, importo, esercente), documenti caricati</td><td>dalla banca o dal gestionale collegato, dal terminale dell'esercente, dall'app</td></tr>
         <tr><td>Titolari e referenti degli esercenti</td><td>dati fiscali e di contatto dell'impresa, nome di chi accetta il mandato, IP e dispositivo dell'accettazione</td><td>dall'esercente</td></tr>
         <tr><td>Clienti dell'esercente che chiedono la fattura</td><td>dati fiscali dell'impresa cliente, nome dell'utente che conferma dal telefono</td><td>dall'azienda cliente di Gatebill</td></tr>
+        <tr><td>Utenti che usano «Sto comprando qui»</td><td>posizione del telefono nel momento dell'uso (non viene conservata); negozio scelto, città e ora dell'avviso</td><td>dal telefono, solo con il permesso dell'utente</td></tr>
         <tr><td>Mittenti delle email inoltrate al canale ricevute</td><td>indirizzo, nome, contenuto dell'email e allegati</td><td>dall'azienda cliente che inoltra</td></tr>
       </tbody>
     </table>
@@ -58,6 +59,10 @@
 
   <h3>Finalità e basi giuridiche</h3>
   <p>Esecuzione del contratto con l'azienda cliente e con l'esercente (art. 6.1.b): riconciliazione, richiesta e conservazione dei documenti, emissione delle fatture al tap. Adempimento di obblighi di legge (art. 6.1.c): fatturazione elettronica, conservazione, antiriciclaggio ove applicabile. Legittimo interesse (art. 6.1.f): sicurezza del servizio, prevenzione degli abusi, statistiche per misurare il servizio. Le statistiche si mostrano solo aggregate, ma nascono da un registro degli eventi che annota ogni azione nell'app con l'utente che l'ha fatta (per esempio «abbinamento confermato da» o «eccezione chiusa da»): serve alla sicurezza e a ricostruire chi ha deciso cosa. Consenso (art. 6.1.a) solo per comunicazioni promozionali, revocabile.</p>
+
+  <h3>Posizione</h3>
+  <p>La posizione serve solo a trovare i negozi vicini, per chiedere la fattura prima del pagamento con «Sto comprando qui». Si usa solo se l'utente dà il permesso sul telefono, che può togliere quando vuole dalle impostazioni: il resto dell'app funziona lo stesso. Il telefono la manda al servizio della mappa e ai nostri server per comporre l'elenco; non la conserviamo e non la usiamo per ricostruire spostamenti, controllare i dipendenti o fare pubblicità. Resta registrato solo il negozio avvisato, con i movimenti e i documenti a cui si riferisce.</p>
+  <p>Se l'utente accende «Tutto da solo», dove disponibile, l'app usa la posizione anche quando è chiusa: quando il telefono si ferma cerca i negozi vicini, chiede la fattura se ce n'è uno solo, altrimenti chiede quale. I luoghi abituali da saltare, come casa e ufficio, restano solo sul telefono. La funzione è spenta finché l'utente non la accende e si spegne dalla stessa pagina.</p>
 
   <h3>Conservazione</h3>
   <p>Dati di account: per la durata del contratto e 12 mesi dopo, salvo l'eliminazione dell'account dall'app, che li cancella subito. Movimenti, documenti e fatture: per la durata del contratto; i dati che fanno parte di documenti fiscali, 10 anni dalla data dell'ultima registrazione (art. 2220 c.c., art. 39 DPR 633/1972) presso chi ne ha l'obbligo, cioè l'azienda cliente o l'esercente; per un'azienda che chiude il proprio account, 60 giorni (vedi sotto). Log di sicurezza (accessi e tentativi di accesso): 12 mesi. Registro degli eventi (chi ha fatto cosa nell'app; è distinto dal log di sicurezza): quanto i movimenti e i documenti a cui si riferisce. Email inoltrate: come i documenti che contengono. Prove dell'accettazione del mandato: per la durata del mandato e 10 anni.</p>
@@ -76,6 +81,7 @@
       <tbody>
         <tr><td>Supabase Inc.</td><td>database, archiviazione dei documenti, autenticazione, funzioni applicative</td><td>UE (Francoforte); contratto con clausole standard UE per il supporto dagli USA</td></tr>
         <tr><td>GitHub (Microsoft)</td><td>pubblicazione delle pagine web del sito e della app (file statici); riceve l'indirizzo IP dei visitatori per servire le pagine</td><td>UE/USA</td></tr>
+        <tr><td>Photon (komoot GmbH) e, se non risponde, Overpass API (FOSSGIS e.V.)</td><td>mappa OpenStreetMap dei negozi vicini: ricevono dal telefono la posizione e l'indirizzo IP, senza nome né dati dell'azienda, solo quando si usa «Sto comprando qui»</td><td>UE (Germania)</td></tr>
         <tr><td>jsDelivr (Prospect One; reti Cloudflare e Fastly)</td><td>distribuisce la libreria con cui la app si collega al database: a ogni apertura della app riceve l'indirizzo IP e la richiesta del file</td><td>rete mondiale (UE/USA)</td></tr>
         <tr><td>Resend Inc.</td><td>invio e ricezione delle email (richieste, inoltri al canale ricevute)</td><td>USA, con clausole contrattuali standard; regione UE se disponibile</td></tr>
         <tr><td>Anthropic PBC</td><td>intelligenza artificiale che riconosce l'esercente di un movimento sconosciuto: riceve la descrizione del movimento come la scrive la banca, il nome della controparte, la categoria (MCC) e alcuni importi, e per trovare l'esercente può fare ricerche sul web con questi dati. Non riceve l'anagrafica dell'azienda cliente né i dati degli utenti; il nome della controparte può però essere quello di una persona, per esempio una ditta individuale</td><td>USA, con le clausole contrattuali standard incluse nell'accordo sul trattamento dei dati (Data Processing Addendum) di Anthropic</td></tr>
