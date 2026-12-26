@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gatebill — La fattura nasce al tap</title>
-<meta name="description" content="Paghi con la carta dell'azienda e la fattura elettronica intestata alla tua impresa parte da sola verso il Sistema di Interscambio. Per le aziende: ogni movimento con il suo documento. Per gli esercenti: niente più fatture da fare dopo, gratis.">
+<meta name="description" content="Paghi con la carta dell'azienda e la fattura elettronica parte da sola. Se un cliente non ti paga, carichi la fattura e un avvocato la recupera: 15% solo su quanto incassi senza causa. Movimenti, documenti, costi ricorrenti e crediti in un'unica app.">
 <meta property="og:title" content="Gatebill — La fattura nasce al tap">
-<meta property="og:description" content="Fattura elettronica emessa al pagamento con carta, per conto dell'esercente. Riconciliazione dei movimenti aziendali con i documenti. Pilota gratuito.">
+<meta property="og:description" content="Fattura elettronica emessa al pagamento con carta, per conto dell'esercente. Recupero delle fatture scadute con un avvocato. Riconciliazione dei movimenti con i documenti. Pilota gratuito.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gatebill.it/">
 <meta property="og:locale" content="it_IT">
@@ -46,6 +46,7 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
     </a>
     <nav aria-label="Sezioni">
       <a href="#come-funziona">Come funziona</a>
+      <a href="#recupero">Recupero fatture</a>
       <a href="#documenti">Scontrino o fattura</a>
       <a href="#cosa-cambia">Cosa cambia</a>
       <a href="#mille">1.000 dipendenti</a>
@@ -91,7 +92,7 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
 
       <div class="actions on" data-who="azienda">
         <a class="btn primary" href="https://app.gatebill.it/#/registrati">Registra la tua azienda</a>
-        <a class="btn ghost" href="#cosa-cambia">Quanto perdi senza fattura</a>
+        <a class="btn ghost" href="#recupero">Recupera una fattura scaduta</a>
       </div>
       <div class="actions" data-who="esercente">
         <a class="btn primary" href="https://app.gatebill.it/#/esercente">Attiva il tuo terminale</a>
@@ -138,6 +139,46 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
             <span class="tot">Totale</span><b>48,00</b>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recupero">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">Novità · Recupero fatture</p>
+        <h2>Una fattura scaduta? La recupera un avvocato.</h2>
+        <p class="lead" style="margin-top:16px">Carichi la fattura e segui tutto dal telefono. Non anticipi nulla e, se non incassi, non ci devi alcun compenso.</p>
+      </div>
+      <div class="steps">
+        <div class="card step">
+          <span class="n" aria-hidden="true"></span>
+          <h3>Carichi la fattura</h3>
+          <p>Un PDF, una foto o il file XML, anche senza registrarti. L'AI legge i dati in pochi secondi e tu li controlli. Se è già in Gatebill, la affidi con un tocco.</p>
+        </div>
+        <div class="card step">
+          <span class="n" aria-hidden="true"></span>
+          <h3>Vedi il costo e firmi</h3>
+          <p>Prima vedi il compenso, poi leggi il contratto e lo firmi online con un codice via email. Prima della tua firma non contattiamo nessuno.</p>
+        </div>
+        <div class="card step">
+          <span class="n" aria-hidden="true"></span>
+          <h3>Scrive l'avvocato</h3>
+          <p>La richiesta di pagamento parte da un avvocato. Se serve il giudice te lo chiediamo prima: nessuna causa parte senza il tuo sì.</p>
+        </div>
+      </div>
+      <div class="bignums">
+        <div class="tot"><b>15%</b><span>solo su quanto incassi <strong>senza causa</strong></span></div>
+        <div><b>€ 0</b><span>da anticipare: le spese le anticipiamo noi</span></div>
+        <div><b>€ 0</b><span>di compenso se non incassi</span></div>
+      </div>
+      <details class="method">
+        <summary>Quanto costa se serve una causa</summary>
+        <p>Il 15% vale per qualsiasi importo, se il cliente paga senza causa. Solo su quello che si incassa dopo l'inizio di una causa il compenso è: <b>50%</b> fino a 5.000 €, <b>33%</b> da 5.000 a 25.000 €, <b>25%</b> da 25.000 a 100.000 €, <b>15%</b> oltre 100.000 €. IVA e spese vive (contributo unificato, notifiche) sono a parte e si pagano solo se incassi. Se ritiri l'incarico a lavoro iniziato valgono le regole del contratto, che leggi prima di firmare. Il servizio è per fatture in euro, scadute e non pagate. Nessun risultato è garantito.</p>
+      </details>
+      <div class="actions" style="justify-content:center">
+        <a class="btn primary" href="https://app.gatebill.it/recupero/">Carica la fattura</a>
+        <a class="btn ghost" href="https://app.gatebill.it/#/crediti">Hai già Gatebill? Affidala da qui</a>
       </div>
     </div>
   </section>
@@ -261,9 +302,28 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
         </div>
         <div class="card">
           <h3>Autofatture e estero</h3>
-          <p>Le autofatture del gestionale (TD17 e simili) coprono gli addebiti esteri: la riga risulta documentata e il commercialista non deve più ricostruirla.</p>
+          <p>Le autofatture del gestionale (TD17 e simili) coprono gli addebiti esteri: la riga risulta documentata e il commercialista non deve più ricostruirla. Se un fornitore italiano non manda la fattura, Gatebill prepara la comunicazione da inviare al SdI (TD29).</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="novita">
+    <div class="wrap">
+      <div class="center">
+        <p class="label">Altre novità nell'app</p>
+        <h2>Chi ti deve soldi, e dove vanno i tuoi.</h2>
+        <p class="lead" style="margin-top:16px">Dagli stessi movimenti che servono per i documenti, Gatebill ricava quello che di solito si scopre tardi.</p>
+      </div>
+      <div class="grid3" style="margin-top:40px">
+        <div class="card pane"><h3>Chi ti deve soldi</h3><p class="muted">Le fatture che hai emesso e non risultano pagate, con scadenza, interessi di mora e rimborso fisso previsti tra imprese. Quando arriva il bonifico, Gatebill lo riconosce e chiude la fattura.</p></div>
+        <div class="card pane"><h3>Fatture da PDF e foto</h3><p class="muted">Carichi l'XML, un PDF o una foto, anche da Dropbox, iCloud o Drive. L'AI legge i dati e tu li confermi. Apre anche i file firmati .p7m.</p></div>
+        <div class="card pane"><h3>Solleciti già scritti</h3><p class="muted">Il testo giusto per il momento giusto, dal promemoria gentile alla richiesta formale. Lo mandi tu, a nome tuo, quando decidi.</p></div>
+        <div class="card pane"><h3>Costi ricorrenti</h3><p class="muted">Abbonamenti e canoni trovati nei movimenti degli ultimi 13 mesi: quanto costano al mese e all'anno, e quando si rinnovano.</p></div>
+        <div class="card pane"><h3>Rincari e doppi addebiti</h3><p class="muted">Un prezzo salito senza che te ne accorgessi, lo stesso importo addebitato due volte: Gatebill li segnala. Se non riconosci un addebito diretto, prepara la richiesta di rimborso alla banca.</p></div>
+        <div class="card pane"><h3>La tua lingua</h3><p class="muted">L'app si traduce da sola nelle lingue europee e si apre in quella del tuo telefono.</p></div>
+      </div>
+      <div class="actions" style="justify-content:center"><a class="btn primary" href="https://app.gatebill.it/#/registrati">Registra la tua azienda</a></div>
     </div>
   </section>
 
@@ -295,6 +355,8 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
           <li><b>Riconciliazione automatica</b> con le fatture elettroniche del gestionale o del cassetto fiscale, con punteggio e conferma a un tocco.</li>
           <li><b>Ricevuta di pagamento</b> per ogni riga, e la richiesta del documento mancante che parte dall'app.</li>
           <li><b>Canale posta</b> per le ricevute che arrivano via email.</li>
+          <li><b>Fatture non pagate</b>: vedi chi ti deve soldi e affidi il recupero a un avvocato con un tocco.</li>
+          <li><b>Costi ricorrenti</b>: canoni, rincari e doppi addebiti trovati nei movimenti.</li>
           <li><b>App sul telefono</b> per te e per i dipendenti, su iPhone e Android: ogni pagamento con la carta dell'azienda compare con il suo documento, e lo scontrino si carica con una foto.</li>
         </ul>
         <p class="price">Pilota gratuito fino al 30 giugno 2027 <small>per le aziende registrate entro il 31 marzo 2027. Poi un canone per utente attivo al mese, comunicato con 60 giorni di preavviso; nessun costo per fattura. Recesso in ogni momento.</small></p>
@@ -337,6 +399,7 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
           <li><b>Lavori in casa</b>: se rivendi entro cinque anni, il guadagno è tassato al 26% e le spese di ristrutturazione lo riducono solo se le puoi documentare. Ogni 10.000 € di lavori senza documento sono fino a 2.600 € di imposta in più: nell'app fatture e scontrini restano insieme alla casa, anche dopo anni.</li>
           <li><b>Fattura quando ti serve</b>: per le spese che vuoi intestare a te o alla tua partita IVA, la fattura nasce al pagamento come per le aziende.</li>
           <li><b>Conti di casa</b>: ogni spesa con il suo documento, divisa per negozio e per mese.</li>
+          <li><b>Abbonamenti</b>: colleghi la banca e vedi quanto spendi ogni mese, quali sono aumentati e quali addebiti sono doppi.</li>
           <li><b>Zero carta</b>: meno scontrini stampati, meno carta termica (che non si ricicla) in giro per casa.</li>
         </ul>
         <p class="price">Gratis per i privati, per sempre. <small>Nei negozi Gatebill il documento arriva al pagamento. Negli altri basta collegare la banca: gratis, in sola lettura.</small></p>
@@ -430,6 +493,18 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
           <p>È la fase successiva di Gatebill, distinta da questa: lo stesso riconoscimento al pagamento consegnerà lo scontrino nell'app del cliente privato, al posto della carta termica, utile per garanzie e resi. Il pilota di oggi riguarda le imprese e la fattura.</p>
         </details>
         <details>
+          <summary>Come funziona il recupero delle fatture non pagate?</summary>
+          <p>Carichi la fattura, controlli i dati letti dall'AI e vedi il compenso. Se ti va bene firmi il contratto online, con un codice via email. Da quel momento al tuo cliente scrive un avvocato, non Gatebill. Una causa parte solo con il tuo consenso scritto.</p>
+        </details>
+        <details>
+          <summary>Quanto costa il recupero? E se non incassate?</summary>
+          <p>Il 15% di quanto incassi se il cliente paga senza causa, più IVA e spese vive. Dopo l'inizio di una causa le percentuali vanno dal 50% al 15% secondo l'importo, e le trovi tutte <a href="#recupero">nella sezione del recupero</a>. Se non incassi non ci devi né compenso né spese; fa eccezione il caso in cui ritiri l'incarico a lavoro iniziato.</p>
+        </details>
+        <details>
+          <summary>Devo essere abbonato per far recuperare una fattura?</summary>
+          <p>No. Puoi <a href="https://app.gatebill.it/recupero/">caricare la fattura</a> senza registrarti: l'accesso lo crei solo se vuoi andare avanti. Se usi già Gatebill, le tue fatture scadute le trovi nell'app.</p>
+        </details>
+        <details>
           <summary>Serve un nuovo POS?</summary>
           <p>No. Serve uno SmartPOS Android su cui installare l'app Gatebill Cassa. Oggi lavoriamo sui terminali Nexi; altri terminali Android arriveranno. Il contratto con l'acquirer e le commissioni non cambiano.</p>
         </details>
@@ -486,6 +561,8 @@ if (/^#\/[a-z]/i.test(location.hash)) location.replace("https://app.gatebill.it/
       <a href="condizioni.html">Condizioni</a>
       <a href="privacy.html">Privacy</a>
       <a href="mandato.html">Mandato di fatturazione</a>
+      <a href="https://app.gatebill.it/recupero/">Recupero fatture</a>
+      <a href="https://app.gatebill.it/recupero/privacy.html">Privacy del recupero</a>
       <a href="en/">English</a>
       <a href="sv/">Svenska</a>
       <a href="https://app.gatebill.it/">Accedi</a>
