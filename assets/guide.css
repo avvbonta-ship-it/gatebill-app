@@ -1,0 +1,29 @@
+/* Guide (gatebill.it/guide/): una colonna di testo sopra lo stile di site.css. */
+.guida { max-width: 740px; margin: 0 auto; padding: clamp(32px, 6vw, 72px) var(--gutter-r) 40px var(--gutter) }
+.guida.larga { max-width: 980px }
+.guida h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; margin: 14px 0 20px }
+.guida > h2 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); margin: 44px 0 14px }
+.guida li { margin-bottom: 8px }
+.briciole, .data { color: var(--muted); font-size: .9rem; margin: 0 }
+.data { margin-top: 14px }
+.modello { margin: 18px 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius-s); color: var(--ink-2) }
+.modello p { margin: 0 }
+.tab { overflow-x: auto; margin: 18px 0 }
+.tab table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .96rem }
+.tab th, .tab td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line) }
+.tab th { color: var(--muted); font-weight: 500 }
+.tab td:first-child { font-weight: 600 }
+.guida .faq { margin: 0; max-width: none }
+.invito { margin: 52px 0; padding: 28px }
+.invito h2 { font-size: 1.4rem; margin: 0 0 12px }
+.invito p { color: var(--ink-2); margin: 0 }
+.invito .actions { margin-top: 20px }
+.fonti { font-size: .93rem; overflow-wrap: anywhere }
+.elenco { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) }
+.elenco .card { padding: 22px; margin: 0; position: relative }
+.elenco h2 { font-size: 1.15rem; line-height: 1.35 }
+.elenco a { text-decoration: none }
+.elenco a::after { content: ""; position: absolute; inset: 0 }
+.elenco .card:hover { border-color: var(--line-2) }
+.elenco p { margin: 8px 0 0; color: var(--ink-2); font-size: .97rem }
+@media (max-width: 960px) { .top nav a[href="./"]:not(.go):not(.lang a) { display: inline-flex } }
